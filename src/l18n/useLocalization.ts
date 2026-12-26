@@ -9,6 +9,7 @@ export const {
   Localized: LocalizedInternal,
 } = createLocalization(localization, "en", [
   [/^fr/, "fr"],
+  [/^ja/, "ja"],
   [/^zh-Hans/, "zh-Hans"],
   [/^zh-Hant/, "zh-Hant"],
   [/^zh$/, "zh-Hans"],
