@@ -49,7 +49,7 @@ export const LanguageSuggestion: FC<{ page: PagePath }> = ({ page }) => {
       href={getPath(suggestion, page)}
       lang={suggestion}
       hrefLang={suggestion}
-      className="absolute top-full left-0 px-4 py-1 rounded-full bg-white/15 hover:bg-white/25"
+      className="absolute top-17 left-0 px-4 py-1 rounded-full bg-white/15 hover:bg-white/25"
     >
       {LABELS[suggestion]}
     </a>
