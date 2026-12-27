@@ -36,7 +36,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "Songs you save and publish",
           paragraphs: [
             "Songs are sent to our servers when you save them to the cloud. We store them together with their names and the times they were saved. Only you can open them until you publish them.",
-            "When you publish a song, anyone can see and play it, along with its description and tags and the name and bio of your profile. We count how often published songs are played.",
+            "When you publish a song, anyone can see and play it, along with its description and tags and the name and bio of your profile. People can also open it in the editor or in an AI app and make their own changed copy. Your song stays as it is. We count how often published songs are played.",
           ],
         },
         {
@@ -50,14 +50,14 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "When you use signal in an AI app, that app sends us the song that its AI writes for you, such as its name, notes, instruments and tempo, and the changes you ask for. We do not ask for the rest of your conversation, your name or your email address, and you do not need an account.",
             "We use this only to show, play and change the song and to open it in the editor. The AI app handles your conversation under its own privacy policy.",
-            "These songs are stored without your name or account and deleted about 30 days after they were made. When you change a song, the new version is stored for 30 days of its own. Opening a song in the editor makes a copy, which is deleted about 30 days after it was last opened. Anyone who has the link to a song can open it during this time. To keep a song, open it in the editor and save it to your account.",
+            "These songs are stored without your name or account and deleted about 30 days after they were made. When you change a song, the new version is stored for 30 days of its own. Anyone who has the link to a song can open it during this time, but we do not list it anywhere. To keep a song, open it in the editor and save it to your account. The saved copy is not deleted after 30 days.",
             "To play a song, your browser or app loads the sounds from the public file service jsDelivr. Google and jsDelivr can see your IP address when files are loaded from them, and the logs of our servers can contain it.",
           ],
         },
         {
           title: "Analytics and crash reports",
           paragraphs: [
-            "We use Google Analytics to understand how our website and the editor are used. We use Sentry to collect error reports when the editor fails.",
+            "We use Google Analytics to understand how our website and the editor are used. We use Sentry to collect error reports when the editor fails, and to measure how fast it loads for a small share of visits.",
           ],
         },
         {
@@ -94,7 +94,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "Morceaux enregistrés et publiés",
           paragraphs: [
             "Les morceaux sont envoyés à nos serveurs lorsque vous les enregistrez dans le cloud. Nous les conservons avec leur nom et la date d'enregistrement. Vous seul pouvez les ouvrir tant que vous ne les publiez pas.",
-            "Lorsque vous publiez un morceau, tout le monde peut le voir et l'écouter, ainsi que sa description, ses tags, et le nom et la biographie de votre profil. Nous comptons le nombre d'écoutes des morceaux publiés.",
+            "Lorsque vous publiez un morceau, tout le monde peut le voir et l'écouter, ainsi que sa description, ses tags, et le nom et la biographie de votre profil. Chacun peut aussi l'ouvrir dans l'éditeur ou dans une application d'IA et en faire une copie modifiée. Votre morceau reste inchangé. Nous comptons le nombre d'écoutes des morceaux publiés.",
           ],
         },
         {
@@ -109,14 +109,14 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "Lorsque vous utilisez signal dans une application d'IA, celle-ci nous envoie le morceau que son IA écrit pour vous (nom, notes, instruments, tempo, etc.) et les modifications que vous demandez. Nous ne demandons ni le reste de votre conversation, ni votre nom, ni votre adresse e-mail, et vous n'avez pas besoin de compte.",
             "Nous utilisons ces données uniquement pour afficher, jouer et modifier le morceau et pour l'ouvrir dans l'éditeur. L'application d'IA traite votre conversation selon sa propre politique de confidentialité.",
-            "Ces morceaux sont conservés sans votre nom ni votre compte, et supprimés environ 30 jours après leur création. Lorsque vous modifiez un morceau, la nouvelle version est conservée pendant 30 jours à son tour. L'ouverture d'un morceau dans l'éditeur crée une copie, supprimée environ 30 jours après sa dernière ouverture. Toute personne qui a le lien d'un morceau peut l'ouvrir pendant cette période. Pour garder un morceau, ouvrez-le dans l'éditeur et enregistrez-le dans votre compte.",
+            "Ces morceaux sont conservés sans votre nom ni votre compte, et supprimés environ 30 jours après leur création. Lorsque vous modifiez un morceau, la nouvelle version est conservée pendant 30 jours à son tour. Toute personne qui a le lien d'un morceau peut l'ouvrir pendant cette période, mais il n'apparaît dans aucune liste. Pour garder un morceau, ouvrez-le dans l'éditeur et enregistrez-le dans votre compte. La copie enregistrée n'est pas supprimée au bout de 30 jours.",
             "Pour jouer un morceau, votre navigateur ou votre application charge les sons depuis le service public de fichiers jsDelivr. Google et jsDelivr peuvent voir votre adresse IP lorsque des fichiers sont chargés depuis leurs serveurs, et les journaux de nos serveurs peuvent la contenir.",
           ],
         },
         {
           title: "Statistiques et rapports d'erreur",
           paragraphs: [
-            "Nous utilisons Google Analytics pour comprendre comment notre site et l'éditeur sont utilisés. Nous utilisons Sentry pour recueillir des rapports lorsque l'éditeur rencontre une erreur.",
+            "Nous utilisons Google Analytics pour comprendre comment notre site et l'éditeur sont utilisés. Nous utilisons Sentry pour recueillir des rapports lorsque l'éditeur rencontre une erreur, et pour mesurer son temps de chargement sur une petite partie des visites.",
           ],
         },
         {
@@ -153,7 +153,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "保存した曲と公開した曲",
           paragraphs: [
             "クラウドに保存した曲は、signalのサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなただけです。",
-            "公開した曲は、説明、タグ、プロフィールの名前と自己紹介とともに、誰でも見たり再生したりできます。公開した曲の再生回数を数えます。",
+            "公開した曲は、説明、タグ、プロフィールの名前と自己紹介とともに、誰でも見たり再生したりできます。また、誰でもエディタやAIアプリで開き、変更を加えた複製を作れます。元の曲は変わりません。公開した曲の再生回数を数えます。",
           ],
         },
         {
@@ -167,14 +167,14 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "AIアプリでsignalを使うと、AIがあなたのために書いた曲(曲名、音符、音色、テンポなど)と、あなたが頼んだ変更が、そのアプリから送られます。会話のほかの部分、名前、メールアドレスは求めません。アカウントも要りません。",
             "受け取ったデータは、曲を表示、再生、変更し、エディタで開くためだけに使います。会話の内容は、AIアプリ側のプライバシーポリシーに従って扱われます。",
-            "曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。エディタで開くと複製を作り、最後に開いてから約30日で削除します。その間、曲のリンクを知っている人は誰でも開けます。残したい曲は、エディタで開いてアカウントに保存してください。",
+            "曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。その間、曲のリンクを知っている人は誰でも開けますが、一覧や検索には出しません。残したい曲は、エディタで開いてアカウントに保存してください。保存した曲は、30日が過ぎても削除されません。",
             "曲を再生するとき、ブラウザやアプリは公開のファイル配信サービスjsDelivrから音源を読み込みます。ファイルの読み込み時に、GoogleとjsDelivrにはIPアドレスが伝わります。signalのサーバーの記録にもIPアドレスが残ることがあります。",
           ],
         },
         {
           title: "アクセス解析とエラーレポート",
           paragraphs: [
-            "Google Analyticsを使って、ウェブサイトとエディタの利用状況を把握します。Sentryを使って、エディタで起きたエラーのレポートを収集します。",
+            "Google Analyticsを使って、ウェブサイトとエディタの利用状況を把握します。Sentryを使って、エディタで起きたエラーのレポートを収集し、一部のアクセスで読み込みの速さを測ります。",
           ],
         },
         {
@@ -214,6 +214,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "2. Your songs",
           paragraphs: [
             "The rights to your songs stay with you or with their original owners. We store, show and play them only as needed to provide signal. When you publish a song, you allow us to show and play it to anyone, on our pages and in players embedded in other sites, until you unpublish or delete it.",
+            "People can open a published song in the editor or in an AI app and make their own changed copy. This does not give them the right to publish or sell the copy. Copies made before you unpublish the song are not deleted with it.",
             "Publish only songs that you have the right to publish.",
           ],
         },
@@ -271,6 +272,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "2. あなたの曲",
           paragraphs: [
             "曲の権利は、あなたまたは元の権利者のものです。運営者は、signalの提供に必要な範囲でだけ、曲を保存、表示、再生します。曲を公開すると、非公開にするか削除するまで、signalのページや、ほかのサイトに埋め込まれたプレイヤーで、誰にでも表示、再生することを運営者に許可したことになります。",
+            "公開した曲は、誰でもエディタやAIアプリで開き、変更を加えた複製を作れます。ただし、その複製を公開したり販売したりする権利を与えるものではありません。曲を非公開にしても、それまでに作られた複製は一緒に削除されません。",
             "公開する権利のある曲だけを公開してください。",
           ],
         },
