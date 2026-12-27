@@ -35,7 +35,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Songs you save and publish",
           paragraphs: [
-            "Songs are sent to our servers when you save them to the cloud. We store them together with their names and the times they were saved. Only you can open them until you publish them.",
+            "Songs are sent to our servers when you save them to the cloud. We store them together with their names and the times they were saved. Until you publish them, only you and the AI apps that you connect to your account can open them.",
             "When you publish a song, anyone can see and play it, along with its description and tags and the name and bio of your profile. People can also open it in the editor or in an AI app and make their own changed copy. Your song stays as it is. We count how often published songs are played.",
           ],
         },
@@ -50,8 +50,18 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "When you use signal in an AI app, that app sends us the song that its AI writes for you, such as its name, notes, instruments and tempo, and the changes you ask for. We do not ask for the rest of your conversation, your name or your email address, and you do not need an account.",
             "We use this only to show, play and change the song and to open it in the editor. The AI app handles your conversation under its own privacy policy.",
-            "These songs are stored without your name or account and deleted about 30 days after they were made. When you change a song, the new version is stored for 30 days of its own. Anyone who has the link to a song can open it during this time, but we do not list it anywhere. To keep a song, open it in the editor and save it to your account. The saved copy is not deleted after 30 days.",
+            "If you have not connected an account, these songs are stored without your name or account and deleted about 30 days after they were made. When you change a song, the new version is stored for 30 days of its own. Anyone who has the link to a song can open it during this time, but we do not list it anywhere. To keep a song, open it in the editor and save it to your account. The saved copy is not deleted after 30 days.",
             "To play a song, your browser or app loads the sounds from the public file service jsDelivr. Google and jsDelivr can see your IP address when files are loaded from them, and the logs of our servers can contain it.",
+          ],
+        },
+        {
+          title: "Connecting your account to an AI app",
+          paragraphs: [
+            "You can connect your signal account to ChatGPT or Claude. You sign in on our site and allow the access there. We do not give the app your name, your email address or your sign-in.",
+            "A connected app can see all your songs, also private ones, save new songs to your account, change your songs and go back to an earlier version. It cannot delete or publish songs. What the app reads goes to the company that runs it, which handles it under its own privacy policy.",
+            "We store which app you connected, when you connected it and when it was last used. We store the keys for the access only in a form that nobody can use to open your songs. When an app changes a song, we keep the version from before for 30 days.",
+            "To play a song from your account in the conversation, the app gets a random address for it. Anyone who has this address can open that version of the song for up to 30 days, also when the song is private. It stops working when you delete the song.",
+            "You can end the access at any time in the user settings of the editor, under “Connected apps”. It also ends when the app has not used it for 180 days. The addresses described above stay valid until their time is over.",
           ],
         },
         {
@@ -69,13 +79,13 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Where data is stored",
           paragraphs: [
-            "Accounts, songs and reports are stored with Firebase, a service of Google. We do not sell your data. We share it only with the services named on this page, as far as they need it to do their part, or when the law requires it.",
+            "Accounts, songs, reports and connections to apps are stored with Firebase, a service of Google. We do not sell your data. We share it only with the services named on this page, as far as they need it to do their part, or when the law requires it.",
           ],
         },
         {
           title: "How long we keep data, and how to delete it",
           paragraphs: [
-            "We keep your account and your songs until you delete them. You can delete single songs at any time. Deleting your account in the settings of the editor also deletes your profile, your songs and your reports.",
+            "We keep your account and your songs until you delete them. You can delete single songs at any time. Deleting your account in the settings of the editor also deletes your profile, your songs, your reports and your connections to apps.",
             "For questions and requests about your data, contact us through the support page.",
           ],
         },
@@ -93,7 +103,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Morceaux enregistrés et publiés",
           paragraphs: [
-            "Les morceaux sont envoyés à nos serveurs lorsque vous les enregistrez dans le cloud. Nous les conservons avec leur nom et la date d'enregistrement. Vous seul pouvez les ouvrir tant que vous ne les publiez pas.",
+            "Les morceaux sont envoyés à nos serveurs lorsque vous les enregistrez dans le cloud. Nous les conservons avec leur nom et la date d'enregistrement. Tant que vous ne les publiez pas, seuls vous et les applications d'IA que vous connectez à votre compte pouvez les ouvrir.",
             "Lorsque vous publiez un morceau, tout le monde peut le voir et l'écouter, ainsi que sa description, ses tags, et le nom et la biographie de votre profil. Chacun peut aussi l'ouvrir dans l'éditeur ou dans une application d'IA et en faire une copie modifiée. Votre morceau reste inchangé. Nous comptons le nombre d'écoutes des morceaux publiés.",
           ],
         },
@@ -109,8 +119,18 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "Lorsque vous utilisez signal dans une application d'IA, celle-ci nous envoie le morceau que son IA écrit pour vous (nom, notes, instruments, tempo, etc.) et les modifications que vous demandez. Nous ne demandons ni le reste de votre conversation, ni votre nom, ni votre adresse e-mail, et vous n'avez pas besoin de compte.",
             "Nous utilisons ces données uniquement pour afficher, jouer et modifier le morceau et pour l'ouvrir dans l'éditeur. L'application d'IA traite votre conversation selon sa propre politique de confidentialité.",
-            "Ces morceaux sont conservés sans votre nom ni votre compte, et supprimés environ 30 jours après leur création. Lorsque vous modifiez un morceau, la nouvelle version est conservée pendant 30 jours à son tour. Toute personne qui a le lien d'un morceau peut l'ouvrir pendant cette période, mais il n'apparaît dans aucune liste. Pour garder un morceau, ouvrez-le dans l'éditeur et enregistrez-le dans votre compte. La copie enregistrée n'est pas supprimée au bout de 30 jours.",
+            "Si vous n'avez pas connecté de compte, ces morceaux sont conservés sans votre nom ni votre compte, et supprimés environ 30 jours après leur création. Lorsque vous modifiez un morceau, la nouvelle version est conservée pendant 30 jours à son tour. Toute personne qui a le lien d'un morceau peut l'ouvrir pendant cette période, mais il n'apparaît dans aucune liste. Pour garder un morceau, ouvrez-le dans l'éditeur et enregistrez-le dans votre compte. La copie enregistrée n'est pas supprimée au bout de 30 jours.",
             "Pour jouer un morceau, votre navigateur ou votre application charge les sons depuis le service public de fichiers jsDelivr. Google et jsDelivr peuvent voir votre adresse IP lorsque des fichiers sont chargés depuis leurs serveurs, et les journaux de nos serveurs peuvent la contenir.",
+          ],
+        },
+        {
+          title: "Connexion de votre compte à une application d'IA",
+          paragraphs: [
+            "Vous pouvez connecter votre compte signal à ChatGPT ou à Claude. Vous vous connectez sur notre site et y autorisez l'accès. Nous ne donnons à l'application ni votre nom, ni votre adresse e-mail, ni vos identifiants de connexion.",
+            "Une application connectée peut voir tous vos morceaux, y compris les morceaux privés, enregistrer de nouveaux morceaux dans votre compte, modifier vos morceaux et revenir à une version précédente. Elle ne peut ni supprimer ni publier de morceaux. Ce que l'application lit est transmis à l'entreprise qui l'exploite, qui le traite selon sa propre politique de confidentialité.",
+            "Nous conservons l'application que vous avez connectée, la date de connexion et la date de dernière utilisation. Nous ne conservons les clés d'accès que sous une forme qui ne permet à personne d'ouvrir vos morceaux. Lorsqu'une application modifie un morceau, nous gardons la version précédente pendant 30 jours.",
+            "Pour jouer un morceau de votre compte dans la conversation, l'application reçoit une adresse aléatoire. Toute personne qui a cette adresse peut ouvrir cette version du morceau pendant 30 jours au plus, même si le morceau est privé. Elle cesse de fonctionner lorsque vous supprimez le morceau.",
+            "Vous pouvez retirer l'accès à tout moment dans les paramètres utilisateur de l'éditeur, sous « Applications connectées ». Il prend aussi fin lorsque l'application ne l'a pas utilisé pendant 180 jours. Les adresses décrites ci-dessus restent valables jusqu'à la fin de leur durée.",
           ],
         },
         {
@@ -128,13 +148,13 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Lieu de conservation des données",
           paragraphs: [
-            "Les comptes, les morceaux et les signalements sont conservés avec Firebase, un service de Google. Nous ne vendons pas vos données. Nous ne les partageons qu'avec les services cités sur cette page, dans la mesure nécessaire à leur fonctionnement, ou lorsque la loi l'exige.",
+            "Les comptes, les morceaux, les signalements et les connexions aux applications sont conservés avec Firebase, un service de Google. Nous ne vendons pas vos données. Nous ne les partageons qu'avec les services cités sur cette page, dans la mesure nécessaire à leur fonctionnement, ou lorsque la loi l'exige.",
           ],
         },
         {
           title: "Durée de conservation et suppression",
           paragraphs: [
-            "Nous conservons votre compte et vos morceaux jusqu'à ce que vous les supprimiez. Vous pouvez supprimer un morceau à tout moment. La suppression de votre compte dans les paramètres de l'éditeur supprime aussi votre profil, vos morceaux et vos signalements.",
+            "Nous conservons votre compte et vos morceaux jusqu'à ce que vous les supprimiez. Vous pouvez supprimer un morceau à tout moment. La suppression de votre compte dans les paramètres de l'éditeur supprime aussi votre profil, vos morceaux, vos signalements et vos connexions aux applications.",
             "Pour toute question ou demande concernant vos données, contactez-nous depuis la page d'aide.",
           ],
         },
@@ -152,7 +172,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "保存した曲と公開した曲",
           paragraphs: [
-            "クラウドに保存した曲は、signalのサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなただけです。",
+            "クラウドに保存した曲は、signalのサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなたと、あなたがアカウントに連携したAIアプリだけです。",
             "公開した曲は、説明、タグ、プロフィールの名前と自己紹介とともに、誰でも見たり再生したりできます。また、誰でもエディタやAIアプリで開き、変更を加えた複製を作れます。元の曲は変わりません。公開した曲の再生回数を数えます。",
           ],
         },
@@ -167,8 +187,18 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "AIアプリでsignalを使うと、AIがあなたのために書いた曲(曲名、音符、音色、テンポなど)と、あなたが頼んだ変更が、そのアプリから送られます。会話のほかの部分、名前、メールアドレスは求めません。アカウントも要りません。",
             "受け取ったデータは、曲を表示、再生、変更し、エディタで開くためだけに使います。会話の内容は、AIアプリ側のプライバシーポリシーに従って扱われます。",
-            "曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。その間、曲のリンクを知っている人は誰でも開けますが、一覧や検索には出しません。残したい曲は、エディタで開いてアカウントに保存してください。保存した曲は、30日が過ぎても削除されません。",
+            "アカウントを連携していない場合、曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。その間、曲のリンクを知っている人は誰でも開けますが、一覧や検索には出しません。残したい曲は、エディタで開いてアカウントに保存してください。保存した曲は、30日が過ぎても削除されません。",
             "曲を再生するとき、ブラウザやアプリは公開のファイル配信サービスjsDelivrから音源を読み込みます。ファイルの読み込み時に、GoogleとjsDelivrにはIPアドレスが伝わります。signalのサーバーの記録にもIPアドレスが残ることがあります。",
+          ],
+        },
+        {
+          title: "アカウントとAIアプリの連携",
+          paragraphs: [
+            "signalのアカウントを、ChatGPTやClaudeと連携できます。signalのサイトでログインし、そこで利用を許可します。名前、メールアドレス、ログインの情報をアプリに渡すことはありません。",
+            "連携したアプリは、非公開の曲を含むすべての曲を見ること、新しい曲をアカウントに保存すること、曲を変更すること、前の版に戻すことができます。曲の削除と公開はできません。アプリが読んだ内容は、アプリを運営する会社に送られ、その会社のプライバシーポリシーに従って扱われます。",
+            "連携したアプリ、連携した日時、最後に使われた日時を保存します。アクセス用の鍵は、そのままでは誰も使えない形に変換して保存します。アプリが曲を変更すると、変更前の版を30日間保存します。",
+            "アカウントの曲を会話の中で再生するために、推測できないアドレスをアプリに渡します。このアドレスを知っている人は、非公開の曲でも、その版を最長30日間開けます。曲を削除すると、開けなくなります。",
+            "連携は、エディタのユーザー設定の「連携中のアプリ」からいつでも解除できます。アプリが180日間使わなかった場合も終わります。上に書いた再生用のアドレスは、解除しても期限まで使えます。",
           ],
         },
         {
@@ -186,13 +216,13 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "データの保存先",
           paragraphs: [
-            "アカウント、曲、通報は、GoogleのサービスであるFirebaseに保存します。データを販売することはありません。このページに挙げたサービスが役割を果たすのに必要な場合と、法令で求められた場合にだけ提供します。",
+            "アカウント、曲、通報、アプリとの連携は、GoogleのサービスであるFirebaseに保存します。データを販売することはありません。このページに挙げたサービスが役割を果たすのに必要な場合と、法令で求められた場合にだけ提供します。",
           ],
         },
         {
           title: "保存期間と削除の方法",
           paragraphs: [
-            "アカウントと曲は、あなたが削除するまで保存します。曲はいつでも1つずつ削除できます。エディタの設定からアカウントを削除すると、プロフィール、曲、通報も削除されます。",
+            "アカウントと曲は、あなたが削除するまで保存します。曲はいつでも1つずつ削除できます。エディタの設定からアカウントを削除すると、プロフィール、曲、通報、アプリとの連携も削除されます。",
             "データについての質問や依頼は、サポートページからご連絡ください。",
           ],
         },
@@ -222,6 +252,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "3. Songs written with AI",
           paragraphs: [
             "When you use signal from an AI app, the AI of that app writes the notes. They can resemble existing music or contain mistakes. Check a song yourself before you publish or sell it. The terms of the AI app also apply.",
+            "When you connect your account to an AI app, the app acts for you. It can save new songs and change your songs, and we do not ask you about each change. When it changes a published song, everyone sees the change at once. We keep the version from before for 30 days, and after that you cannot go back to it. You can end the connection in the editor at any time.",
           ],
         },
         {
@@ -280,6 +311,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "3. AIを使って作った曲",
           paragraphs: [
             "AIアプリからsignalを使う場合、音符を書くのはそのアプリのAIです。既存の曲に似ていたり、間違いが含まれていたりすることがあります。公開や販売の前に、ご自身で確認してください。AIアプリの規約も適用されます。",
+            "アカウントをAIアプリと連携すると、アプリはあなたに代わって操作します。新しい曲の保存や曲の変更を、signalが1回ごとに確認することはありません。公開中の曲を変更すると、その変更はすぐに誰にでも見えます。変更前の版は30日間保存し、その後は戻せません。連携は、エディタからいつでも解除できます。",
           ],
         },
         {
