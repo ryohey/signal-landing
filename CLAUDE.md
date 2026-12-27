@@ -15,11 +15,11 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
 
 - **Next.js App Router** (`src/app/`) - Modern Next.js routing with React Server Components
 - **Tailwind CSS v4** - Utility-first CSS framework with custom theme configuration
-- **Internationalization** - Multi-language support with custom localization system
+- **Internationalization** - One address per language, built as static pages from a table of strings
 
 ### Key Directories
 
-- `src/app/` - Next.js app router pages and layouts
+- `src/app/[lang]/` - Next.js app router pages and layouts, built once per language
   - `layout.tsx` - Root layout with Google Analytics and multilingual meta tags
   - `page.tsx` - Main landing page with hero, published songs, features, sponsor and support sections
   - `privacy/` - Privacy policy page with localized content
@@ -28,7 +28,9 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
   - `FeatureList/` - Product features display
   - `Footer/` - Site footer
   - `Navigation/` - Header navigation with logo and social links
-  - `Localized.tsx` - Internationalization helper component
+  - `Localized.tsx` - Shows a translated string
+  - `PageLink.tsx` - A link to another page of this app, in the language of this page
+  - `LanguageLinks/` - Links to the other languages, and the one offered to browsers set to another language
   - `PianoRoll/` - The song that scrolls under the hero, drawn on a canvas in the browser
   - `SongTracks/` - Published songs as tracks that can be played. The server draws the notes
   - `PageHeader/` - The top of the privacy and support pages
@@ -39,9 +41,12 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
 - `src/player/` - Plays songs in the page
   - `playback.ts` - What is playing, shared by the piano roll and the tracks
   - `SongPlayer.ts` - The audio engine ([spessasynth_lib](https://github.com/spessasus/spessasynth_lib))
+- `src/app/sitemap-landing.xml/` - The addresses of all pages
 - `src/l18n/` - Localization system
   - `localization.ts` - Translation strings for en, fr, ja, zh-Hans, zh-Hant
-  - `useLocalization.ts` - React hook for accessing translations
+  - `languages.ts` - The address of each language, and which pages are translated
+  - `getMetadata.ts` - Title, canonical address and hreflang of a page
+  - `LanguageProvider.tsx` - Gives the language and its strings to components
 
 ### Styling Architecture
 
@@ -61,11 +66,14 @@ Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB)
 
 ### Internationalization System
 
-Custom i18n implementation:
-- `LocalizationContext` provides language context throughout the app
-- `<Localized name="key" />` component renders translated strings
-- Translation keys stored in `localization.ts` with support for 5 languages
-- SEO-optimized with hrefLang meta tags for each supported language
+Every language has addresses of its own: English at `/`, `/support` and `/privacy`, the others below `/ja`, `/fr`, `/zh-hans` and `/zh-hant`. Rules that follow from the [guidance of Google](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites):
+
+- The address alone decides the language. The server never looks at the language of the browser, and nobody is redirected because of it. `LanguageSuggestion` offers the other language with a link.
+- Each page has itself as its canonical address and names all versions with hreflang. English is also `x-default`. hreflang must not point to an address that redirects.
+- A page that is not translated points to the English one. Now that is the privacy policy in Chinese.
+- `next.config.mjs` shows `/en` at `/`, redirects `/en` to `/`, and redirects the old `/?lang=ja` links.
+
+`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, an entry in each table of `languages.ts` and `LanguageSuggestion.tsx`, and entries in `vercel.json` of the signal repository. There, `/ja` needs a rule of its own beside `/ja/:path*`: Vercel turns the latter into `/ja/` with a slash, which Next.js redirects to `/ja`, without end.
 
 ### Key Features
 

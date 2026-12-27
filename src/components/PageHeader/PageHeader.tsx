@@ -1,4 +1,5 @@
 import { FC, ReactNode } from "react"
+import { PagePath } from "../../l18n/languages"
 import { Navigation } from "../Navigation/Navigation"
 import { defaultNotes } from "../PianoRoll/defaultNotes"
 
@@ -59,12 +60,13 @@ const RollStrip: FC = () => {
 }
 
 /** The top of the pages beside the landing page */
-export const PageHeader: FC<{ title: ReactNode; children?: ReactNode }> = ({
-  title,
-  children,
-}) => (
+export const PageHeader: FC<{
+  page: PagePath
+  title: ReactNode
+  children?: ReactNode
+}> = ({ page, title, children }) => (
   <div className="bg-hero">
-    <Navigation />
+    <Navigation page={page} />
     <div className="page-width pt-10 pb-12 md:pt-14">
       <h1 className="text-display text-5xl md:text-7xl">{title}</h1>
       {children}

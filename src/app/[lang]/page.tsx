@@ -1,40 +1,28 @@
-import { Metadata } from "next"
-import { FeatureList } from "../components/FeatureList/FeatureList"
-import { Footer } from "../components/Footer/Footer"
-import Localized from "../components/Localized"
-import { Navigation } from "../components/Navigation/Navigation"
-import { defaultNotes } from "../components/PianoRoll/defaultNotes"
-import { PianoRoll } from "../components/PianoRoll/PianoRoll"
-import { SongTracks } from "../components/SongTracks/SongTracks"
-import discordIcon from "../components/Navigation/images/discord-icon.svg"
-import { loadFeaturedSongs } from "../songs/loadFeaturedSongs"
-import { SongNotes } from "../songs/readNotes"
+import { FeatureList } from "../../components/FeatureList/FeatureList"
+import { Footer } from "../../components/Footer/Footer"
+import Localized from "../../components/Localized"
+import { Navigation } from "../../components/Navigation/Navigation"
+import { defaultNotes } from "../../components/PianoRoll/defaultNotes"
+import { PianoRoll } from "../../components/PianoRoll/PianoRoll"
+import { SongTracks } from "../../components/SongTracks/SongTracks"
+import discordIcon from "../../components/Navigation/images/discord-icon.svg"
+import { getMetadata } from "../../l18n/getMetadata"
+import { getPageLanguage, LanguageParams } from "../../l18n/getPageLanguage"
+import { loadFeaturedSongs } from "../../songs/loadFeaturedSongs"
+import { SongNotes } from "../../songs/readNotes"
 import "./carbon.css"
 import githubIcon from "./images/github-icon.svg"
 import twitterIcon from "./images/iconmonstr-twitter-1.svg"
 import macAppStore from "./images/mac-app-store.svg"
 import microsoftStore from "./images/microsoft-store.svg"
 import screenshot from "./images/screenshot.png"
-import twitterCard from "./images/twitter-card.png"
 
-export const metadata: Metadata = {
-  title: "signal - Online MIDI Editor",
-  description: "Fully Open-sourced Online MIDI Editor",
-  openGraph: {
-    title: "signal",
-    description: "Fully Open-sourced Online MIDI Editor",
-    images: [
-      {
-        url: twitterCard.src,
-        width: 1200,
-        height: 630,
-        alt: "signal",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary",
-  },
+export async function generateMetadata(props: LanguageParams) {
+  const { language, strings } = await getPageLanguage(props)
+  return getMetadata(language, "/", {
+    title: strings["landing-title"],
+    description: strings["landing-description"],
+  })
 }
 
 /** Only what the piano roll repeats, since all of it is sent to the browser */
@@ -118,7 +106,7 @@ export default async function Home() {
   return (
     <>
       <div className="bg-hero">
-        <Navigation />
+        <Navigation page="/" />
 
         <section>
           <div className="page-width pt-10 pb-12 md:pt-16 md:pb-14">
@@ -131,7 +119,7 @@ export default async function Home() {
             <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 mt-10">
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
-                  href="edit"
+                  href="/edit"
                   className="bg-white text-hero px-10 py-4 rounded-full font-bold text-xl shrink-0 hover:bg-[#ccd5ff]"
                 >
                   <Localized name="launch" />
@@ -260,7 +248,7 @@ export default async function Home() {
         </section>
       </div>
 
-      <Footer />
+      <Footer page="/" />
 
       <div
         className="fixed right-0 bottom-0"

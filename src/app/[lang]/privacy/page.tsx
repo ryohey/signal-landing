@@ -1,11 +1,14 @@
-import { Metadata } from "next"
-import { Footer } from "../../components/Footer/Footer"
-import Localized from "../../components/Localized"
-import { PageHeader } from "../../components/PageHeader/PageHeader"
-import { LocaleDate } from "./LocaleDate"
+import { Footer } from "../../../components/Footer/Footer"
+import Localized from "../../../components/Localized"
+import { PageHeader } from "../../../components/PageHeader/PageHeader"
+import { getMetadata } from "../../../l18n/getMetadata"
+import { getPageLanguage, LanguageParams } from "../../../l18n/getPageLanguage"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy | signal",
+export async function generateMetadata(props: LanguageParams) {
+  const { language, strings } = await getPageLanguage(props)
+  return getMetadata(language, "/privacy", {
+    title: `${strings["privacy-policy-title"]} | signal`,
+  })
 }
 
 const Section = ({
@@ -21,10 +24,12 @@ const Section = ({
   </section>
 )
 
-export default function Page() {
+export default async function Page(props: LanguageParams) {
+  const { language } = await getPageLanguage(props)
+
   return (
     <>
-      <PageHeader title={<Localized name="privacy-policy-title" />}>
+      <PageHeader page="/privacy" title={<Localized name="privacy-policy-title" />}>
         <p className="mt-6 max-w-[42em] text-lg">
           <Localized name="privacy-policy-description" />
         </p>
@@ -41,11 +46,11 @@ export default function Page() {
 
         <p className="pt-10 border-t border-line text-sm text-text-secondary">
           <Localized name="privacy-updated" />
-          <LocaleDate date={new Date("2024/05/03")} />
+          {new Date("2024/05/03").toLocaleDateString(language)}
         </p>
       </main>
 
-      <Footer />
+      <Footer page="/privacy" />
     </>
   )
 }
