@@ -4,18 +4,18 @@ import { SongNotes } from "../../songs/readNotes"
 
 // The colors that the editor gives to tracks
 const TRACK_COLORS = [
-  "#4f6bff",
-  "#e4863b",
+  "#7f95ff",
+  "#f0944a",
   "#e5bd3c",
   "#38c3dd",
   "#3ddc97",
-  "#8a5cf0",
-  "#e8488b",
+  "#a98bff",
+  "#f56aa3",
 ]
 
 /** Every track shows the same stretch of time, like in the arrange view */
-const SECONDS = 90
-const SECONDS_PER_MARK = 15
+const SECONDS = 60
+const SECONDS_PER_MARK = 10
 const MARKS = Array.from(
   { length: SECONDS / SECONDS_PER_MARK },
   (_, i) => i * SECONDS_PER_MARK,
@@ -48,7 +48,7 @@ const getPaths = ({ parts }: SongNotes) => {
         const x = Math.round(start * scale)
         const y = Math.round(PADDING + (top - pitch - 0.5) * row)
         const width = Math.max(Math.round(length * scale) - 1, 2)
-        const height = Math.max(Math.round(row), 4)
+        const height = Math.max(Math.round(row), 7)
         return `M${x} ${y}h${width}v${height}h-${width}z`
       })
       .join(""),
@@ -76,7 +76,9 @@ const SongTrack: FC<{ song: FeaturedSong; color: string }> = ({
           </svg>
         </span>
         <span className="min-w-0">
-          <span className="block truncate font-semibold">{name}</span>
+          <span className="line-clamp-2 break-words font-semibold leading-snug">
+            {name}
+          </span>
           <span className="block truncate text-sm text-text-secondary">
             {authorName}
           </span>
