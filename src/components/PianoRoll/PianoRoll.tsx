@@ -230,7 +230,7 @@ export const PianoRoll: FC<{
         aria-hidden="true"
         className="block w-full h-[clamp(15rem,38svh,24rem)]"
       />
-      <div className="page-width flex items-center gap-x-4 min-h-18 py-3">
+      <div className="page-width flex items-center gap-x-2 min-h-18 py-3">
         {songId !== undefined && (
           <button
             onClick={toggleSound}
@@ -249,6 +249,15 @@ export const PianoRoll: FC<{
             <Localized name={hasSound ? "sound-off" : "sound-on"} />
           </button>
         )}
+        <button
+          onClick={toggleMoving}
+          className="grid place-items-center size-10 shrink-0 rounded-full cursor-pointer hover:bg-white/15"
+        >
+          <span className="sr-only">
+            <Localized name={isMoving ? "roll-pause" : "roll-play"} />
+          </span>
+          {isMoving ? <PauseIcon /> : <PlayIcon />}
+        </button>
         {status === "failed" ? (
           <p role="alert" className="text-sm">
             <Localized name="play-failed" />
@@ -256,15 +265,6 @@ export const PianoRoll: FC<{
         ) : (
           children
         )}
-        <button
-          onClick={toggleMoving}
-          className="grid place-items-center size-10 -mr-3 ml-auto shrink-0 rounded-full cursor-pointer hover:bg-white/15"
-        >
-          <span className="sr-only">
-            <Localized name={isMoving ? "roll-pause" : "roll-play"} />
-          </span>
-          {isMoving ? <PauseIcon /> : <PlayIcon />}
-        </button>
       </div>
     </div>
   )

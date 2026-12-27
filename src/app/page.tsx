@@ -169,7 +169,7 @@ export default async function Home() {
             {heroSong && (
               <a
                 href={`/songs/${heroSong.id}`}
-                className="min-w-0 truncate text-sm hover:underline"
+                className="ml-2 min-w-0 truncate text-sm hover:underline"
               >
                 <span className="font-semibold">{heroSong.name}</span>
                 {heroSong.authorName && (
