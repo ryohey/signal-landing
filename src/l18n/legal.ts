@@ -50,6 +50,8 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "When you use signal in an AI app, that app sends us the song that its AI writes for you, such as its name, notes, instruments and tempo, and the changes you ask for. We do not ask for the rest of your conversation, your name or your email address, and you do not need an account.",
             "We use this only to show, play and change the song and to open it in the editor. The AI app handles your conversation under its own privacy policy.",
+            "These songs are stored without your name or account and deleted about 30 days after they were made. When you change a song, the new version is stored for 30 days of its own. Opening a song in the editor makes a copy, which is deleted about 30 days after it was last opened. Anyone who has the link to a song can open it during this time. To keep a song, open it in the editor and save it to your account.",
+            "To play a song, your browser or app loads the sounds from the public file service jsDelivr. Google and jsDelivr can see your IP address when files are loaded from them, and the logs of our servers can contain it.",
           ],
         },
         {
@@ -107,6 +109,8 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "Lorsque vous utilisez signal dans une application d'IA, celle-ci nous envoie le morceau que son IA écrit pour vous (nom, notes, instruments, tempo, etc.) et les modifications que vous demandez. Nous ne demandons ni le reste de votre conversation, ni votre nom, ni votre adresse e-mail, et vous n'avez pas besoin de compte.",
             "Nous utilisons ces données uniquement pour afficher, jouer et modifier le morceau et pour l'ouvrir dans l'éditeur. L'application d'IA traite votre conversation selon sa propre politique de confidentialité.",
+            "Ces morceaux sont conservés sans votre nom ni votre compte, et supprimés environ 30 jours après leur création. Lorsque vous modifiez un morceau, la nouvelle version est conservée pendant 30 jours à son tour. L'ouverture d'un morceau dans l'éditeur crée une copie, supprimée environ 30 jours après sa dernière ouverture. Toute personne qui a le lien d'un morceau peut l'ouvrir pendant cette période. Pour garder un morceau, ouvrez-le dans l'éditeur et enregistrez-le dans votre compte.",
+            "Pour jouer un morceau, votre navigateur ou votre application charge les sons depuis le service public de fichiers jsDelivr. Google et jsDelivr peuvent voir votre adresse IP lorsque des fichiers sont chargés depuis leurs serveurs, et les journaux de nos serveurs peuvent la contenir.",
           ],
         },
         {
@@ -163,6 +167,8 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           paragraphs: [
             "AIアプリでsignalを使うと、AIがあなたのために書いた曲(曲名、音符、音色、テンポなど)と、あなたが頼んだ変更が、そのアプリから送られます。会話のほかの部分、名前、メールアドレスは求めません。アカウントも要りません。",
             "受け取ったデータは、曲を表示、再生、変更し、エディタで開くためだけに使います。会話の内容は、AIアプリ側のプライバシーポリシーに従って扱われます。",
+            "曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。エディタで開くと複製を作り、最後に開いてから約30日で削除します。その間、曲のリンクを知っている人は誰でも開けます。残したい曲は、エディタで開いてアカウントに保存してください。",
+            "曲を再生するとき、ブラウザやアプリは公開のファイル配信サービスjsDelivrから音源を読み込みます。ファイルの読み込み時に、GoogleとjsDelivrにはIPアドレスが伝わります。当社のサーバーの記録にもIPアドレスが残ることがあります。",
           ],
         },
         {
