@@ -102,7 +102,8 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           ],
         },
         {
-          title: "Utilisation depuis des applications d'IA comme ChatGPT et Claude",
+          title:
+            "Utilisation depuis des applications d'IA comme ChatGPT et Claude",
           paragraphs: [
             "Lorsque vous utilisez signal dans une application d'IA, celle-ci nous envoie le morceau que son IA écrit pour vous (nom, notes, instruments, tempo, etc.) et les modifications que vous demandez. Nous ne demandons ni le reste de votre conversation, ni votre nom, ni votre adresse e-mail, et vous n'avez pas besoin de compte.",
             "Nous utilisons ces données uniquement pour afficher, jouer et modifier le morceau et pour l'ouvrir dans l'éditeur. L'application d'IA traite votre conversation selon sa propre politique de confidentialité.",
