@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <>
       <Navigation />
-      <div className="max-w-4xl w-[90%] mx-auto">
+      <div className="page-width [&_p]:max-w-3xl">
         <h1 className="mt-16 text-3xl font-bold mt-4">
           <Localized name="privacy-policy-title" />
         </h1>
