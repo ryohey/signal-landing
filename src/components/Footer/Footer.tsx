@@ -1,18 +1,7 @@
 import Localized from "../Localized"
 
-const Link = ({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) => (
-  <a
-    href={href}
-    className="text-xs text-white opacity-50 no-underline hover:opacity-100"
-  >
-    {children}
-  </a>
+const Link = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a href={href} className="text-xs text-white opacity-50 no-underline hover:opacity-100">{children}</a>
 )
 
 export const Footer = () => {

@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Architecture
 
-This is a Next.js 15 application for the Signal MIDI Editor landing page. The project uses:
+This is a Next.js 16 application for the Signal MIDI Editor landing page. The project uses:
 
 - **Next.js App Router** (`src/app/`) - Modern Next.js routing with React Server Components
 - **Tailwind CSS v4** - Utility-first CSS framework with custom theme configuration
@@ -21,7 +21,7 @@ This is a Next.js 15 application for the Signal MIDI Editor landing page. The pr
 
 - `src/app/` - Next.js app router pages and layouts
   - `layout.tsx` - Root layout with Google Analytics and multilingual meta tags
-  - `page.tsx` - Main landing page with hero, features, and sponsor sections
+  - `page.tsx` - Main landing page with hero, published songs, features, sponsor and support sections
   - `privacy/` - Privacy policy page with localized content
   - `support/` - Support page
 - `src/components/` - Reusable React components
@@ -29,6 +29,12 @@ This is a Next.js 15 application for the Signal MIDI Editor landing page. The pr
   - `Footer/` - Site footer
   - `Navigation/` - Header navigation with logo and social links
   - `Localized.tsx` - Internationalization helper component
+  - `PianoRoll/` - The song that scrolls under the hero, drawn on a canvas in the browser
+  - `SongTracks/` - Published songs as the tracks of an arrangement, rendered on the server
+- `src/songs/` - The songs that people published with signal
+  - `featured.ts` - Which songs are on the page, picked by hand
+  - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`SIGNAL_API_URL` points it somewhere else)
+  - `readNotes.ts` - Reads the notes of a MIDI file
 - `src/l18n/` - Localization system
   - `localization.ts` - Translation strings for en, fr, ja, zh-Hans, zh-Hant
   - `useLocalization.ts` - React hook for accessing translations
@@ -41,6 +47,12 @@ The project uses Tailwind CSS v4 for styling:
 - Reusable React components with Tailwind classes for styling
 - Custom CSS variables for brand colors (primary, background, text colors)
 
+### Published songs
+
+The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API. When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.
+
+`https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
+
 ### Internationalization System
 
 Custom i18n implementation:
@@ -51,9 +63,9 @@ Custom i18n implementation:
 
 ### Key Features
 
-- Landing page for Signal MIDI Editor with hero section, features list, and sponsor information
+- Landing page for Signal MIDI Editor with hero section, published songs, features list, and sponsor information
 - Multi-language support (English, French, Japanese, Simplified Chinese, Traditional Chinese)
 - External integrations: Google Analytics, Carbon Ads, GitHub Sponsors
 - Links to app stores (Mac App Store, Microsoft Store) and social platforms
 - Privacy policy and support pages
-- Responsive design optimized for desktop browsers
+- Responsive design for desktop, tablet and phone
