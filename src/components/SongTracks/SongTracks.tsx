@@ -62,7 +62,7 @@ const SongTrack: FC<{ song: FeaturedSong; color: string }> = ({
   <li className="border-t border-line">
     <a
       href={`/songs/${id}`}
-      className="group grid md:grid-cols-[18rem_1fr] hover:bg-surface-raised"
+      className="group grid md:grid-cols-[20rem_1fr] hover:bg-surface-raised"
     >
       <div className="flex items-center gap-4 pt-4 pb-3 md:py-0 md:pr-4 min-w-0">
         <span
@@ -116,7 +116,7 @@ const SongTrack: FC<{ song: FeaturedSong; color: string }> = ({
 export const SongTracks: FC<{ songs: FeaturedSong[] }> = ({ songs }) => (
   <div>
     <div
-      className="md:ml-72 flex text-xs text-text-secondary tabular-nums"
+      className="md:ml-80 flex text-xs text-text-secondary tabular-nums"
       aria-hidden="true"
     >
       {MARKS.map((mark) => (

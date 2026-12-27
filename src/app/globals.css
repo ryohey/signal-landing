@@ -26,6 +26,8 @@
   letter-spacing: -0.025em;
   line-height: 1;
   text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 body {

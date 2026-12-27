@@ -12,6 +12,6 @@ export const featuredSongIds = [
   "okVtab7rk45qQmSF6fDo", // 急変
   "sF1iirVPJAOxXieAtz6Z", // void lands level 1-1
   "tjKYBk39iEDPFfdI2aPj", // right here u found me!!
-  "jvRJGONLjeGCrrty21s0", // double triple whopper chopper
+  "UYlVK12V0gMox5VSlfpC", // 1,2,3,FOOOOUR
   "nA5sjaitngxkkns7LOMU", // Serendipity
 ]

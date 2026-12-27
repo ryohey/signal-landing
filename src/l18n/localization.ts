@@ -1,3 +1,5 @@
+// \u200b marks where large headings may break. Without spaces between words,
+// they would otherwise break in the middle of one.
 export default {
   en: {
     "landing-title": "signal - Online MIDI Editor",
@@ -126,7 +128,7 @@ export default {
   },
   ja: {
     "landing-title": "signal - オンラインMIDIシーケンサ",
-    "app-intro": "ブラウザで音楽が作れる",
+    "app-intro": "ブラウザで\u200b音楽が\u200b作れる",
     "app-desc": "すぐに使えるMIDI編集フリーソフト",
     launch: "起動",
     "supported-browsers-label": "対応ブラウザ (パソコン・タブレット):",
@@ -162,7 +164,7 @@ export default {
     "sponsor-intro":
       "signalは週末に趣味で作っているアプリです。もしブラウザで動作する軽量な作曲ソフトというコンセプトに共感してもらえたら、ぜひご支援ください。",
     "support-github-desctiption": "GitHubで不具合報告や要望を送る",
-    "become-sponsor": "スポンサーになりませんか？",
+    "become-sponsor": "スポンサーに\u200bなりませんか？",
     "open-github-sponsors": "GitHub Sponsorsを開く",
     "follow-twitter": "Twitterで更新情報を確認する",
     "bug-report": "バグ報告 / 機能リクエスト",
@@ -187,7 +189,7 @@ export default {
   },
   "zh-Hans": {
     "landing-title": "signal - 在线 MIDI 编辑器",
-    "app-intro": "在浏览器中编辑曲目",
+    "app-intro": "在浏览器中\u200b编辑曲目",
     "app-desc": "无需安装任何东西即可开始创作曲目",
     launch: "开始",
     "supported-browsers-label": "支持的浏览器（桌面端和平板电脑）：",
@@ -248,7 +250,7 @@ export default {
   },
   "zh-Hant": {
     "landing-title": "signal - 線上 MIDI 編輯器",
-    "app-intro": "在瀏覽器中製作音樂",
+    "app-intro": "在瀏覽器中\u200b製作音樂",
     "app-desc": "可立即使用的MIDI編輯自由軟體",
     launch: "啟動",
     "supported-browsers-label": "支援的瀏覽器（桌機和平板電腦）：",
