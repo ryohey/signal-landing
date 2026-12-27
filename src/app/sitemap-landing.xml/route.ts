@@ -3,9 +3,8 @@ import { getPageLanguages, getUrl, PAGE_PATHS } from "../../l18n/languages"
 export const dynamic = "force-static"
 
 /**
- * The pages of this app. signalmidi.app/sitemap.xml belongs to the community
- * pages, so this one has a name of its own. The pages themselves say which of
- * them are the same in another language.
+ * The pages of this app. The name says so because other apps share the domain.
+ * The pages themselves say which of them are the same in another language.
  */
 export const GET = () => {
   const urls = PAGE_PATHS.flatMap((page) =>
