@@ -1,5 +1,5 @@
 import { FC } from "react"
-import { LocalizationKey } from "../../l18n/useLocalization"
+import { LocalizationKey } from "../../l18n/LanguageProvider"
 import Localized from "../Localized"
 
 interface FeatureProps {

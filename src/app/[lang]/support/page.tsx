@@ -1,13 +1,17 @@
-import { Metadata } from "next"
-import { Footer } from "../../components/Footer/Footer"
-import Localized from "../../components/Localized"
-import discordIcon from "../../components/Navigation/images/discord-icon.svg"
-import { PageHeader } from "../../components/PageHeader/PageHeader"
+import { Footer } from "../../../components/Footer/Footer"
+import Localized from "../../../components/Localized"
+import discordIcon from "../../../components/Navigation/images/discord-icon.svg"
+import { PageHeader } from "../../../components/PageHeader/PageHeader"
+import { getMetadata } from "../../../l18n/getMetadata"
+import { getPageLanguage, LanguageParams } from "../../../l18n/getPageLanguage"
 import githubIcon from "../images/github-icon.svg"
 import twitterIcon from "../images/iconmonstr-twitter-1.svg"
 
-export const metadata: Metadata = {
-  title: "Support | signal",
+export async function generateMetadata(props: LanguageParams) {
+  const { language, strings } = await getPageLanguage(props)
+  return getMetadata(language, "/support", {
+    title: `${strings["support"]} | signal`,
+  })
 }
 
 const Section = ({
@@ -52,7 +56,7 @@ const Section = ({
 export default function Page() {
   return (
     <>
-      <PageHeader title={<Localized name="support" />} />
+      <PageHeader page="/support" title={<Localized name="support" />} />
 
       <main className="page-width py-8 md:py-14">
         <Section
@@ -81,7 +85,7 @@ export default function Page() {
         />
       </main>
 
-      <Footer />
+      <Footer page="/support" />
     </>
   )
 }

@@ -1,19 +1,22 @@
+import { FC } from "react"
+import { PagePath } from "../../l18n/languages"
+import { LanguageLinks } from "../LanguageLinks/LanguageLinks"
 import Localized from "../Localized"
+import { PageLink } from "../PageLink"
 
-const Link = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} className="text-xs text-white opacity-50 no-underline hover:opacity-100">{children}</a>
-)
+const LINK_CLASS = "text-xs text-white opacity-50 no-underline hover:opacity-100"
 
-export const Footer = () => {
+export const Footer: FC<{ page: PagePath }> = ({ page }) => {
   return (
-    <footer>
-      <div className="flex gap-4 py-8 justify-center items-center max-w-4xl w-full mx-auto">
-        <Link href="/support">
+    <footer className="page-width py-8">
+      <LanguageLinks page={page} />
+      <div className="flex gap-4 mt-5 justify-center items-center">
+        <PageLink page="/support" className={LINK_CLASS}>
           <Localized name="support" />
-        </Link>
-        <Link href="/privacy">
+        </PageLink>
+        <PageLink page="/privacy" className={LINK_CLASS}>
           <Localized name="privacy-policy-title" />
-        </Link>
+        </PageLink>
       </div>
     </footer>
   )

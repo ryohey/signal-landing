@@ -3,6 +3,8 @@
 export default {
   en: {
     "landing-title": "signal - Online MIDI Editor",
+    "landing-description":
+      "Fully open-sourced online MIDI editor. Start creating music without installing anything.",
     "app-intro": "Fully Open-sourced Online MIDI Editor",
     "app-desc": "Start creating music without installing anything",
     launch: "Launch",
@@ -70,12 +72,14 @@ export default {
   },
   fr: {
     "landing-title": "signal - Éditeur MIDI en ligne",
+    "landing-description":
+      "Éditeur MIDI en ligne complètement open-source. Commencez à créer de la musique sans rien installer.",
     "app-intro": "Éditeur MIDI en ligne complètement open-source",
     "app-desc": "Commencez à créer de la musique sans rien installer",
     launch: "Lancer",
     "supported-browsers-label": "Fonctionne sur les navigateurs (ordinateur et tablette):",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
-    "store-intro": "Une version en ligne?",
+    "store-intro": "Une version hors ligne?",
     songs: "Morceaux",
     "songs-title": "Créés avec signal",
     "songs-description":
@@ -138,6 +142,8 @@ export default {
   },
   ja: {
     "landing-title": "signal - オンラインMIDIシーケンサ",
+    "landing-description":
+      "ブラウザで音楽が作れる、すぐに使えるMIDI編集フリーソフト。インストールは不要です。",
     "app-intro": "ブラウザで\u200b音楽が\u200b作れる",
     "app-desc": "すぐに使えるMIDI編集フリーソフト",
     launch: "起動",
@@ -204,12 +210,14 @@ export default {
   },
   "zh-Hans": {
     "landing-title": "signal - 在线 MIDI 编辑器",
+    "landing-description":
+      "在浏览器中编辑曲目的在线 MIDI 编辑器。无需安装任何东西即可开始创作。",
     "app-intro": "在浏览器中\u200b编辑曲目",
     "app-desc": "无需安装任何东西即可开始创作曲目",
     launch: "开始",
     "supported-browsers-label": "支持的浏览器（桌面端和平板电脑）：",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
-    "store-intro": "Want offline version?",
+    "store-intro": "需要离线版本？",
     songs: "曲目",
     "songs-title": "用 signal 创作的曲目",
     "songs-description":
@@ -226,9 +234,9 @@ export default {
     "feature-midi-file": "全功能 MIDI 编辑器",
     "feature-midi-file-description":
       "使用多轨钢琴卷编辑器自由编排。您可以使用力度、弯音、情绪和调制等控制器来创作出富有表现力的曲目。",
-    "feature-soundfont": "Supports SoundFonts",
+    "feature-soundfont": "支持 SoundFont 音色库",
     "feature-soundfont-description":
-      "With our specially developed high-performance sound module, you can load your sound fonts and play sounds seamlessly.",
+      "借助专门开发的高性能音频模块，您可以加载自己的 SoundFont，流畅地播放声音。",
     "feature-time-signature": "支持除 4/4 以外的拍号和 300+ BPM",
     "feature-time-signature-description":
       "您可以使用可视化编辑器自由更改曲目中的速度和拍号。",
@@ -248,14 +256,14 @@ export default {
     "become-sponsor": "成为赞助商",
     "open-github-sponsors": "前往 GitHub Sponsors",
     "follow-twitter": "关注 Twitter 以获取更新",
-    "bug-report": "Bug report / Feature request",
+    "bug-report": "错误报告 / 功能建议",
     "bug-report-description":
-      "Bug reports and feature requests are accepted on GitHub Issues.",
-    "open-github-issues": "Open GitHub Issues",
-    community: "Community",
+      "欢迎在 GitHub Issues 上提交错误报告和功能建议。",
+    "open-github-issues": "前往 GitHub Issues",
+    community: "社区",
     "community-description":
-      "Ask questions about how to use it, share your music, and more in the official Discord community.",
-    "join-discord": "Join Discord",
+      "欢迎在官方 Discord 社区询问使用方法、分享您的音乐。",
+    "join-discord": "加入 Discord",
     twitter: "Twitter",
     "privacy-policy-title": "Privacy Policy",
     "privacy-policy-description":
@@ -270,12 +278,14 @@ export default {
   },
   "zh-Hant": {
     "landing-title": "signal - 線上 MIDI 編輯器",
+    "landing-description":
+      "在瀏覽器中製作音樂的線上 MIDI 編輯器。無需安裝，可立即使用的自由軟體。",
     "app-intro": "在瀏覽器中\u200b製作音樂",
     "app-desc": "可立即使用的MIDI編輯自由軟體",
     launch: "啟動",
     "supported-browsers-label": "支援的瀏覽器（桌機和平板電腦）：",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
-    "store-intro": "Want offline version?",
+    "store-intro": "需要離線版本嗎？",
     songs: "曲目",
     "songs-title": "用 signal 創作的曲目",
     "songs-description":
@@ -292,9 +302,9 @@ export default {
     "feature-midi-file": "全能 MIDI 編輯器",
     "feature-midi-file-description":
       "用多軌鋼琴卷軸來自由自在地作曲吧！當然也能使用力度、滑音、表情和顫音等控制功能創造出豐富情感的曲子。",
-    "feature-soundfont": "Supports SoundFonts",
+    "feature-soundfont": "支援 SoundFont 音色庫",
     "feature-soundfont-description":
-      "With our specially developed high-performance sound module, you can load your sound fonts and play sounds seamlessly.",
+      "透過專門開發的高效能音訊模組，您可以載入自己的 SoundFont，流暢地播放聲音。",
     "feature-time-signature": "支援 4/4 以外的拍號以及高於 300 BPM 的拍速",
     "feature-time-signature-description":
       "您可使用圖形編輯器，自由更改曲目中任何地方的速度和拍號。",
