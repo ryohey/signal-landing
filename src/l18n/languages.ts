@@ -29,16 +29,17 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 export const LANGUAGES = Object.keys(LANGUAGE_PATHS) as Language[]
 
-export type PagePath = "/" | "/support" | "/privacy"
+export type PagePath = "/" | "/support" | "/privacy" | "/terms"
 
 /**
- * The languages that a page is written in. The privacy policy is still in
- * English on the Chinese pages.
+ * The languages that a page is written in. The other languages show the privacy
+ * policy and the terms in English.
  */
 const PAGE_LANGUAGES: Record<PagePath, Language[]> = {
   "/": LANGUAGES,
   "/support": LANGUAGES,
   "/privacy": ["en", "fr", "ja"],
+  "/terms": ["en", "ja"],
 }
 
 export const PAGE_PATHS = Object.keys(PAGE_LANGUAGES) as PagePath[]
