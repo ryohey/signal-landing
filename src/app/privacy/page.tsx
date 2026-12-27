@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 import { Footer } from "../../components/Footer/Footer"
 import Localized from "../../components/Localized"
-import { Navigation } from "../../components/Navigation/Navigation"
+import { PageHeader } from "../../components/PageHeader/PageHeader"
 import { LocaleDate } from "./LocaleDate"
 
 export const metadata: Metadata = {
@@ -15,41 +15,35 @@ const Section = ({
   title: React.ReactNode
   children: React.ReactNode
 }) => (
-  <section className="my-12">
-    <h2 className="text-xl font-bold mt-8">{title}</h2>
-    <div className="mt-4">{children}</div>
+  <section className="grid md:grid-cols-[22rem_1fr] gap-x-16 gap-y-3 py-10 border-t border-line first:border-t-0">
+    <h2 className="text-xl font-semibold leading-snug">{title}</h2>
+    <p className="max-w-[42em] text-lg text-text-secondary">{children}</p>
   </section>
 )
 
 export default function Page() {
   return (
     <>
-      <Navigation />
-      <div className="max-w-4xl w-[90%] mx-auto">
-        <h1 className="mt-16 text-3xl font-bold mt-4">
-          <Localized name="privacy-policy-title" />
-        </h1>
-        <p>
+      <PageHeader title={<Localized name="privacy-policy-title" />}>
+        <p className="mt-6 max-w-[42em] text-lg">
           <Localized name="privacy-policy-description" />
         </p>
+      </PageHeader>
 
+      <main className="page-width py-8 md:py-14">
         <Section title={<Localized name="privacy-data-title" />}>
-          <p>
-            <Localized name="privacy-data-description" />
-          </p>
+          <Localized name="privacy-data-description" />
         </Section>
 
         <Section title={<Localized name="privacy-analytics-title" />}>
-          <p>
-            <Localized name="privacy-analytics-description" />
-          </p>
+          <Localized name="privacy-analytics-description" />
         </Section>
 
-        <p>
+        <p className="pt-10 border-t border-line text-sm text-text-secondary">
           <Localized name="privacy-updated" />
           <LocaleDate date={new Date("2024/05/03")} />
         </p>
-      </div>
+      </main>
 
       <Footer />
     </>

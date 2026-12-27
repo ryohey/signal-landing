@@ -1,9 +1,13 @@
 import { GoogleAnalytics } from "@next/third-parties/google"
-import { Inter } from "next/font/google"
+import { Inter, Source_Sans_3 } from "next/font/google"
 import { Provider } from "./Provider"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
+})
 
 export default function RootLayout({
   children,
@@ -12,7 +16,7 @@ export default function RootLayout({
 }>) {
   return (
     <Provider>
-      <html lang="en">
+      <html lang="en" className={`${inter.variable} ${sourceSans.variable}`}>
         <GoogleAnalytics gaId="G-C4N96XS293" />
         <head>
           <link rel="canonical" href="https://signalmidi.app/" />
