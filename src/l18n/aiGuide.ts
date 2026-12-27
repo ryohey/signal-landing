@@ -64,7 +64,7 @@ const texts: Partial<Record<Language, AiGuide>> = {
         title: "With your signal account",
         paragraphs: [
           "When you ask for your own songs, ChatGPT or Claude asks you to connect your account. You do this once. It stays connected until you end it, or do not use it for 180 days.",
-          "After that, new songs are saved to your account, and your songs are changed in place. The version from before stays for 30 days, and you can ask the AI to go back to it. When a published song is changed, everyone sees the change at once.",
+          "After that, new songs are saved to your account, and your songs are changed in place. The version from before stays in the version history of the song, and you can ask the AI to go back to it. When a published song is changed, everyone sees the change at once.",
           "You can disconnect the app in the editor, under “Connected apps” in the user settings.",
         ],
       },
@@ -78,7 +78,7 @@ const texts: Partial<Record<Language, AiGuide>> = {
       {
         title: "When something does not work",
         paragraphs: [
-          "If a song does not open, it may be older than 30 days. Ask the AI to write it again.",
+          "If a song in an old conversation does not play or open, it may be older than 30 days, or you have disconnected the app since. Ask the AI to show or write it again.",
           "If your songs do not show up, disconnect the app in the user settings of the editor and connect it again.",
           "For anything else, contact us through the support page.",
         ],
@@ -137,7 +137,7 @@ const texts: Partial<Record<Language, AiGuide>> = {
         title: "signalのアカウントとつなぐ",
         paragraphs: [
           "自分の曲を見せるよう頼むと、ChatGPTやClaudeがアカウントの連携を求めます。連携は1回だけで、解除するか、180日間使わないと終わります。",
-          "連携すると、新しい曲はアカウントに保存され、自分の曲はそのまま書き換わります。変更前の版は30日間残り、AIに頼めば戻せます。公開中の曲を変更すると、その変更はすぐに誰にでも見えます。",
+          "連携すると、新しい曲はアカウントに保存され、自分の曲はそのまま書き換わります。変更前の版は曲の変更履歴に残り、AIに頼めば戻せます。公開中の曲を変更すると、その変更はすぐに誰にでも見えます。",
           "連携は、エディタのユーザー設定の「連携中のアプリ」から解除できます。",
         ],
       },
@@ -151,7 +151,7 @@ const texts: Partial<Record<Language, AiGuide>> = {
       {
         title: "うまく動かないとき",
         paragraphs: [
-          "曲が開かない場合は、30日が過ぎているかもしれません。AIにもう一度書いてもらってください。",
+          "前の会話の曲が再生できない、または開けない場合は、30日が過ぎたか、連携を解除したためかもしれません。もう一度表示するか書くよう、AIに頼んでください。",
           "自分の曲が出てこない場合は、エディタのユーザー設定で連携を解除し、つなぎ直してください。",
           "そのほかの質問は、サポートページからご連絡ください。",
         ],
