@@ -9,52 +9,37 @@ import wavFile from "./images/wav-file.svg"
 
 export const FeatureList: FC = () => {
   return (
-    <div className="grid grid-cols-[repeat(auto-fill,minmax(20rem,1fr))] gap-8">
+    <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12">
       <Feature
-        backgroundColor="#3c2fd740"
-        iconBackgroundColor="#3c2fd7"
         iconSrc={midiLogo.src}
-        iconWidth={"3rem"}
         titleKey="feature-midi-file"
         descriptionKey="feature-midi-file-description"
       />
       <Feature
-        backgroundColor="#91322c73"
-        iconBackgroundColor="#e7372c"
         iconSrc={soundFontIcon.src}
         titleKey="feature-soundfont"
         descriptionKey="feature-soundfont-description"
       />
       <Feature
-        backgroundColor="#ff99002f"
-        iconBackgroundColor="#ff9900"
         iconSrc={wavFile.src}
-        iconWidth={"1.8rem"}
         titleKey="feature-export-audio"
         descriptionKey="feature-export-audio-description"
       />
       <Feature
-        backgroundColor="#249f9f2f"
-        iconBackgroundColor="#249f9f"
         iconSrc={synthesizerKeyboard.src}
         titleKey="feature-midi-io"
         descriptionKey="feature-midi-io-description"
       />
       <Feature
-        backgroundColor="#3d2fd727"
-        iconBackgroundColor="#3c2fd7"
         iconSrc={chartIcon.src}
-        iconWidth={"1.6rem"}
         titleKey="feature-time-signature"
         descriptionKey="feature-time-signature-description"
       />
       <Feature
-        backgroundColor="#ff99002f"
-        iconBackgroundColor="#ff9900"
         iconSrc={pwaLogo.src}
         titleKey="feature-pwa"
         descriptionKey="feature-pwa-description"
       />
-    </div>
+    </ul>
   )
 }

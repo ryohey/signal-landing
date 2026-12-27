@@ -1,19 +1,41 @@
 @import "tailwindcss";
 
+/* The surfaces and the accent are the ones of the editor */
 @theme {
   --color-primary: hsl(230, 70%, 55%);
-  --color-background: #1f1f23;
-  --color-background-secondary: hsl(245deg 5% 16%);
+  --color-background: hsl(228, 10%, 13%);
+  --color-surface: hsl(228, 10%, 16%);
+  --color-surface-raised: hsl(227, 10%, 22%);
+  --color-line: hsl(224, 12%, 26%);
   --color-text: white;
-  --color-text-secondary: rgba(255, 255, 255, 0.5);
+  --color-text-secondary: hsl(223, 14%, 70%);
   --color-pink-500: #bb5d90;
+  --font-display:
+    var(--font-source-sans), var(--font-inter), system-ui, sans-serif;
+}
+
+@utility page-width {
+  width: min(76rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+/* The letters of the logo */
+@utility text-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-wrap: balance;
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, Helvetica Neue,
-    sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   background: var(--color-background);
   color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }

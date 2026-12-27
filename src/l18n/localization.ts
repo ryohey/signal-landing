@@ -7,6 +7,13 @@ export default {
     "supported-browsers-label": "Supported browsers (desktop and tablet):",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
     "store-intro": "Want offline version?",
+    songs: "Songs",
+    "songs-title": "Made with signal",
+    "songs-description":
+      "People write these songs in the editor and publish them. Open one to listen.",
+    "songs-more": "More songs",
+    "roll-play": "Play the animation",
+    "roll-pause": "Pause the animation",
     features: "Features",
     "feature-midi-file": "Fully equipped MIDI editor",
     "feature-midi-file-description":
@@ -62,6 +69,13 @@ export default {
     "supported-browsers-label": "Fonctionne sur les navigateurs (ordinateur et tablette):",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
     "store-intro": "Une version en ligne?",
+    songs: "Morceaux",
+    "songs-title": "Créés avec signal",
+    "songs-description":
+      "Ces morceaux ont été écrits dans l'éditeur, puis publiés par leurs auteurs. Ouvrez-en un pour l'écouter.",
+    "songs-more": "Plus de morceaux",
+    "roll-play": "Lancer l'animation",
+    "roll-pause": "Mettre l'animation en pause",
     features: "Fonctionnalités",
     "feature-midi-file": "Éditeur MIDI complet",
     "feature-midi-file-description":
@@ -118,6 +132,13 @@ export default {
     "supported-browsers-label": "対応ブラウザ (パソコン・タブレット):",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
     "store-intro": "オフラインで使えるアプリ版はこちら",
+    songs: "みんなの曲",
+    "songs-title": "signalで作られた曲",
+    "songs-description":
+      "エディターで作って公開された曲です。開くと聴けます。",
+    "songs-more": "ほかの曲を聴く",
+    "roll-play": "アニメーションを再生",
+    "roll-pause": "アニメーションを一時停止",
     features: "機能",
     "feature-midi-file": "フル機能のMIDIエディター",
     "feature-midi-file-description":
@@ -172,6 +193,13 @@ export default {
     "supported-browsers-label": "支持的浏览器（桌面端和平板电脑）：",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
     "store-intro": "Want offline version?",
+    songs: "曲目",
+    "songs-title": "用 signal 创作的曲目",
+    "songs-description":
+      "这些曲目由用户在编辑器中创作并公开。打开即可聆听。",
+    "songs-more": "更多曲目",
+    "roll-play": "播放动画",
+    "roll-pause": "暂停动画",
     features: "功能",
     "feature-midi-file": "全功能 MIDI 编辑器",
     "feature-midi-file-description":
@@ -226,6 +254,13 @@ export default {
     "supported-browsers-label": "支援的瀏覽器（桌機和平板電腦）：",
     "supported-browsers-body": "Google Chrome / Firefox / Safari",
     "store-intro": "Want offline version?",
+    songs: "曲目",
+    "songs-title": "用 signal 創作的曲目",
+    "songs-description":
+      "這些曲目由使用者在編輯器中創作並公開。打開即可聆聽。",
+    "songs-more": "更多曲目",
+    "roll-play": "播放動畫",
+    "roll-pause": "暫停動畫",
     features: "功能",
     "feature-midi-file": "全能 MIDI 編輯器",
     "feature-midi-file-description":

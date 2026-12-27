@@ -3,9 +3,14 @@ import { FeatureList } from "../components/FeatureList/FeatureList"
 import { Footer } from "../components/Footer/Footer"
 import Localized from "../components/Localized"
 import { Navigation } from "../components/Navigation/Navigation"
+import { defaultNotes } from "../components/PianoRoll/defaultNotes"
+import { PianoRoll } from "../components/PianoRoll/PianoRoll"
+import { SongTracks } from "../components/SongTracks/SongTracks"
+import discordIcon from "../components/Navigation/images/discord-icon.svg"
+import { loadFeaturedSongs } from "../songs/loadFeaturedSongs"
+import { SongNotes } from "../songs/readNotes"
 import "./carbon.css"
 import githubIcon from "./images/github-icon.svg"
-import favoriteIcon from "./images/iconmonstr-favorite-4.svg"
 import twitterIcon from "./images/iconmonstr-twitter-1.svg"
 import macAppStore from "./images/mac-app-store.svg"
 import microsoftStore from "./images/microsoft-store.svg"
@@ -32,34 +37,34 @@ export const metadata: Metadata = {
   },
 }
 
-const SectionContent = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) => (
-  <div className={`py-20 max-w-4xl w-[90%] mx-auto ${className || ""}`}>
-    {children}
-  </div>
-)
+/** Only what the piano roll repeats, since all of it is sent to the browser */
+const HERO_SECONDS = 60
+
+const cutNotes = ({ parts, duration }: SongNotes): SongNotes => ({
+  duration: Math.min(duration, HERO_SECONDS),
+  parts: parts
+    .map((notes) =>
+      notes
+        .filter(({ start }) => start < HERO_SECONDS)
+        .map(({ pitch, start, length }) => ({
+          pitch,
+          start: Math.round(start * 1000) / 1000,
+          length: Math.round(length * 1000) / 1000,
+        })),
+    )
+    .filter((notes) => notes.length > 0),
+})
 
 const Section = ({
   title,
   children,
-  className,
 }: {
   title: React.ReactNode
   children: React.ReactNode
-  className?: string
 }) => (
-  <section className={className}>
-    <SectionContent className="flex max-md:flex-col-reverse">
-      <div className="flex-1 flex flex-col">
-        <h3 className="text-2xl font-bold mb-6">{title}</h3>
-        {children}
-      </div>
-    </SectionContent>
+  <section className="page-width py-16 md:py-24">
+    <h2 className="text-display text-4xl md:text-5xl">{title}</h2>
+    {children}
   </section>
 )
 
@@ -76,7 +81,7 @@ const StoreLink = ({
     <img
       src={src}
       alt={alt}
-      className="h-12 bg-black border border-white/30 rounded transition-all duration-200 hover:border-white"
+      className="h-11 bg-black border border-black rounded-md hover:border-white"
     />
   </a>
 )
@@ -89,113 +94,168 @@ const SupportRow = ({
 }: {
   href: string
   iconSrc: string
-  linkText: string
+  linkText: React.ReactNode
   description: React.ReactNode
 }) => (
-  <div className="flex items-center mb-4">
+  <li>
     <a
       href={href}
-      className="text-sm inline-flex border-2 border-gray-600 rounded px-4 py-2 text-white no-underline items-center shrink-0"
+      className="flex items-center gap-4 -mx-3 p-3 rounded-lg hover:bg-surface-raised"
     >
-      <img src={iconSrc} className="mr-3" />
-      {linkText}
+      <img src={iconSrc} alt="" className="size-6" />
+      <span>
+        <span className="block font-semibold">{linkText}</span>
+        <span className="block text-sm text-text-secondary">{description}</span>
+      </span>
     </a>
-    <span className="pl-4 text-sm opacity-60">{description}</span>
-  </div>
+  </li>
 )
 
-export default function Home() {
+export default async function Home() {
+  const songs = await loadFeaturedSongs()
+  const heroSong = songs.at(0)
+
   return (
     <>
-      <Navigation />
+      <div className="bg-primary">
+        <Navigation />
 
-      <section className="text-white overflow-hidden">
-        <SectionContent className="flex flex-col md:flex-row gap-8">
-          <div>
-            <h1 className="font-extrabold text-5xl leading-none mb-4">
+        <section>
+          <div className="page-width pt-10 pb-12 md:pt-16 md:pb-14">
+            <h1 className="text-display text-[clamp(2.75rem,7.2vw,6.25rem)] max-w-[14em]">
               <Localized name="app-intro" />
             </h1>
-            <p className="text-2xl leading-none">
+            <p className="text-xl md:text-2xl mt-5">
               <Localized name="app-desc" />
             </p>
-            <div className="flex mt-12 items-center gap-4">
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8 mt-10">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href="edit"
+                  className="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl shrink-0 hover:bg-[#e3e8ff]"
+                >
+                  <Localized name="launch" />
+                </a>
+                <p className="text-sm text-white/85">
+                  <Localized name="supported-browsers-label" />
+                  <br />
+                  <Localized name="supported-browsers-body" />
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-white/85 mb-2">
+                  <Localized name="store-intro" />
+                </p>
+                <div className="flex gap-3">
+                  <StoreLink
+                    href="https://apps.apple.com/us/app/signal-midi-editor/id6499489458"
+                    src={macAppStore.src}
+                    alt="Mac App Store"
+                  />
+                  <StoreLink
+                    href="https://apps.microsoft.com/store/detail/9NTLRJSL8SZC?cid=DevShareMCLPCB"
+                    src={microsoftStore.src}
+                    alt="Microsoft Store"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <PianoRoll notes={heroSong ? cutNotes(heroSong.notes) : defaultNotes}>
+            {heroSong && (
               <a
-                href="edit"
-                className="bg-primary px-12 py-4 rounded-full no-underline text-text font-bold inline-block text-xl border-2 border-transparent transition-all duration-200 shadow-[0_1rem_7rem_#0000004f] flex-shrink-0 hover:bg-[color-mix(in_srgb,var(--color-primary),white_20%)]"
+                href={`/songs/${heroSong.id}`}
+                className="min-w-0 truncate text-sm hover:underline"
               >
-                <Localized name="launch" />
+                <span className="font-semibold">{heroSong.name}</span>
+                {heroSong.authorName && (
+                  <span className="ml-3 text-white/85">
+                    {heroSong.authorName}
+                  </span>
+                )}
               </a>
-              <div className="text-text-secondary text-sm">
-                <Localized name="supported-browsers-label" />
-                <br />
-                <Localized name="supported-browsers-body" />
-              </div>
-            </div>
-            <div className="mt-16">
-              <p className="text-text-secondary mb-2">
-                <Localized name="store-intro" />
-              </p>
-              <div className="flex gap-4">
-                <StoreLink
-                  href="https://apps.apple.com/us/app/signal-midi-editor/id6499489458"
-                  src={macAppStore.src}
-                  alt="Mac App Store"
-                />
-                <StoreLink
-                  href="https://apps.microsoft.com/store/detail/9NTLRJSL8SZC?cid=DevShareMCLPCB"
-                  src={microsoftStore.src}
-                  alt="Microsoft Store"
-                />
-              </div>
-            </div>
-          </div>
-          <div className="w-full md:w-[35%]">
-            <img
-              src={screenshot.src}
-              alt="Screenshot"
-              className="md:w-[34rem] md:max-w-none rounded-lg shadow-[0_1rem_8rem_#0000004f]"
-            />
-          </div>
-        </SectionContent>
-      </section>
+            )}
+          </PianoRoll>
+        </section>
+      </div>
+
+      {songs.length > 0 && (
+        <Section title={<Localized name="songs-title" />}>
+          <p className="mt-4 mb-10 text-lg text-text-secondary">
+            <Localized name="songs-description" />
+          </p>
+          <SongTracks songs={songs} />
+          <a
+            href="/home"
+            className="inline-block mt-8 px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
+          >
+            <Localized name="songs-more" />
+          </a>
+        </Section>
+      )}
 
       <Section title={<Localized name="features" />}>
+        <img
+          src={screenshot.src}
+          alt="Screenshot"
+          width={screenshot.width}
+          height={screenshot.height}
+          loading="lazy"
+          className="w-full h-auto mt-10 mb-16 rounded-lg md:rounded-2xl border border-line"
+        />
         <FeatureList />
       </Section>
 
-      <Section title={<Localized name="become-sponsor" />}>
-        <div className="max-w-2xl leading-relaxed mb-6">
-          <Localized name="sponsor-intro" />
-        </div>
-
-        <div>
+      <div className="page-width grid md:grid-cols-2 gap-x-16 gap-y-16 py-16 md:py-24 border-t border-line">
+        <section>
+          <h2 className="text-display text-4xl">
+            <Localized name="become-sponsor" />
+          </h2>
+          <p className="mt-5 mb-8 text-lg text-text-secondary">
+            <Localized name="sponsor-intro" />
+          </p>
           <a
             href="https://github.com/sponsors/ryohey"
-            className="inline-flex items-center font-semibold bg-pink-500/15 rounded px-6 py-4 text-white no-underline border-2 border-transparent transition-all duration-200 hover:border-pink-500"
+            className="inline-flex items-center gap-3 font-semibold bg-pink-500/25 rounded-full px-6 py-3 hover:bg-pink-500"
           >
-            <img src={favoriteIcon.src} className="mr-3 w-5" />
-            <span>
-              <Localized name="open-github-sponsors" />
-            </span>
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5 fill-[#ff9fcd]"
+              aria-hidden
+            >
+              <path d="M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7.5-10 13z" />
+            </svg>
+            <Localized name="open-github-sponsors" />
           </a>
-        </div>
-      </Section>
+        </section>
 
-      <Section title={<Localized name="support" />}>
-        <SupportRow
-          href="https://twitter.com/signalmidi"
-          iconSrc={twitterIcon.src}
-          linkText="@signalmidi"
-          description={<Localized name="follow-twitter" />}
-        />
-
-        <SupportRow
-          href="https://github.com/ryohey/signal"
-          iconSrc={githubIcon.src}
-          linkText="ryohey/signal"
-          description={<Localized name="support-github-desctiption" />}
-        />
-      </Section>
+        <section>
+          <h2 className="text-display text-4xl">
+            <Localized name="support" />
+          </h2>
+          <ul className="mt-4">
+            <SupportRow
+              href="https://discord.com/invite/XQxzNdDJse"
+              iconSrc={discordIcon.src}
+              linkText={<Localized name="join-discord" />}
+              description={<Localized name="community-description" />}
+            />
+            <SupportRow
+              href="https://twitter.com/signalmidi"
+              iconSrc={twitterIcon.src}
+              linkText="@signalmidi"
+              description={<Localized name="follow-twitter" />}
+            />
+            <SupportRow
+              href="https://github.com/ryohey/signal"
+              iconSrc={githubIcon.src}
+              linkText="ryohey/signal"
+              description={<Localized name="support-github-desctiption" />}
+            />
+          </ul>
+        </section>
+      </div>
 
       <Footer />
 

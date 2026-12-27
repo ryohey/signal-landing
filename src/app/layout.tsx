@@ -1,9 +1,13 @@
 import { GoogleAnalytics } from "@next/third-parties/google"
-import { Inter } from "next/font/google"
+import { Inter, Source_Sans_3 } from "next/font/google"
 import { Provider } from "./Provider"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
+})
 
 export default function RootLayout({
   children,
@@ -53,7 +57,11 @@ export default function RootLayout({
           />
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         </head>
-        <body className={inter.className}>{children}</body>
+        <body
+          className={`${inter.className} ${inter.variable} ${sourceSans.variable}`}
+        >
+          {children}
+        </body>
       </html>
     </Provider>
   )
