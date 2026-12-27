@@ -36,6 +36,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "Songs you save and publish",
           paragraphs: [
             "Songs are sent to our servers when you save them to the cloud. We store them together with their names and the times they were saved. Only you can open them until you publish them.",
+            "We also keep earlier versions of each song, so that you can go back to them. While you edit a song that is already in the cloud, the editor also sends changes that you have not saved yet, about once a minute, and keeps them as versions. Only you can open these versions, even when the song is published. When there are many, we remove some of the older ones. Versions that you name are kept.",
             "When you publish a song, anyone can see and play it, along with its description and tags and the name and bio of your profile. People can also open it in the editor or in an AI app and make their own changed copy. Your song stays as it is. We count how often published songs are played.",
           ],
         },
@@ -75,7 +76,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "How long we keep data, and how to delete it",
           paragraphs: [
-            "We keep your account and your songs until you delete them. You can delete single songs at any time. Deleting your account in the settings of the editor also deletes your profile, your songs and your reports.",
+            "We keep your account and your songs until you delete them. You can delete single songs at any time, and their earlier versions are deleted with them. Deleting your account in the settings of the editor also deletes your profile, your songs and your reports.",
             "For questions and requests about your data, contact us through the support page.",
           ],
         },
@@ -94,6 +95,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "Morceaux enregistrés et publiés",
           paragraphs: [
             "Les morceaux sont envoyés à nos serveurs lorsque vous les enregistrez dans le cloud. Nous les conservons avec leur nom et la date d'enregistrement. Vous seul pouvez les ouvrir tant que vous ne les publiez pas.",
+            "Nous conservons aussi des versions antérieures de chaque morceau, pour que vous puissiez y revenir. Lorsque vous modifiez un morceau déjà présent dans le cloud, l'éditeur envoie aussi, environ une fois par minute, les modifications que vous n'avez pas encore enregistrées, et les conserve comme versions. Vous seul pouvez ouvrir ces versions, même si le morceau est publié. Lorsqu'elles sont nombreuses, nous supprimons une partie des plus anciennes. Les versions que vous nommez sont conservées.",
             "Lorsque vous publiez un morceau, tout le monde peut le voir et l'écouter, ainsi que sa description, ses tags, et le nom et la biographie de votre profil. Chacun peut aussi l'ouvrir dans l'éditeur ou dans une application d'IA et en faire une copie modifiée. Votre morceau reste inchangé. Nous comptons le nombre d'écoutes des morceaux publiés.",
           ],
         },
@@ -134,7 +136,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Durée de conservation et suppression",
           paragraphs: [
-            "Nous conservons votre compte et vos morceaux jusqu'à ce que vous les supprimiez. Vous pouvez supprimer un morceau à tout moment. La suppression de votre compte dans les paramètres de l'éditeur supprime aussi votre profil, vos morceaux et vos signalements.",
+            "Nous conservons votre compte et vos morceaux jusqu'à ce que vous les supprimiez. Vous pouvez supprimer un morceau à tout moment, et ses versions antérieures sont supprimées avec lui. La suppression de votre compte dans les paramètres de l'éditeur supprime aussi votre profil, vos morceaux et vos signalements.",
             "Pour toute question ou demande concernant vos données, contactez-nous depuis la page d'aide.",
           ],
         },
@@ -153,6 +155,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
           title: "保存した曲と公開した曲",
           paragraphs: [
             "クラウドに保存した曲は、signalのサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなただけです。",
+            "前の状態に戻せるように、曲ごとに以前の版も保存します。すでにクラウドにある曲を編集している間は、まだ保存していない変更も約1分ごとに送られ、版として残ります。曲を公開していても、これらの版を開けるのはあなただけです。版が増えると、古いものの一部を削除します。名前を付けた版は残ります。",
             "公開した曲は、説明、タグ、プロフィールの名前と自己紹介とともに、誰でも見たり再生したりできます。また、誰でもエディタやAIアプリで開き、変更を加えた複製を作れます。元の曲は変わりません。公開した曲の再生回数を数えます。",
           ],
         },
@@ -192,7 +195,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "保存期間と削除の方法",
           paragraphs: [
-            "アカウントと曲は、あなたが削除するまで保存します。曲はいつでも1つずつ削除できます。エディタの設定からアカウントを削除すると、プロフィール、曲、通報も削除されます。",
+            "アカウントと曲は、あなたが削除するまで保存します。曲はいつでも1つずつ削除でき、以前の版も一緒に削除されます。エディタの設定からアカウントを削除すると、プロフィール、曲、通報も削除されます。",
             "データについての質問や依頼は、サポートページからご連絡ください。",
           ],
         },
