@@ -16,6 +16,7 @@ const nextConfig = {
         { source: "/", destination: "/en" },
         { source: "/support", destination: "/en/support" },
         { source: "/privacy", destination: "/en/privacy" },
+        { source: "/terms", destination: "/en/terms" },
       ],
     }
   },

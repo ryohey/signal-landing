@@ -62,13 +62,8 @@ export default {
     "privacy-policy-title": "Privacy Policy",
     "privacy-policy-description":
       "We respect your privacy and do not collect data beyond what is outlined below. Our approach is to collect the minimum amount of personal data necessary to deliver our services.",
-    "privacy-data-title": "Data Collection Upon Cloud Signup",
-    "privacy-data-description":
-      "When you sign up for our cloud service using your Google or GitHub accounts, we collect information such as your username and email address associated with those accounts.",
-    "privacy-analytics-title": "Analytics and Crash Reporting",
-    "privacy-analytics-description":
-      "We use Google Analytics to track usage of our website. We also use Sentry to collect error reports when the app crashes.",
-    "privacy-updated": "Last updated: ",
+    "terms-title": "Terms of Service",
+    "legal-updated": "Last updated: ",
   },
   fr: {
     "landing-title": "signal - Éditeur MIDI en ligne",
@@ -132,13 +127,8 @@ export default {
     "privacy-policy-title": "Politique de confidentialité",
     "privacy-policy-description":
       "Nous respectons votre vie privée et ne collectons pas de données au-delà de ce qui est décrit ci-dessous. Notre approche consiste à collecter la quantité minimale de données personnelles nécessaire à la fourniture de nos services.",
-    "privacy-data-title": "Collection des Données sur le Cloud",
-    "privacy-data-description":
-      "Lorsque vous vous inscrivez à notre service cloud à l'aide de vos comptes Google ou GitHub, nous collectons des informations telles que votre nom d'utilisateur et votre adresse e-mail associés à ces comptes.",
-    "privacy-analytics-title": "Analytiques et Report de bugs",
-    "privacy-analytics-description":
-      "Nous utilisons Google Analytics pour traquer l'utilisation de ce site. Nous utilisons aussi Sentry pour faire des rapports d'érreur quand l'application buggue.",
-    "privacy-updated": "Dernière mise à jour: ",
+    "terms-title": "Conditions d'utilisation",
+    "legal-updated": "Dernière mise à jour: ",
   },
   ja: {
     "landing-title": "signal - オンラインMIDIシーケンサ",
@@ -200,13 +190,8 @@ export default {
     "privacy-policy-title": "プライバシーポリシー",
     "privacy-policy-description":
       "私たちは、以下に記載されている範囲を超えてデータを収集しません。",
-    "privacy-data-title": "クラウドサービスへの登録時のデータ収集",
-    "privacy-data-description":
-      "クラウドサービスに登録する際には、GoogleアカウントまたはGitHubアカウントに関連付けられたユーザー名やメールアドレスなどの情報を収集します。",
-    "privacy-analytics-title": "アナリティクスとクラッシュレポート",
-    "privacy-analytics-description":
-      "Google Analyticsを使用して、ウェブサイトの利用状況を追跡します。Sentryを使用して、アプリがクラッシュしたときにエラーレポートを収集します。",
-    "privacy-updated": "最終更新日: ",
+    "terms-title": "利用規約",
+    "legal-updated": "最終更新日: ",
   },
   "zh-Hans": {
     "landing-title": "signal - 在线 MIDI 编辑器",
@@ -268,13 +253,8 @@ export default {
     "privacy-policy-title": "Privacy Policy",
     "privacy-policy-description":
       "We respect your privacy and do not collect data beyond what is outlined below. Our approach is to collect the minimum amount of personal data necessary to deliver our services.",
-    "privacy-data-title": "Data Collection Upon Cloud Signup",
-    "privacy-data-description":
-      "When you sign up for our cloud service using your Google or GitHub accounts, we collect information such as your username and email address associated with those accounts.",
-    "privacy-analytics-title": "Analytics and Crash Reporting",
-    "privacy-analytics-description":
-      "We use Google Analytics to track usage of our website. We also use Sentry to collect error reports when the app crashes.",
-    "privacy-updated": "Last updated: ",
+    "terms-title": "Terms of Service",
+    "legal-updated": "Last updated: ",
   },
   "zh-Hant": {
     "landing-title": "signal - 線上 MIDI 編輯器",
@@ -336,12 +316,7 @@ export default {
     "privacy-policy-title": "Privacy Policy",
     "privacy-policy-description":
       "We respect your privacy and do not collect data beyond what is outlined below. Our approach is to collect the minimum amount of personal data necessary to deliver our services.",
-    "privacy-data-title": "Data Collection Upon Cloud Signup",
-    "privacy-data-description":
-      "We only collect your email address when you sign up for our cloud service. MIDI files are transmitted to our servers only when you save compositions to the cloud.",
-    "privacy-analytics-title": "Analytics and Crash Reporting",
-    "privacy-analytics-description":
-      "We use Google Analytics to track usage of our website. We also use Sentry to collect error reports when the app crashes.",
-    "privacy-updated": "Last updated: ",
+    "terms-title": "Terms of Service",
+    "legal-updated": "Last updated: ",
   },
 } as const

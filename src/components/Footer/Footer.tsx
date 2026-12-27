@@ -17,6 +17,9 @@ export const Footer: FC<{ page: PagePath }> = ({ page }) => {
         <PageLink page="/privacy" className={LINK_CLASS}>
           <Localized name="privacy-policy-title" />
         </PageLink>
+        <PageLink page="/terms" className={LINK_CLASS}>
+          <Localized name="terms-title" />
+        </PageLink>
       </div>
     </footer>
   )
