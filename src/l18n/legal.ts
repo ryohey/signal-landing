@@ -206,7 +206,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "1. About these terms",
           paragraphs: [
-            "signal is provided by ryohey, an individual developer in Japan, called “we” here. These terms apply to the editor, the community pages, the cloud service, and the use of signal from other apps such as ChatGPT and Claude. By using signal, you agree to them.",
+            "signal is provided by Ryohei Kameyama, an individual developer in Japan, called “we” here. These terms apply to the editor, the community pages, the cloud service, and the use of signal from other apps such as ChatGPT and Claude. By using signal, you agree to them.",
             "The source code of signal is published under its own license, which these terms do not change.",
           ],
         },
@@ -263,7 +263,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "1. この規約について",
           paragraphs: [
-            "signalは個人開発者のryohey(以下「運営者」)が提供します。この規約は、エディタ、コミュニティのページ、クラウドサービス、ChatGPTやClaudeなどほかのアプリからの利用に適用されます。signalを利用すると、この規約に同意したことになります。",
+            "signalは個人開発者のRyohei Kameyama(以下「運営者」)が提供します。この規約は、エディタ、コミュニティのページ、クラウドサービス、ChatGPTやClaudeなどほかのアプリからの利用に適用されます。signalを利用すると、この規約に同意したことになります。",
             "signalのソースコードは別のライセンスで公開しており、この規約はそのライセンスを変更しません。",
           ],
         },
