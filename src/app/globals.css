@@ -3,6 +3,8 @@
 /* The surfaces and the accent are the ones of the editor */
 @theme {
   --color-primary: hsl(230, 70%, 55%);
+  /* The accent, dark enough to fill the top of a page */
+  --color-hero: hsl(230, 50%, 29%);
   --color-background: hsl(228, 10%, 13%);
   --color-surface: hsl(228, 10%, 16%);
   --color-surface-raised: hsl(227, 10%, 22%);

@@ -1,11 +1,33 @@
 "use client"
 
 import { FC, useEffect, useRef, useState } from "react"
+import {
+  getCurrentTime,
+  getHasEnded,
+  HERO,
+  pause,
+  play,
+  resume,
+  seek,
+  stop,
+  usePlaybackStatus,
+} from "../../player/playback"
 import { SongNotes } from "../../songs/readNotes"
+import {
+  LoadingIcon,
+  PauseIcon,
+  PlayIcon,
+  SpeakerIcon,
+  SpeakerOffIcon,
+} from "../icons"
 import Localized from "../Localized"
 
-// White for the first part, then colors that stay readable on the blue
-const PART_COLORS = ["#ffffff", "#ffd84d", "#8ff0d2", "#ffb3cd", "#b9c6ff"]
+// Colors that stay readable on the blue
+const PART_COLORS = ["#ffffff", "#f2c14e", "#74d6b8", "#ee93b3", "#93a6ff"]
+
+const KEY_COLOR = "#c3c9dd"
+const KEY_LINE_COLOR = "#99a1bd"
+const BLACK_KEY_COLOR = "#161a2b"
 
 const PIXELS_PER_SECOND = 130
 const GAP_BEFORE_REPEAT = 1.5
@@ -47,11 +69,11 @@ const draw = (
 
   for (let pitch = top - pitches; pitch <= top; pitch++) {
     if (isBlackKey(pitch)) {
-      context.fillStyle = "rgb(0 0 0 / 0.09)"
+      context.fillStyle = "rgb(0 0 0 / 0.16)"
       context.fillRect(keyboard, getY(pitch), width, row)
     }
     if (pitch % 12 === 0) {
-      context.fillStyle = "rgb(255 255 255 / 0.22)"
+      context.fillStyle = "rgb(255 255 255 / 0.12)"
       context.fillRect(keyboard, getY(pitch) + row, width, 1)
     }
   }
@@ -86,16 +108,14 @@ const draw = (
   }
 
   // The keyboard covers the notes that were played
-  context.fillStyle = "#ffffff"
+  context.fillStyle = KEY_COLOR
   context.fillRect(0, 0, keyboard, height)
   for (let pitch = top - pitches; pitch <= top; pitch++) {
-    const color = pressed.get(pitch)
-    // White is the color of the keys, so the first part presses them in blue
-    const pressedColor = color === "#ffffff" ? "#8ea2ff" : color
+    const pressedColor = pressed.get(pitch)
     if (isBlackKey(pitch)) {
-      context.fillStyle = "#c9cfe4"
+      context.fillStyle = KEY_LINE_COLOR
       context.fillRect(0, getY(pitch) + row / 2, keyboard, 1)
-      context.fillStyle = pressedColor ?? "#1f2230"
+      context.fillStyle = pressedColor ?? BLACK_KEY_COLOR
       context.fillRect(0, getY(pitch), keyboard * 0.62, row)
     } else {
       if (pressedColor !== undefined) {
@@ -103,25 +123,33 @@ const draw = (
         context.fillRect(0, getY(pitch), keyboard, row)
       }
       if (pitch % 12 === 0 || pitch % 12 === 5) {
-        context.fillStyle = "#c9cfe4"
+        context.fillStyle = KEY_LINE_COLOR
         context.fillRect(0, getY(pitch) + row, keyboard, 1)
       }
     }
   }
 }
 
-/** The notes of a song on their way to the keys, like in the editor */
+/**
+ * The notes of a song on their way to the keys, like in the editor. Moves in
+ * silence until somebody turns on the sound, and then follows the sound.
+ */
 export const PianoRoll: FC<{
   notes: SongNotes
+  /** Without it there is nothing to listen to */
+  songId?: string
   children?: React.ReactNode
-}> = ({ notes, children }) => {
+}> = ({ notes, songId, children }) => {
   const canvas = useRef<HTMLCanvasElement>(null)
   const time = useRef(0)
-  const [isPlaying, setPlaying] = useState(false)
+  const [isMoving, setMoving] = useState(false)
+  const status = usePlaybackStatus(HERO)
+  const hasSound = status !== null && status !== "failed"
+  const period = notes.duration + GAP_BEFORE_REPEAT
 
   useEffect(() => {
     const { matches } = window.matchMedia("(prefers-reduced-motion: reduce)")
-    setPlaying(!matches)
+    setMoving(!matches)
   }, [])
 
   useEffect(() => {
@@ -132,8 +160,20 @@ export const PianoRoll: FC<{
     let frame = 0
     let previous: number | null = null
     const update = (now: number) => {
-      time.current += previous === null ? 0 : (now - previous) / 1000
+      const next =
+        time.current + (previous === null ? 0 : (now - previous) / 1000)
       previous = now
+      const soundTime = getCurrentTime(HERO)
+      if (soundTime !== null && !getHasEnded() && soundTime < notes.duration) {
+        time.current = soundTime
+      } else if (next < period) {
+        time.current = next
+      } else {
+        time.current = 0
+        if (soundTime !== null) {
+          seek(0)
+        }
+      }
       draw(element, notes, time.current)
       frame = requestAnimationFrame(update)
     }
@@ -144,7 +184,7 @@ export const PianoRoll: FC<{
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)
       previous = null
-      if (entry?.isIntersecting && isPlaying) {
+      if (entry?.isIntersecting && isMoving) {
         frame = requestAnimationFrame(update)
       }
     })
@@ -155,7 +195,33 @@ export const PianoRoll: FC<{
       resize.disconnect()
       visibility.disconnect()
     }
-  }, [notes, isPlaying])
+  }, [notes, period, isMoving])
+
+  const toggleMoving = () => {
+    if (hasSound) {
+      if (isMoving) {
+        pause()
+      } else {
+        resume()
+      }
+    }
+    setMoving(!isMoving)
+  }
+
+  const toggleSound = () => {
+    if (songId === undefined) {
+      return
+    }
+    if (hasSound) {
+      stop()
+    } else {
+      setMoving(true)
+      void play(HERO, songId, () =>
+        // Joins the notes where they are, and not in the pause at the end
+        time.current < notes.duration ? time.current : 0,
+      )
+    }
+  }
 
   return (
     <div>
@@ -164,25 +230,41 @@ export const PianoRoll: FC<{
         aria-hidden="true"
         className="block w-full h-[clamp(15rem,38svh,24rem)]"
       />
-      <div className="page-width flex items-center gap-3 h-14">
+      <div className="page-width flex items-center gap-x-4 min-h-18 py-3">
+        {songId !== undefined && (
+          <button
+            onClick={toggleSound}
+            aria-busy={status === "loading"}
+            className={`flex items-center gap-2 shrink-0 h-10 pl-3.5 pr-4 rounded-full text-sm font-semibold cursor-pointer ${
+              hasSound ? "bg-white text-hero" : "bg-white/15 hover:bg-white/25"
+            }`}
+          >
+            {status === "loading" ? (
+              <LoadingIcon />
+            ) : hasSound ? (
+              <SpeakerIcon className="size-4.5" />
+            ) : (
+              <SpeakerOffIcon className="size-4.5" />
+            )}
+            <Localized name={hasSound ? "sound-off" : "sound-on"} />
+          </button>
+        )}
+        {status === "failed" ? (
+          <p role="alert" className="text-sm">
+            <Localized name="play-failed" />
+          </p>
+        ) : (
+          children
+        )}
         <button
-          onClick={() => setPlaying(!isPlaying)}
-          className="grid place-items-center size-9 -ml-2.5 rounded-full cursor-pointer hover:bg-white/15"
+          onClick={toggleMoving}
+          className="grid place-items-center size-10 -mr-3 ml-auto shrink-0 rounded-full cursor-pointer hover:bg-white/15"
         >
           <span className="sr-only">
-            <Localized name={isPlaying ? "roll-pause" : "roll-play"} />
+            <Localized name={isMoving ? "roll-pause" : "roll-play"} />
           </span>
-          <svg viewBox="0 0 16 16" className="size-4 fill-white" aria-hidden>
-            <path
-              d={
-                isPlaying
-                  ? "M3 2h3.5v12H3zM9.5 2H13v12H9.5z"
-                  : "M4 2l10 6-10 6z"
-              }
-            />
-          </svg>
+          {isMoving ? <PauseIcon /> : <PlayIcon />}
         </button>
-        {children}
       </div>
     </div>
   )

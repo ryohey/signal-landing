@@ -30,11 +30,15 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
   - `Navigation/` - Header navigation with logo and social links
   - `Localized.tsx` - Internationalization helper component
   - `PianoRoll/` - The song that scrolls under the hero, drawn on a canvas in the browser
-  - `SongTracks/` - Published songs as the tracks of an arrangement, rendered on the server
+  - `SongTracks/` - Published songs as tracks that can be played. The server draws the notes
+  - `PageHeader/` - The top of the privacy and support pages
 - `src/songs/` - The songs that people published with signal
   - `featured.ts` - Which songs are on the page, picked by hand
-  - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`SIGNAL_API_URL` points it somewhere else)
+  - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`NEXT_PUBLIC_SIGNAL_API_URL` points it somewhere else)
   - `readNotes.ts` - Reads the notes of a MIDI file
+- `src/player/` - Plays songs in the page
+  - `playback.ts` - What is playing, shared by the piano roll and the tracks
+  - `SongPlayer.ts` - The audio engine ([spessasynth_lib](https://github.com/spessasus/spessasynth_lib))
 - `src/l18n/` - Localization system
   - `localization.ts` - Translation strings for en, fr, ja, zh-Hans, zh-Hant
   - `useLocalization.ts` - React hook for accessing translations
@@ -50,6 +54,8 @@ The project uses Tailwind CSS v4 for styling:
 ### Published songs
 
 The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API. When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.
+
+Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB) and the MIDI file are loaded with the first click, never before. A song that plays for five seconds is counted as a play, like on the community pages.
 
 `https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
 

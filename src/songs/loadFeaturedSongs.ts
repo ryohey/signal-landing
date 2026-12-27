@@ -1,9 +1,6 @@
+import { API_URL } from "./api"
 import { featuredSongIds } from "./featured"
 import { readNotes, SongNotes } from "./readNotes"
-
-const API_URL =
-  process.env.SIGNAL_API_URL ??
-  "https://us-central1-signal-9546d.cloudfunctions.net/api"
 
 const REVALIDATE_SECONDS = 600
 const TIMEOUT_MS = 10_000

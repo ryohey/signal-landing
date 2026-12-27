@@ -117,7 +117,7 @@ export default async function Home() {
 
   return (
     <>
-      <div className="bg-primary">
+      <div className="bg-hero">
         <Navigation />
 
         <section>
@@ -132,18 +132,18 @@ export default async function Home() {
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href="edit"
-                  className="bg-white text-primary px-10 py-4 rounded-full font-bold text-xl shrink-0 hover:bg-[#e3e8ff]"
+                  className="bg-white text-hero px-10 py-4 rounded-full font-bold text-xl shrink-0 hover:bg-[#ccd5ff]"
                 >
                   <Localized name="launch" />
                 </a>
-                <p className="text-sm text-white/85">
+                <p className="text-sm text-white/75">
                   <Localized name="supported-browsers-label" />
                   <br />
                   <Localized name="supported-browsers-body" />
                 </p>
               </div>
               <div>
-                <p className="text-sm text-white/85 mb-2">
+                <p className="text-sm text-white/75 mb-2">
                   <Localized name="store-intro" />
                 </p>
                 <div className="flex gap-3">
@@ -162,7 +162,10 @@ export default async function Home() {
             </div>
           </div>
 
-          <PianoRoll notes={heroSong ? cutNotes(heroSong.notes) : defaultNotes}>
+          <PianoRoll
+            notes={heroSong ? cutNotes(heroSong.notes) : defaultNotes}
+            songId={heroSong?.id}
+          >
             {heroSong && (
               <a
                 href={`/songs/${heroSong.id}`}
@@ -170,7 +173,7 @@ export default async function Home() {
               >
                 <span className="font-semibold">{heroSong.name}</span>
                 {heroSong.authorName && (
-                  <span className="ml-3 text-white/85">
+                  <span className="ml-3 text-white/75">
                     {heroSong.authorName}
                   </span>
                 )}
