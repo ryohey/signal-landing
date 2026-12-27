@@ -24,6 +24,7 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
   - `page.tsx` - Main landing page with hero, published songs, features, sponsor and support sections
   - `privacy/`, `terms/` - Privacy policy and terms of service, with the text of `legal.ts`
   - `support/` - Support page
+  - `ai/` - How to use signal in ChatGPT and Claude, with the text of `aiGuide.ts`. Their stores link to it
 - `src/components/` - Reusable React components
   - `FeatureList/` - Product features display
   - `Footer/` - Site footer
@@ -34,7 +35,8 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
   - `PianoRoll/` - The song that scrolls under the hero, drawn on a canvas in the browser
   - `SongTracks/` - Published songs as tracks that can be played. The server draws the notes
   - `PageHeader/` - The top of the privacy, terms and support pages
-  - `LegalText/` - The sections of the privacy policy and the terms
+  - `LegalText/` - The privacy policy and the terms, with their date
+  - `TextSections/` - The sections of the pages that are mostly text
 - `src/songs/` - The songs that people published with signal
   - `featured.ts` - Which songs are on the page, picked by hand
   - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`NEXT_PUBLIC_SIGNAL_API_URL` points it somewhere else)
@@ -46,6 +48,7 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
 - `src/l18n/` - Localization system
   - `localization.ts` - Translation strings for en, fr, ja, zh-Hans, zh-Hant
   - `legal.ts` - The privacy policy and the terms, in the languages they are written in
+  - `aiGuide.ts` - The guide for ChatGPT and Claude, in English and Japanese
   - `languages.ts` - The address of each language, and which pages are translated
   - `getMetadata.ts` - Title, canonical address and hreflang of a page
   - `LanguageProvider.tsx` - Gives the language and its strings to components
@@ -68,11 +71,11 @@ Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB)
 
 ### Internationalization System
 
-Every language has addresses of its own: English at `/`, `/support`, `/privacy` and `/terms`, the others below `/ja`, `/fr`, `/zh-hans` and `/zh-hant`. Rules that follow from the [guidance of Google](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites):
+Every language has addresses of its own: English at `/`, `/support`, `/privacy`, `/terms` and `/ai`, the others below `/ja`, `/fr`, `/zh-hans` and `/zh-hant`. Rules that follow from the [guidance of Google](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites):
 
 - The address alone decides the language. The server never looks at the language of the browser, and nobody is redirected because of it. `LanguageSuggestion` offers the other language with a link.
 - Each page has itself as its canonical address and names all versions with hreflang. English is also `x-default`. hreflang must not point to an address that redirects.
-- A page that is not translated points to the English one. Now that is the privacy policy in Chinese, and the terms in French and Chinese.
+- A page that is not translated points to the English one. Now that is the privacy policy in Chinese, and the terms and `/ai` in French and Chinese.
 - `next.config.mjs` shows `/en` at `/`, redirects `/en` to `/`, and redirects the old `/?lang=ja` links.
 
 `<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, an entry in each table of `languages.ts` and `LanguageSuggestion.tsx`, and entries in `vercel.json` of the signal repository. There, `/ja` needs a rule of its own beside `/ja/:path*`: Vercel turns the latter into `/ja/` with a slash, which Next.js redirects to `/ja`, without end.
@@ -83,5 +86,5 @@ Every language has addresses of its own: English at `/`, `/support`, `/privacy` 
 - Multi-language support (English, French, Japanese, Simplified Chinese, Traditional Chinese)
 - External integrations: Google Analytics, Carbon Ads, GitHub Sponsors
 - Links to app stores (Mac App Store, Microsoft Store) and social platforms
-- Privacy policy, terms and support pages
+- Privacy policy, terms and support pages, and a guide for the app in ChatGPT and Claude
 - Responsive design for desktop, tablet and phone
