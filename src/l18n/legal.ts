@@ -152,7 +152,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "保存した曲と公開した曲",
           paragraphs: [
-            "クラウドに保存した曲は、当社のサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなただけです。",
+            "クラウドに保存した曲は、signalのサーバーに送られます。曲名と保存した日時も一緒に保存します。公開するまで、開けるのはあなただけです。",
             "公開した曲は、説明、タグ、プロフィールの名前と自己紹介とともに、誰でも見たり再生したりできます。公開した曲の再生回数を数えます。",
           ],
         },
@@ -168,7 +168,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
             "AIアプリでsignalを使うと、AIがあなたのために書いた曲(曲名、音符、音色、テンポなど)と、あなたが頼んだ変更が、そのアプリから送られます。会話のほかの部分、名前、メールアドレスは求めません。アカウントも要りません。",
             "受け取ったデータは、曲を表示、再生、変更し、エディタで開くためだけに使います。会話の内容は、AIアプリ側のプライバシーポリシーに従って扱われます。",
             "曲は、あなたの名前やアカウントと結び付けずに保存し、作成から約30日で削除します。曲を変更すると、新しい版をその時点から30日保存します。エディタで開くと複製を作り、最後に開いてから約30日で削除します。その間、曲のリンクを知っている人は誰でも開けます。残したい曲は、エディタで開いてアカウントに保存してください。",
-            "曲を再生するとき、ブラウザやアプリは公開のファイル配信サービスjsDelivrから音源を読み込みます。ファイルの読み込み時に、GoogleとjsDelivrにはIPアドレスが伝わります。当社のサーバーの記録にもIPアドレスが残ることがあります。",
+            "曲を再生するとき、ブラウザやアプリは公開のファイル配信サービスjsDelivrから音源を読み込みます。ファイルの読み込み時に、GoogleとjsDelivrにはIPアドレスが伝わります。signalのサーバーの記録にもIPアドレスが残ることがあります。",
           ],
         },
         {
@@ -206,7 +206,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "1. About these terms",
           paragraphs: [
-            "signal is provided by 合同会社コベリン (Japan). These terms apply to the editor, the community pages, the cloud service, and the use of signal from other apps such as ChatGPT and Claude. By using signal, you agree to them.",
+            "signal is provided by ryohey, an individual developer in Japan, called “we” here. These terms apply to the editor, the community pages, the cloud service, and the use of signal from other apps such as ChatGPT and Claude. By using signal, you agree to them.",
             "The source code of signal is published under its own license, which these terms do not change.",
           ],
         },
@@ -263,14 +263,14 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "1. この規約について",
           paragraphs: [
-            "signalは合同会社コベリンが提供します。この規約は、エディタ、コミュニティのページ、クラウドサービス、ChatGPTやClaudeなどほかのアプリからの利用に適用されます。signalを利用すると、この規約に同意したことになります。",
+            "signalは個人開発者のryohey(以下「運営者」)が提供します。この規約は、エディタ、コミュニティのページ、クラウドサービス、ChatGPTやClaudeなどほかのアプリからの利用に適用されます。signalを利用すると、この規約に同意したことになります。",
             "signalのソースコードは別のライセンスで公開しており、この規約はそのライセンスを変更しません。",
           ],
         },
         {
           title: "2. あなたの曲",
           paragraphs: [
-            "曲の権利は、あなたまたは元の権利者のものです。当社は、signalの提供に必要な範囲でだけ、曲を保存、表示、再生します。曲を公開すると、非公開にするか削除するまで、当社のページや、ほかのサイトに埋め込まれたプレイヤーで、誰にでも表示、再生することを当社に許可したことになります。",
+            "曲の権利は、あなたまたは元の権利者のものです。運営者は、signalの提供に必要な範囲でだけ、曲を保存、表示、再生します。曲を公開すると、非公開にするか削除するまで、signalのページや、ほかのサイトに埋め込まれたプレイヤーで、誰にでも表示、再生することを運営者に許可したことになります。",
             "公開する権利のある曲だけを公開してください。",
           ],
         },
@@ -296,7 +296,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "6. 責任の範囲",
           paragraphs: [
-            "signalは無料で、現状のまま提供し、いかなる保証もしません。当社の故意または重大な過失による場合を除き、法令で認められる範囲で、利用によって生じた損害について責任を負いません。",
+            "signalは無料で、現状のまま提供し、いかなる保証もしません。運営者の故意または重大な過失による場合を除き、法令で認められる範囲で、利用によって生じた損害について責任を負いません。",
           ],
         },
         {
