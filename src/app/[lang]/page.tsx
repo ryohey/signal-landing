@@ -263,8 +263,10 @@ export default async function Home() {
 
       <Footer page="/" />
 
+      {/* The ad stays in the corner of the window. Where it could cover the footer,
+          it also takes its height at the end of the page, so the footer scrolls clear of it. */}
       <div
-        className="fixed right-0 bottom-0"
+        className="sticky right-0 bottom-0 ml-auto w-fit lg:fixed"
         dangerouslySetInnerHTML={{
           __html: `
       <script
