@@ -2,6 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "signal-landing",
   "compatibility_date": "2026-12-01",
+  // The pages come through the Worker of the signal repository. Files do not
+  // need it, and would use up its 100,000 free requests a day.
+  "routes": [
+    { "pattern": "signalmidi.app/_next/*", "zone_name": "signalmidi.app" },
+  ],
+  // Off by default with a route. The previews need them too.
+  "workers_dev": true,
+  "preview_urls": true,
   // No script: requests for files are free and have no limit.
   "assets": {
     "directory": "./out",
