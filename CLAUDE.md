@@ -72,10 +72,11 @@ Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB)
 
 ### Hosting
 
-signalmidi.app is moving from Vercel to Cloudflare Workers. Until then both build this repository:
+signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build this repository:
 
 - On Vercel, `next.config.mjs` has the rewrites and redirects.
-- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links are left to the Worker in `hosting/` of the signal repository, which gets the requests first.
+- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links are left to the Worker in `hosting/` of the signal repository, which gets `/` with a query.
+- The routes in `wrangler.jsonc` name every address of this site. Without one, requests go through the Worker of the signal repository, which works too but has a limit of requests a day.
 - `.github/workflows/deploy.yml` deploys `main` to production and pull requests to previews, and builds every hour to update the songs. It does nothing until the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (Cloudflare's token template "Edit Cloudflare Workers"). GitHub stops the hourly builds after 60 days without a commit; turn them on again under Actions.
 
 ### Internationalization System
@@ -87,7 +88,7 @@ Every language has addresses of its own: English at `/`, `/support`, `/privacy`,
 - A page that is not translated points to the English one. Now that is the privacy policy in Chinese, and the terms and `/ai` in French and Chinese.
 - `next.config.mjs` shows `/en` at `/`, redirects `/en` to `/`, and redirects the old `/?lang=ja` links.
 
-`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, an entry in each table of `languages.ts` and `LanguageSuggestion.tsx`, and entries in `vercel.json` of the signal repository. There, `/ja` needs a rule of its own beside `/ja/:path*`: Vercel turns the latter into `/ja/` with a slash, which Next.js redirects to `/ja`, without end.
+`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, an entry in each table of `languages.ts` and `LanguageSuggestion.tsx`, a route in `wrangler.jsonc`, and entries in `vercel.json` and `hosting/src/routes.ts` of the signal repository. In `vercel.json`, `/ja` needs a rule of its own beside `/ja/:path*`: Vercel turns the latter into `/ja/` with a slash, which Next.js redirects to `/ja`, without end.
 
 ### Key Features
 
