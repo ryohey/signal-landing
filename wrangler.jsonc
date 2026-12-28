@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "signal-landing",
+  "compatibility_date": "2026-12-01",
+  // No script: requests for files are free and have no limit.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+  // `wrangler preview` fails without this block.
+  "previews": {},
+}

@@ -50,10 +50,16 @@ const loadSong = async (id: string): Promise<FeaturedSong | null> => {
  * visitors never wait for the API. When that fails, this throws and Next.js
  * keeps the page it has. Only the first build has no such page, so it goes on
  * with the songs it could load, even when that is none.
+ *
+ * On Cloudflare every build starts from nothing. There the deployment sets
+ * REQUIRE_SONGS, so that a failure ends the build and the site stays as it is.
  */
 export const loadFeaturedSongs = async (): Promise<FeaturedSong[]> => {
   const loading = featuredSongIds.map(loadSong)
-  if (process.env.NEXT_PHASE !== "phase-production-build") {
+  if (
+    process.env.NEXT_PHASE !== "phase-production-build" ||
+    process.env.REQUIRE_SONGS === "true"
+  ) {
     return (await Promise.all(loading)).filter((song) => song !== null)
   }
   return (await Promise.allSettled(loading)).flatMap((result) => {

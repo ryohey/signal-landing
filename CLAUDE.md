@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `npm run dev` - Start the development server on http://localhost:3000
 - `npm run build` - Build the production application
-- `npm run start` - Start the production server
+- `npm run start` - Start the production server (needs a build with `VERCEL=1`)
+- `npm run preview` - Serve a build like Cloudflare does
 - `npm run lint` - Run Next.js linting
 
 ## Project Architecture
@@ -63,11 +64,19 @@ The project uses Tailwind CSS v4 for styling:
 
 ### Published songs
 
-The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API. When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.
+The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API (on Cloudflare every hour). When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.
 
 Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB) and the MIDI file are loaded with the first click, never before. A song that plays for five seconds is counted as a play, like on the community pages.
 
 `https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
+
+### Hosting
+
+signalmidi.app is moving from Vercel to Cloudflare Workers. Until then both build this repository:
+
+- On Vercel, `next.config.mjs` has the rewrites and redirects.
+- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links are left to the Worker in `hosting/` of the signal repository, which gets the requests first.
+- `.github/workflows/deploy.yml` deploys `main` to production and pull requests to previews, and builds every hour to update the songs. It does nothing until the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (Cloudflare's token template "Edit Cloudflare Workers"). GitHub stops the hourly builds after 60 days without a commit; turn them on again under Actions.
 
 ### Internationalization System
 
