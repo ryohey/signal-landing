@@ -1,0 +1,8 @@
+# English has no language in its address, and only one address per page.
+/en / 308
+/en/* /:splat 308
+/ /en 200
+/support /en/support 200
+/privacy /en/privacy 200
+/terms /en/terms 200
+/ai /en/ai 200

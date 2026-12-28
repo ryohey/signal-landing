@@ -1,3 +1,5 @@
+import { PHASE_PRODUCTION_BUILD } from "next/constants.js"
+
 /** The links to languages before each language had an address of its own */
 const OLD_LANGUAGE_LINKS = {
   fr: "/fr",
@@ -7,8 +9,12 @@ const OLD_LANGUAGE_LINKS = {
   "zh-Hant": "/zh-hant",
 }
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+/**
+ * For `next dev` and Vercel. On Cloudflare, public/_redirects does the same.
+ *
+ * @type {import('next').NextConfig}
+ */
+const serverConfig = {
   // English has no language in its address, so that links to / keep working
   async rewrites() {
     return {
@@ -36,4 +42,13 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+/** @type {import('next').NextConfig} */
+const exportConfig = { output: "export" }
+
+/** @param {string} phase */
+const getConfig = (phase) =>
+  phase === PHASE_PRODUCTION_BUILD && !process.env.VERCEL
+    ? exportConfig
+    : serverConfig
+
+export default getConfig
