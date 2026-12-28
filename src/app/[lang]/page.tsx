@@ -7,6 +7,7 @@ import { defaultNotes } from "../../components/PianoRoll/defaultNotes"
 import { PianoRoll } from "../../components/PianoRoll/PianoRoll"
 import { SongTracks } from "../../components/SongTracks/SongTracks"
 import discordIcon from "../../components/Navigation/images/discord-icon.svg"
+import { CLAUDE_LISTING_URL } from "../../l18n/aiGuide"
 import { getMetadata } from "../../l18n/getMetadata"
 import { getPageLanguage, LanguageParams } from "../../l18n/getPageLanguage"
 import { loadFeaturedSongs } from "../../songs/loadFeaturedSongs"
@@ -191,12 +192,20 @@ export default async function Home() {
         <p className="mt-4 text-lg text-text-secondary">
           <Localized name="ai-description" />
         </p>
-        <PageLink
-          page="/ai"
-          className="inline-block mt-8 px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
-        >
-          <Localized name="ai-more" />
-        </PageLink>
+        <div className="flex flex-wrap gap-4 mt-8">
+          <a
+            href={CLAUDE_LISTING_URL}
+            className="px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
+          >
+            <Localized name="ai-open-claude" />
+          </a>
+          <PageLink
+            page="/ai"
+            className="px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
+          >
+            <Localized name="ai-more" />
+          </PageLink>
+        </div>
       </Section>
 
       <Section title={<Localized name="features" />}>
