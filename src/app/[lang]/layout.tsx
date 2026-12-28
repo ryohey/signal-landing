@@ -29,7 +29,14 @@ export default async function RootLayout({
     >
       <GoogleAnalytics gaId="G-C4N96XS293" />
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        {/* For services that can not draw the other one. Both are in the editor. */}
+        <link
+          rel="icon"
+          type="image/png"
+          sizes="192x192"
+          href="/icon-192x192.png"
+        />
+        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
       </head>
       <body className={inter.className}>
         <LanguageProvider language={language} strings={strings}>
