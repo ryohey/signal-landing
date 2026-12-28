@@ -2,9 +2,21 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "signal-landing",
   "compatibility_date": "2026-12-01",
-  // The pages come through the Worker of the signal repository. Files do not
-  // need it, and would use up its 100,000 free requests a day.
+  // All addresses of this site, so that they do not go through the Worker of the
+  // signal repository, whose requests are limited. It still gets "/?..." (a route
+  // without "*" does not match a query), and answers it with this Worker.
   "routes": [
+    { "pattern": "signalmidi.app/", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/en*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/fr*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/ja*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/zh-hans*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/zh-hant*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/ai*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/privacy*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/support*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/terms*", "zone_name": "signalmidi.app" },
+    { "pattern": "signalmidi.app/sitemap-landing.xml", "zone_name": "signalmidi.app" },
     { "pattern": "signalmidi.app/_next/*", "zone_name": "signalmidi.app" },
   ],
   // Off by default with a route. The previews need them too.
