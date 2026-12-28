@@ -68,25 +68,37 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Analytics and crash reports",
           paragraphs: [
-            "We use Google Analytics to understand how our website and the editor are used. We use Sentry to collect error reports when the editor fails, and to measure how fast it loads for a small share of visits.",
+            "We use Google Analytics to understand how our website and the editor are used. It sets cookies and tells Google which pages you open and when, your approximate location, and your browser and device. We do not connect this with your account or your songs. To avoid it, block analytics scripts in your browser or use Google’s browser add-on for opting out.",
+            "We use Sentry to collect error reports when the editor fails, and to measure how fast it loads for a small share of visits. The reports contain what went wrong, the address of the page, and your browser and system. We have turned off the collection of account information and cookies.",
+            "The player that AI apps show in the conversation has no analytics, no error reports and no ads.",
+          ],
+        },
+        {
+          title: "Server logs",
+          paragraphs: [
+            "When your browser or an AI app uses our service, our servers log the time, the address that was requested, the IP address, and the type of browser or app. We use these logs to find errors and to stop abuse.",
           ],
         },
         {
           title: "Advertising",
           paragraphs: [
-            "The front page shows an ad from Carbon Ads, which is loaded from their servers.",
+            "The front page shows an ad from Carbon Ads, which is loaded from their servers, so they can see your IP address and your browser. We do not give them your account or your songs.",
           ],
         },
         {
           title: "Where data is stored",
           paragraphs: [
-            "Accounts, songs, reports and connections to apps are stored with Firebase, a service of Google. We do not sell your data. We share it only with the services named on this page, as far as they need it to do their part, or when the law requires it.",
+            "Accounts, songs, reports, connections to apps and server logs are stored with Firebase and Google Cloud, services of Google. Our pages are delivered by Cloudflare and Vercel, their fonts by Google, and the sounds by jsDelivr or unpkg. These services see your IP address when your browser loads something from them.",
+            "We do not sell your data. We share it only with the services named on this page, as far as they need it to do their part, or when the law requires it.",
           ],
         },
         {
           title: "How long we keep data, and how to delete it",
           paragraphs: [
             "We keep your account and your songs until you delete them. You can delete single songs at any time, and their earlier versions are deleted with them. Deleting your account in the settings of the editor also deletes your profile, your songs, your reports and your connections to apps.",
+            "Some data is deleted without your doing anything: songs made in an AI app without an account about 30 days after they were made, the addresses that play your songs in an AI app after 30 days at most, and connections to AI apps when they have not been used for 180 days.",
+            "We delete reports about a song once we have decided what to do about it. The notices on Discord, which do not name you, stay until we remove them.",
+            "Server logs are deleted after 30 days, and the data in Sentry after 90 days at most. Google Analytics deletes the data about single visits after 14 months at most, and only totals remain.",
             "For questions and requests about your data, contact us through the support page.",
           ],
         },
@@ -138,25 +150,37 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Statistiques et rapports d'erreur",
           paragraphs: [
-            "Nous utilisons Google Analytics pour comprendre comment notre site et l'éditeur sont utilisés. Nous utilisons Sentry pour recueillir des rapports lorsque l'éditeur rencontre une erreur, et pour mesurer son temps de chargement sur une petite partie des visites.",
+            "Nous utilisons Google Analytics pour comprendre comment notre site et l'éditeur sont utilisés. Il dépose des cookies et indique à Google les pages que vous ouvrez et à quel moment, votre position approximative, votre navigateur et votre appareil. Nous ne relions pas ces données à votre compte ni à vos morceaux. Pour l'éviter, bloquez les scripts de mesure d'audience dans votre navigateur ou utilisez le module complémentaire de désactivation de Google.",
+            "Nous utilisons Sentry pour recueillir des rapports lorsque l'éditeur rencontre une erreur, et pour mesurer son temps de chargement sur une petite partie des visites. Les rapports contiennent l'erreur, l'adresse de la page, votre navigateur et votre système. Nous avons désactivé la collecte des informations de compte et des cookies.",
+            "Le lecteur que les applications d'IA affichent dans la conversation ne contient ni mesure d'audience, ni rapports d'erreur, ni publicité.",
+          ],
+        },
+        {
+          title: "Journaux des serveurs",
+          paragraphs: [
+            "Lorsque votre navigateur ou une application d'IA utilise notre service, nos serveurs enregistrent l'heure, l'adresse demandée, l'adresse IP et le type de navigateur ou d'application. Nous utilisons ces journaux pour trouver les erreurs et empêcher les abus.",
           ],
         },
         {
           title: "Publicité",
           paragraphs: [
-            "La page d'accueil affiche une publicité de Carbon Ads, chargée depuis leurs serveurs.",
+            "La page d'accueil affiche une publicité de Carbon Ads, chargée depuis leurs serveurs, qui peuvent donc voir votre adresse IP et votre navigateur. Nous ne leur transmettons ni votre compte ni vos morceaux.",
           ],
         },
         {
           title: "Lieu de conservation des données",
           paragraphs: [
-            "Les comptes, les morceaux, les signalements et les connexions aux applications sont conservés avec Firebase, un service de Google. Nous ne vendons pas vos données. Nous ne les partageons qu'avec les services cités sur cette page, dans la mesure nécessaire à leur fonctionnement, ou lorsque la loi l'exige.",
+            "Les comptes, les morceaux, les signalements, les connexions aux applications et les journaux des serveurs sont conservés avec Firebase et Google Cloud, des services de Google. Nos pages sont distribuées par Cloudflare et Vercel, leurs polices par Google, et les sons par jsDelivr ou unpkg. Ces services voient votre adresse IP lorsque votre navigateur charge un élément depuis leurs serveurs.",
+            "Nous ne vendons pas vos données. Nous ne les partageons qu'avec les services cités sur cette page, dans la mesure nécessaire à leur fonctionnement, ou lorsque la loi l'exige.",
           ],
         },
         {
           title: "Durée de conservation et suppression",
           paragraphs: [
             "Nous conservons votre compte et vos morceaux jusqu'à ce que vous les supprimiez. Vous pouvez supprimer un morceau à tout moment, et ses versions antérieures sont supprimées avec lui. La suppression de votre compte dans les paramètres de l'éditeur supprime aussi votre profil, vos morceaux, vos signalements et vos connexions aux applications.",
+            "Certaines données sont supprimées sans action de votre part : les morceaux créés dans une application d'IA sans compte environ 30 jours après leur création, les adresses qui servent à jouer vos morceaux dans une application d'IA au bout de 30 jours au plus, et les connexions aux applications d'IA qui n'ont pas été utilisées pendant 180 jours.",
+            "Nous supprimons les signalements d'un morceau une fois que nous avons pris une décision. Les avis sur Discord, qui ne vous nomment pas, y restent jusqu'à ce que nous les retirions.",
+            "Les journaux des serveurs sont supprimés après 30 jours, et les données dans Sentry après 90 jours au plus. Google Analytics supprime les données relatives à chaque visite après 14 mois au plus, et seuls les totaux subsistent.",
             "Pour toute question ou demande concernant vos données, contactez-nous depuis la page d'aide.",
           ],
         },
@@ -207,25 +231,37 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "アクセス解析とエラーレポート",
           paragraphs: [
-            "Google Analyticsを使って、ウェブサイトとエディタの利用状況を把握します。Sentryを使って、エディタで起きたエラーのレポートを収集し、一部のアクセスで読み込みの速さを測ります。",
+            "Google Analyticsを使って、ウェブサイトとエディタの利用状況を把握します。Google AnalyticsはCookieを使い、開いたページと日時、おおよその地域、ブラウザと端末の種類をGoogleに送ります。これをあなたのアカウントや曲と結び付けることはありません。送りたくない場合は、ブラウザで解析用のスクリプトをブロックするか、Googleが提供するオプトアウト用のアドオンを使ってください。",
+            "Sentryを使って、エディタで起きたエラーのレポートを収集し、一部のアクセスで読み込みの速さを測ります。レポートには、エラーの内容、ページのアドレス、ブラウザとOSの種類が含まれます。アカウントの情報とCookieは集めない設定にしています。",
+            "AIアプリの会話の中に出るプレイヤーでは、アクセス解析、エラーレポート、広告を使っていません。",
+          ],
+        },
+        {
+          title: "サーバーの記録",
+          paragraphs: [
+            "ブラウザやAIアプリがsignalを利用すると、日時、アクセスしたアドレス、IPアドレス、ブラウザやアプリの種類がサーバーに記録されます。この記録は、エラーの調査と不正利用の防止に使います。",
           ],
         },
         {
           title: "広告",
           paragraphs: [
-            "トップページにCarbon Adsの広告を表示します。広告は同社のサーバーから読み込まれます。",
+            "トップページにCarbon Adsの広告を表示します。広告は同社のサーバーから読み込まれるため、IPアドレスとブラウザの種類が同社に伝わります。あなたのアカウントや曲の情報を渡すことはありません。",
           ],
         },
         {
           title: "データの保存先",
           paragraphs: [
-            "アカウント、曲、通報、アプリとの連携は、GoogleのサービスであるFirebaseに保存します。データを販売することはありません。このページに挙げたサービスが役割を果たすのに必要な場合と、法令で求められた場合にだけ提供します。",
+            "アカウント、曲、通報、アプリとの連携、サーバーの記録は、GoogleのサービスであるFirebaseとGoogle Cloudに保存します。ページはCloudflareとVercel、フォントはGoogle、音源はjsDelivrまたはunpkgから配信されます。ブラウザがこれらのサービスから読み込むとき、IPアドレスが伝わります。",
+            "データを販売することはありません。このページに挙げたサービスが役割を果たすのに必要な場合と、法令で求められた場合にだけ提供します。",
           ],
         },
         {
           title: "保存期間と削除の方法",
           paragraphs: [
             "アカウントと曲は、あなたが削除するまで保存します。曲はいつでも1つずつ削除でき、以前の版も一緒に削除されます。エディタの設定からアカウントを削除すると、プロフィール、曲、通報、アプリとの連携も削除されます。",
+            "次のデータは、操作しなくても削除されます。アカウントなしでAIアプリから作った曲は作成から約30日後、AIアプリで曲を再生するためのアドレスは最長30日後、AIアプリとの連携は180日間使われなかったときです。",
+            "曲の通報は、対応を決めた時点で削除します。Discordへの通知にはあなたの名前を含みませんが、運営が消すまで残ります。",
+            "サーバーの記録は30日後、Sentryのデータは最長90日後に削除されます。Google Analyticsの訪問ごとのデータは最長14か月後に削除され、その後は集計した数字だけが残ります。",
             "データについての質問や依頼は、サポートページからご連絡ください。",
           ],
         },
