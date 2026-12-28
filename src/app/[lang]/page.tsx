@@ -2,6 +2,7 @@ import { FeatureList } from "../../components/FeatureList/FeatureList"
 import { Footer } from "../../components/Footer/Footer"
 import Localized from "../../components/Localized"
 import { Navigation } from "../../components/Navigation/Navigation"
+import { PageLink } from "../../components/PageLink"
 import { defaultNotes } from "../../components/PianoRoll/defaultNotes"
 import { PianoRoll } from "../../components/PianoRoll/PianoRoll"
 import { SongTracks } from "../../components/SongTracks/SongTracks"
@@ -185,6 +186,18 @@ export default async function Home() {
           </a>
         </Section>
       )}
+
+      <Section title={<Localized name="ai-title" />}>
+        <p className="mt-4 text-lg text-text-secondary">
+          <Localized name="ai-description" />
+        </p>
+        <PageLink
+          page="/ai"
+          className="inline-block mt-8 px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
+        >
+          <Localized name="ai-more" />
+        </PageLink>
+      </Section>
 
       <Section title={<Localized name="features" />}>
         <img

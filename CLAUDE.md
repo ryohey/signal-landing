@@ -21,7 +21,7 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
 
 - `src/app/[lang]/` - Next.js app router pages and layouts, built once per language
   - `layout.tsx` - Root layout with Google Analytics and multilingual meta tags
-  - `page.tsx` - Main landing page with hero, published songs, features, sponsor and support sections
+  - `page.tsx` - Main landing page with hero, published songs, the app for ChatGPT and Claude, features, sponsor and support sections
   - `privacy/`, `terms/` - Privacy policy and terms of service, with the text of `legal.ts`
   - `support/` - Support page
   - `ai/` - How to use signal in ChatGPT and Claude, with the text of `aiGuide.ts`. Their stores link to it
