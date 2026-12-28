@@ -24,6 +24,7 @@ export default {
     "ai-title": "Make music with ChatGPT and Claude",
     "ai-description":
       "Ask for a song in the chat. ChatGPT or Claude writes it as MIDI, you hear it right there, and continue in signal.",
+    "ai-open-claude": "Open in Claude",
     "ai-more": "How to use it",
     "roll-play": "Play the animation",
     "roll-pause": "Pause the animation",
@@ -92,6 +93,7 @@ export default {
     "ai-title": "Créez de la musique avec ChatGPT et Claude",
     "ai-description":
       "Demandez un morceau dans la conversation. ChatGPT ou Claude l'écrit en MIDI, vous l'écoutez sur place, puis vous continuez dans signal.",
+    "ai-open-claude": "Ouvrir dans Claude",
     "ai-more": "Voir le guide (en anglais)",
     "roll-play": "Lancer l'animation",
     "roll-pause": "Mettre l'animation en pause",
@@ -161,6 +163,7 @@ export default {
     "ai-title": "ChatGPTや\u200bClaudeで\u200b作曲",
     "ai-description":
       "チャットで頼むと、ChatGPTやClaudeがMIDIの曲を作ります。その場で聴いて、続きはsignalで編集できます。",
+    "ai-open-claude": "Claudeで開く",
     "ai-more": "使い方を見る",
     "roll-play": "アニメーションを再生",
     "roll-pause": "アニメーションを一時停止",
@@ -228,6 +231,7 @@ export default {
     "ai-title": "用 ChatGPT 和 Claude 创作曲目",
     "ai-description":
       "在对话中提出要求，ChatGPT 或 Claude 就会写出 MIDI 曲目。您可以当场试听，然后在 signal 中继续编辑。",
+    "ai-open-claude": "在 Claude 中打开",
     "ai-more": "查看使用方法（英文）",
     "roll-play": "播放动画",
     "roll-pause": "暂停动画",
@@ -295,6 +299,7 @@ export default {
     "ai-title": "用 ChatGPT 和 Claude 製作音樂",
     "ai-description":
       "在對話中提出需求，ChatGPT 或 Claude 就會寫出 MIDI 曲目。您可以當場試聽，接著在 signal 中繼續編輯。",
+    "ai-open-claude": "在 Claude 中開啟",
     "ai-more": "查看使用方式（英文）",
     "roll-play": "播放動畫",
     "roll-pause": "暫停動畫",

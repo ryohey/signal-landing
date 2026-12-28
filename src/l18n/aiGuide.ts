@@ -1,6 +1,9 @@
 import { TextSection } from "../components/TextSections/TextSections"
 import { getPageLanguages, Language } from "./languages"
 
+/** The page of the app in the directory of Claude */
+export const CLAUDE_LISTING_URL = "https://claude.ai/directory/signal-midi"
+
 interface AiGuide {
   title: string
   description: string
@@ -27,20 +30,18 @@ const texts: Partial<Record<Language, AiGuide>> = {
       {
         title: "Set it up in Claude",
         steps: [
-          "In a conversation, click +, then “Connectors” and “Manage connectors”.",
-          "Click + beside “Connectors”, and search for “signal MIDI Editor”.",
+          "Open the page of signal MIDI Editor in Claude with the button below.",
           "Click “Connect”, and ask for a song in a conversation.",
+        ],
+        link: { url: CLAUDE_LISTING_URL, text: "Open in Claude" },
+        paragraphs: [
+          "You can also find it from a conversation: click +, then “Connectors” and “Manage connectors”. Click + beside “Connectors”, and search for “signal MIDI Editor”.",
         ],
       },
       {
-        title: "Set it up in ChatGPT",
-        steps: [
-          "Open “Plugins” in the sidebar.",
-          "Search for “signal MIDI Editor”, and install it.",
-          "Type @ in a conversation, choose signal, and ask for a song.",
-        ],
+        title: "ChatGPT",
         paragraphs: [
-          "Which plugins you can use depends on your plan, your region and the app you use.",
+          "signal is not in the plugin directory of ChatGPT yet. We are preparing it, and the steps will be here when it is.",
         ],
       },
       {
@@ -100,20 +101,18 @@ const texts: Partial<Record<Language, AiGuide>> = {
       {
         title: "Claudeで使い始める",
         steps: [
-          "会話の + から「コネクタ」、「コネクタを管理」の順に選びます。",
-          "「コネクタ」の横の + を押し、「signal MIDI Editor」を探します。",
+          "下のボタンから、Claudeにあるsignal MIDI Editorのページを開きます。",
           "「接続」を押し、会話の中で曲を頼みます。",
+        ],
+        link: { url: CLAUDE_LISTING_URL, text: "Claudeで開く" },
+        paragraphs: [
+          "会話からも探せます。+ から「コネクタ」、「コネクタを管理」の順に選び、「コネクタ」の横の + を押して「signal MIDI Editor」を検索します。",
         ],
       },
       {
-        title: "ChatGPTで使い始める",
-        steps: [
-          "サイドバーの「プラグイン」を開きます。",
-          "「signal MIDI Editor」を検索し、インストールします。",
-          "会話で @ を入力してsignalを選び、曲を頼みます。",
-        ],
+        title: "ChatGPT",
         paragraphs: [
-          "使えるプラグインは、プラン、地域、お使いのアプリによって異なります。",
+          "ChatGPTのプラグイン一覧には、まだ載っていません。準備中で、載ったらここに手順を書きます。",
         ],
       },
       {
