@@ -68,15 +68,15 @@ The page is static and built again at most every ten minutes, with the songs in 
 
 Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB) and the MIDI file are loaded with the first click, never before. A song that plays for five seconds is counted as a play, like on the community pages.
 
-`https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
+`https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so while Vercel is the fallback, a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
 
 ### Hosting
 
 signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build this repository:
 
 - On Vercel, `next.config.mjs` has the rewrites and redirects.
-- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links are left to the Worker in `hosting/` of the signal repository, which gets `/` with a query.
-- The routes in `wrangler.jsonc` name every address of this site. Without one, requests go through the Worker of the signal repository, which works too but has a limit of requests a day.
+- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links show the English page.
+- The route in `wrangler.jsonc` gets everything that the Workers `signal-app` (signal repository) and `signal-community` have no route for, so a new page needs no route.
 - `.github/workflows/deploy.yml` deploys `main` to production and pull requests to previews, and builds every hour to update the songs. It does nothing until the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (Cloudflare's token template "Edit Cloudflare Workers"). GitHub stops the hourly builds after 60 days without a commit; turn them on again under Actions.
 
 ### Internationalization System
