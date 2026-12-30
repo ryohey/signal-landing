@@ -1,0 +1,518 @@
+[
+  {
+    "id": "v0.5.0",
+    "title": "v0.5.0",
+    "date": "2026-12-24",
+    "source": "tag",
+    "items": [
+      {
+        "id": "20261224-restore-song",
+        "text": {
+          "ja": "編集中にアプリが閉じてしまっても、次回の起動時に自動保存された曲を復元できます。復元した曲を保存するまで、復元用のコピーは残ります。",
+          "en": "If the app closes while you’re editing, you can restore an autosaved copy the next time you start signal. The copy stays available until you save the restored song.",
+          "fr": "Si l’application se ferme en cours de travail, vous pouvez restaurer la copie automatique au prochain démarrage. Elle reste disponible jusqu’à ce que vous enregistriez le morceau restauré.",
+          "zh-Hans": "如果应用在编辑时关闭，下次启动时可以恢复自动保存的乐曲。恢复副本会保留到您保存乐曲为止。",
+          "zh-Hant": "如果應用程式在編輯時關閉，下次啟動時可以復原自動儲存的樂曲。備份會保留到您儲存復原的樂曲為止。"
+        }
+      },
+      {
+        "id": "20261224-mac-reopen",
+        "text": {
+          "ja": "Macでウィンドウを閉じた後も、「新規作成」や「開く」で再び編集を始められます。",
+          "en": "On Mac, you can use New or Open to resume editing after closing the window.",
+          "fr": "Sur Mac, les commandes Nouveau et Ouvrir permettent de reprendre le travail après la fermeture de la fenêtre.",
+          "zh-Hans": "在 Mac 上关闭窗口后，可以选择“新建”或“打开”重新开始编辑。",
+          "zh-Hant": "在 Mac 上關閉視窗後，可以選擇「新增」或「打開」重新開始編輯。"
+        }
+      },
+      {
+        "id": "20261224-windows-open",
+        "text": {
+          "ja": "Windowsで起動時にMIDIファイルを指定すると、そのファイルを開いて上書き保存できます。すでにsignalを起動している場合は、同じウィンドウで開きます。",
+          "en": "On Windows, you can start signal with a MIDI file and save changes directly to it. If signal is already running, the file opens in the current window.",
+          "fr": "Sous Windows, vous pouvez lancer signal avec un fichier MIDI et y enregistrer vos modifications. Si signal est déjà ouvert, le fichier s’ouvre dans la fenêtre existante.",
+          "zh-Hans": "在 Windows 上启动 signal 时指定 MIDI 文件，就能直接打开并保存到原文件。如果 signal 已在运行，文件会在当前窗口中打开。",
+          "zh-Hant": "在 Windows 上啟動 signal 時指定 MIDI 檔案，就能直接開啟並儲存到原始檔案。如果 signal 已在執行，檔案會在目前的視窗中開啟。"
+        }
+      },
+      {
+        "id": "20261224-local-file-shortcuts",
+        "text": {
+          "ja": "サインインせずに編集中、画面をクリックした後にファイルを開く、保存する、別名で保存するショートカットが効かなくなる問題を修正しました。",
+          "en": "While signed out, you can use the Open, Save and Save As shortcuts for local files even after clicking in the editor.",
+          "fr": "Même sans connexion à votre compte, les raccourcis Ouvrir, Enregistrer et Enregistrer sous fonctionnent pour les fichiers locaux après un clic dans l’éditeur.",
+          "zh-Hans": "未登录时，在编辑器中点击后，仍可用快捷键打开、保存本地文件或将其另存为新文件。",
+          "zh-Hant": "未登入時，在編輯器中點擊後，仍可用快速鍵開啟、儲存本機檔案或將其另存為新檔。"
+        }
+      },
+      {
+        "id": "20261224-soundfont-folders",
+        "text": {
+          "ja": "SoundFontフォルダーを再スキャンしても、選んだ音源が残っていればそのまま使えます。そのフォルダーを設定から外すと、内蔵音源に戻ります。",
+          "en": "Rescanning a SoundFont folder keeps your selection if the file is still there. Removing that folder from settings switches back to the built-in SoundFont.",
+          "fr": "Une nouvelle analyse du dossier conserve la SoundFont sélectionnée si le fichier est toujours présent. Si vous retirez ce dossier des réglages, signal repasse à la SoundFont intégrée.",
+          "zh-Hans": "重新扫描 SoundFont 文件夹时，如果所选文件仍在，就会继续使用该音色库。从设置中移除该文件夹后，系统会切换回内置音色库。",
+          "zh-Hant": "重新掃描 SoundFont 資料夾時，如果所選檔案仍在，就會繼續使用該音色庫。從設定中移除該資料夾後，系統會切換回內建音色庫。"
+        }
+      },
+      {
+        "id": "20261224-edit-text-fields",
+        "text": {
+          "ja": "文字の入力中は、「編集」メニューの切り取り、コピー、貼り付け、取り消し、やり直し、すべて選択が入力欄の文字に対して働きます。",
+          "en": "While typing, Cut, Copy, Paste, Undo, Redo and Select All in the Edit menu act on the text in the input field.",
+          "fr": "Pendant la saisie, les commandes Couper, Copier, Coller, Annuler, Rétablir et Tout sélectionner du menu Édition s’appliquent au texte du champ.",
+          "zh-Hans": "输入文字时，“编辑”菜单中的剪切、复制、粘贴、撤销、重做和全选会作用于输入框中的文字。",
+          "zh-Hant": "輸入文字時，「編輯」選單中的剪下、拷貝、貼上、復原、重做和全選會套用到輸入欄位中的文字。"
+        }
+      },
+      {
+        "id": "20261224-pitch-labels-on-notes",
+        "text": {
+          "ja": "WebGL 2で表示しているとき、ピアノロールのノート上で音名が分かるようになりました。ラベルは設定で非表示にできます。",
+          "en": "With WebGL 2, pitch names appear on piano roll notes. You can hide them in settings.",
+          "fr": "Avec WebGL 2, les noms des notes s’affichent dans le piano roll. Vous pouvez les masquer dans les réglages.",
+          "zh-Hans": "使用 WebGL 2 时，钢琴卷中的音符会显示音名，可在设置中隐藏这些标签。",
+          "zh-Hant": "使用 WebGL 2 時，鋼琴卷軸中的音符會顯示音名，可在設定中隱藏這些標籤。"
+        }
+      },
+      {
+        "id": "20261224-drum-sound-names-on-keyboard",
+        "text": {
+          "ja": "ドラムトラックでは、選んだキットの打楽器名がピアノロールの鍵盤の横に表示されます。",
+          "en": "On drum tracks, the percussion names for the selected kit appear beside the piano roll keys.",
+          "fr": "Sur les pistes de batterie, les noms des percussions du kit sélectionné apparaissent à côté des touches du piano roll.",
+          "zh-Hans": "在鼓轨中，钢琴卷琴键旁会显示当前鼓组各键对应的打击乐器名称。",
+          "zh-Hant": "在鼓音軌中，鋼琴卷軸琴鍵旁會顯示目前鼓組各鍵對應的打擊樂器名稱。"
+        }
+      },
+      {
+        "id": "20261224-slovak-editor-translation",
+        "text": {
+          "ja": "言語設定でスロバキア語を選べるようになりました。",
+          "en": "Slovak is now available in the editor’s language settings.",
+          "fr": "Le slovaque est désormais disponible dans les réglages de langue de l’éditeur.",
+          "zh-Hans": "现在可以在编辑器语言设置中选择斯洛伐克语。",
+          "zh-Hant": "現在可在編輯器語言設定中選擇斯洛伐克文。"
+        }
+      },
+      {
+        "id": "20261224-draw-controller-lines-and-curves",
+        "text": {
+          "ja": "コントロール欄に「直線」と「曲線」が加わりました。開始点から終了点までドラッグすると、値が段階的に変化するコントロールイベントを描けます。",
+          "en": "Use Line or Curve in the control pane and drag between two points to draw a gradual change in controller values.",
+          "fr": "Dans le panneau de contrôle, choisissez Ligne ou Courbe et faites glisser entre deux points pour faire évoluer progressivement les valeurs.",
+          "zh-Hans": "在控制面板中选择“直线”或“曲线”，再在两点间拖动，即可绘制逐渐变化的控制值。",
+          "zh-Hant": "在控制面板選擇「直線」或「曲線」，再於兩點之間拖曳，即可繪製逐漸變化的控制數值。"
+        }
+      },
+      {
+        "id": "20261224-set-controller-point-values",
+        "text": {
+          "ja": "コントロール欄で点を右クリックし、「値を設定」を選ぶと、数値を入力できます。複数の点を選択して同じ値にそろえることもできます。",
+          "en": "Right-click a point in the control pane and choose Set Value to enter an exact number. Select multiple points to give them the same value.",
+          "fr": "Faites un clic droit sur un point du panneau de contrôle et choisissez Définir la valeur pour saisir un nombre précis. Sélectionnez plusieurs points pour leur donner la même valeur.",
+          "zh-Hans": "右键点击控制面板中的点并选择“设置值”，即可输入精确数值。也可以选中多个点并将它们设为同一数值。",
+          "zh-Hant": "在控制面板中的點上按右鍵並選擇「設定值」，即可輸入精確數值。也可以選取多個點，將它們設為相同數值。"
+        }
+      },
+      {
+        "id": "20261224-insert-mid-song-instrument-changes",
+        "text": {
+          "ja": "楽器を選ぶ画面の「挿入」で、再生位置からトラックの楽器を切り替えられます。ピアノロールの楽器名をドラッグすると、切り替え位置を移動できます。",
+          "en": "Use Insert in the instrument picker to switch instruments at the playhead. Drag the instrument label in the piano roll to move the change.",
+          "fr": "Choisissez Insérer dans le sélecteur d’instruments pour changer d’instrument à la position de lecture. Faites glisser le nom dans le piano roll pour déplacer le changement.",
+          "zh-Hans": "在乐器选择器中使用“插入”，可从当前播放位置切换乐器。拖动钢琴卷中的乐器名称可移动切换点。",
+          "zh-Hant": "在樂器選擇器中使用「插入」，可從目前播放位置切換樂器。拖曳鋼琴卷軸中的樂器名稱可移動切換點。"
+        }
+      },
+      {
+        "id": "20261224-route-midi-input-to-multiple-tracks",
+        "text": {
+          "ja": "MIDI設定で「マルチトラック」を選ぶと、入力チャンネルごとに異なるトラックに割り当て、演奏や録音ができます。",
+          "en": "Choose Multi Track in MIDI settings to play and record on different tracks according to the incoming MIDI channel.",
+          "fr": "Choisissez Multi-piste dans les réglages MIDI pour jouer et enregistrer sur différentes pistes selon le canal d’entrée MIDI.",
+          "zh-Hans": "在 MIDI 设置中选择“多轨道”，即可按 MIDI 输入通道分配到不同轨道进行演奏和录制。",
+          "zh-Hant": "在 MIDI 設定中選擇「多音軌」，即可依 MIDI 輸入通道分配到不同音軌演奏與錄音。"
+        }
+      },
+      {
+        "id": "20261224-adjust-synthesizer-effects",
+        "text": {
+          "ja": "設定のエフェクト画面で、リバーブやコーラスなどの効き具合を調整できます。シンセサイザー詳細設定では、補間方式や最大同時発音数も選べます。",
+          "en": "In Effects settings, adjust the level of reverb, chorus and other effects. Advanced Synthesizer Settings also lets you choose the interpolation mode and maximum polyphony.",
+          "fr": "Dans les réglages d’effets, ajustez le niveau de la réverbération, du chorus et d’autres effets. Les paramètres avancés du synthétiseur permettent aussi de régler l’interpolation et la polyphonie maximale.",
+          "zh-Hans": "在效果设置中可以调整混响、合唱等效果的强度。在合成器高级设置中还可选择插值方式和最大复音数。",
+          "zh-Hant": "在效果設定中可以調整殘響、合唱等效果的強度。在合成器進階設定中也能選擇插值方式與最大複音數。"
+        }
+      },
+      {
+        "id": "20261224-browse-loaded-soundfont-presets",
+        "text": {
+          "ja": "楽器を選ぶ画面に、読み込んだSoundFontの音色が表示されます。バンクの表示を開くと、同じ楽器番号の別の音色も選べます。",
+          "en": "The instrument picker shows presets from the loaded SoundFont. Open the bank lists to choose alternate sounds for the same instrument number.",
+          "fr": "Le sélecteur affiche les préréglages du SoundFont chargé. Ouvrez les listes de banques pour choisir d’autres sons associés au même numéro d’instrument.",
+          "zh-Hans": "乐器选择器会显示已载入 SoundFont 的预设。展开音色库列表，可以选择同一乐器编号下的其他音色。",
+          "zh-Hant": "樂器選擇器會顯示已載入 SoundFont 的預設。展開音色庫清單，可以選擇同一樂器編號下的其他音色。"
+        }
+      },
+      {
+        "id": "20261224-adjust-selected-note-velocities-together",
+        "text": {
+          "ja": "選択したノートのベロシティバーをドラッグすると、選択中のノートのベロシティをまとめて調整できます。ドラッグ全体を1回で元に戻せます。",
+          "en": "Drag the velocity bar of a selected note to adjust the velocities of the whole selection together. Undo reverses the entire drag in one step.",
+          "fr": "Faites glisser la barre de vélocité d’une note sélectionnée pour ajuster la vélocité de toute la sélection. Une seule annulation rétablit toutes les valeurs modifiées par le glissement.",
+          "zh-Hans": "拖动任一选中音符的力度条，可一起调整所选音符的力度。只需撤销一次即可撤回整次拖动。",
+          "zh-Hant": "拖曳任一選取音符的力度長條，可一起調整所選音符的力度。只需復原一次即可撤回整次拖曳。"
+        }
+      },
+      {
+        "id": "20261224-undo-whole-midi-take",
+        "text": {
+          "ja": "MIDI録音を開始してから停止するまでの演奏を、1回の取り消しでまとめて元に戻せます。",
+          "en": "One undo now removes the whole MIDI take recorded between pressing start and stop.",
+          "fr": "Une seule annulation retire toute la prise MIDI, du début à l’arrêt de l’enregistrement.",
+          "zh-Hans": "现在只需撤销一次，即可移除从开始到停止录制之间录下的整段 MIDI 演奏。",
+          "zh-Hant": "現在只需復原一次，即可移除從開始到停止錄音之間錄下的整段 MIDI 演奏。"
+        }
+      },
+      {
+        "id": "20261224-undo-matches-editor-changes",
+        "text": {
+          "ja": "拍子の削除、トラックの色変更、イベント一覧での編集や削除を元に戻せるようになりました。値が変わらなかった操作は、取り消し履歴に残りません。",
+          "en": "Undo now covers deleting time signatures, changing track colors, and editing or deleting list events. Actions that leave values unchanged add no undo step.",
+          "fr": "Vous pouvez désormais annuler la suppression d’une indication de mesure, le changement de couleur d’une piste ainsi que la modification ou la suppression d’événements dans la liste. Une action qui ne change aucune valeur n’ajoute pas d’étape à l’historique.",
+          "zh-Hans": "现在可以撤销删除拍号、改变轨道颜色以及在事件列表中进行的编辑或删除。未改变数值的操作不会留下撤销记录。",
+          "zh-Hant": "現在可以復原刪除拍號、變更音軌顏色，以及在事件清單中進行的編輯或刪除。未變更數值的操作不會留下復原記錄。"
+        }
+      },
+      {
+        "id": "20261224-volume-pan-slider-current-values",
+        "text": {
+          "ja": "音量とパンのスライダーに、選択中のトラックの再生位置での設定値が表示されるように修正しました。",
+          "en": "Fixed the volume and pan sliders failing to show the selected track’s values at the playhead.",
+          "fr": "Correction de l’affichage des valeurs de volume et de panoramique de la piste sélectionnée à la position de lecture.",
+          "zh-Hans": "修复了音量和声像滑块没有显示所选轨道在播放头位置的设置值的问题。",
+          "zh-Hant": "修正音量與聲像滑桿未顯示所選音軌在播放頭位置設定值的問題。"
+        }
+      },
+      {
+        "id": "20261224-stop-midi-channel-sixteen",
+        "text": {
+          "ja": "MIDIチャンネル16の音も、再生停止時にほかのチャンネルと同じように止まるようにしました。",
+          "en": "Notes on MIDI channel 16 now stop when you stop playback.",
+          "fr": "Les notes du canal MIDI 16 s’arrêtent désormais à l’arrêt de la lecture.",
+          "zh-Hans": "停止播放时，MIDI 通道 16 的音符现在也会停止发声。",
+          "zh-Hant": "停止播放時，MIDI 通道 16 的音符現在也會停止發聲。"
+        }
+      },
+      {
+        "id": "20261224-seek-after-midi-recording",
+        "text": {
+          "ja": "MIDI録音を止めた後に、再生位置を移動できなくなる問題を修正しました。",
+          "en": "Fixed an issue that prevented you from moving the playhead after stopping MIDI recording.",
+          "fr": "Un problème qui empêchait de déplacer la tête de lecture après l’arrêt d’un enregistrement MIDI a été corrigé.",
+          "zh-Hans": "修复了停止 MIDI 录制后无法移动播放位置的问题。",
+          "zh-Hant": "修正了停止 MIDI 錄音後無法移動播放位置的問題。"
+        }
+      },
+      {
+        "id": "20261224-silence-notes-on-muted-tracks",
+        "text": {
+          "ja": "再生中にミュートやソロを切り替えると、消音されたトラックで鳴っていたノートが止まるようになりました。",
+          "en": "When you mute or solo a track during playback, notes on newly silenced tracks stop sounding.",
+          "fr": "Quand vous passez une piste en sourdine ou en solo pendant la lecture, les notes des pistes devenues muettes s’arrêtent.",
+          "zh-Hans": "播放时切换静音或独奏，会停止刚被静音的轨道上仍在发声的音符。",
+          "zh-Hant": "播放時切換靜音或獨奏，會停止剛被靜音的音軌上仍在發聲的音符。"
+        }
+      },
+      {
+        "id": "20261224-open-midi-without-playable-tracks",
+        "text": {
+          "ja": "テンポなどの情報だけを含むMIDIファイルを開くと、編集できる空のトラックが追加されます。",
+          "en": "Opening a MIDI file that contains only tempo or other conductor data now creates an empty track you can edit.",
+          "fr": "L’ouverture d’un fichier MIDI qui contient uniquement des données de tempo ou d’autres données globales crée désormais une piste vide modifiable.",
+          "zh-Hans": "打开仅包含速度等全局数据的 MIDI 文件时，现在会添加一条可编辑的空轨道。",
+          "zh-Hant": "開啟僅包含速度等全域資料的 MIDI 檔時，現在會新增一條可編輯的空音軌。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "v0.4.0",
+    "title": "macOS 0.4.0",
+    "date": "2025-05-24",
+    "source": "mac",
+    "items": [
+      {
+        "id": "20250524-drum-kits",
+        "text": {
+          "ja": "リズムトラックでドラムキットを切り替えられるようになりました。",
+          "en": "You can now switch drum kits on a drum track.",
+          "fr": "Vous pouvez désormais changer de kit sur une piste de batterie.",
+          "zh-Hans": "现在可以为鼓轨切换鼓组。",
+          "zh-Hant": "現在可以為鼓軌切換鼓組。"
+        }
+      },
+      {
+        "id": "20250524-highlight-pitch",
+        "text": {
+          "ja": "ノートを選択すると、ピアノロールの鍵盤でその音の高さを確認できます。",
+          "en": "Select a note to highlight its key on the piano roll keyboard.",
+          "fr": "Sélectionnez une note pour mettre en évidence la touche correspondante dans le piano roll.",
+          "zh-Hans": "选中音符时，钢琴卷键盘上对应的琴键会高亮显示。",
+          "zh-Hant": "選取音符時，鋼琴卷軸鍵盤上對應的琴鍵會反白顯示。"
+        }
+      },
+      {
+        "id": "20250524-older-graphics",
+        "text": {
+          "ja": "WebGL 2が使えないMacでも、WebGL 1に対応していれば編集画面が表示されるようになりました。",
+          "en": "On Macs without WebGL 2, the editor can now use WebGL 1 to display your song.",
+          "fr": "Sur les Mac dépourvus de WebGL 2, l’éditeur peut désormais afficher votre morceau avec WebGL 1.",
+          "zh-Hans": "在不支持 WebGL 2 的 Mac 上，编辑器可以改用 WebGL 1 显示乐曲。",
+          "zh-Hant": "在不支援 WebGL 2 的 Mac 上，編輯器可以改用 WebGL 1 顯示樂曲。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "v0.3.0",
+    "title": "macOS 0.3.0",
+    "date": "2025-02-16",
+    "source": "mac",
+    "items": [
+      {
+        "id": "20250216-mp3",
+        "text": {
+          "ja": "曲をMP3ファイルに書き出せるようになりました。",
+          "en": "You can now export a song as an MP3 file.",
+          "fr": "Vous pouvez désormais exporter un morceau au format MP3.",
+          "zh-Hans": "现在可以将乐曲导出为 MP3 文件。",
+          "zh-Hant": "現在可以將樂曲匯出為 MP3 檔案。"
+        }
+      },
+      {
+        "id": "20250216-french",
+        "text": {
+          "ja": "画面の表示言語にフランス語を選べるようになりました。",
+          "en": "You can now use signal in French.",
+          "fr": "L’interface de signal est désormais disponible en français.",
+          "zh-Hans": "界面语言现在可以选择法语。",
+          "zh-Hant": "介面語言現在可以選擇法文。"
+        }
+      },
+      {
+        "id": "20250216-select-all",
+        "text": {
+          "ja": "ノートを一つも選んでいない状態でも「すべて選択」を使えるようになりました。",
+          "en": "Select All now works even when no notes are selected.",
+          "fr": "La commande Tout sélectionner fonctionne même si aucune note n’est sélectionnée.",
+          "zh-Hans": "即使没有选中任何音符，也可以使用“全选”。",
+          "zh-Hant": "即使沒有選取任何音符，也可以使用「全選」。"
+        }
+      },
+      {
+        "id": "20250216-file-shortcuts",
+        "text": {
+          "ja": "⌘+Oでファイルを開き、⌘+Sで保存できます。",
+          "en": "Press ⌘+O to open a file and ⌘+S to save it.",
+          "fr": "Ouvrez un fichier avec ⌘+O et enregistrez-le avec ⌘+S.",
+          "zh-Hans": "按 ⌘+O 打开文件，按 ⌘+S 保存。",
+          "zh-Hant": "按 ⌘+O 打開檔案，按 ⌘+S 儲存。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "windows-20241003",
+    "title": "Windows",
+    "date": "2024-10-03",
+    "source": "windows",
+    "items": [
+      {
+        "id": "20241003-windows-editor",
+        "text": {
+          "ja": "WindowsでもMicrosoft Storeからsignalをインストールして、パソコンに保存したMIDIファイルを編集できます。",
+          "en": "Install signal from the Microsoft Store to edit MIDI files on your Windows PC.",
+          "fr": "Installez signal depuis le Microsoft Store pour modifier les fichiers MIDI de votre PC Windows.",
+          "zh-Hans": "现在可以从 Microsoft Store 安装 signal，在 Windows 电脑上编辑本地 MIDI 文件。",
+          "zh-Hant": "現在可以從 Microsoft Store 安裝 signal，在 Windows 電腦上編輯本機的 MIDI 檔案。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "v0.2.0",
+    "title": "macOS 0.2.0",
+    "date": "2024-09-30",
+    "source": "mac",
+    "items": [
+      {
+        "id": "20240930-move-tracks",
+        "text": {
+          "ja": "トラック一覧でトラックをドラッグして並べ替えられます。",
+          "en": "Drag tracks in the track list to reorder them.",
+          "fr": "Faites glisser les pistes dans la liste pour changer leur ordre.",
+          "zh-Hans": "在音轨列表中拖动音轨即可调整顺序。",
+          "zh-Hant": "在音軌清單中拖曳音軌即可調整順序。"
+        }
+      },
+      {
+        "id": "20240930-light-theme",
+        "text": {
+          "ja": "設定でライトテーマに切り替えられます。",
+          "en": "Switch to the light theme in Settings.",
+          "fr": "Vous pouvez choisir le thème clair dans les réglages.",
+          "zh-Hans": "可以在设置中切换到浅色主题。",
+          "zh-Hant": "可以在設定中切換為淺色主題。"
+        }
+      },
+      {
+        "id": "20240930-tempo",
+        "text": {
+          "ja": "イベントリストでテンポを編集できます。テンポの入力欄に「NaN」と表示される問題も修正しました。",
+          "en": "You can edit tempo changes in the event list. The tempo field no longer displays “NaN”.",
+          "fr": "Vous pouvez modifier les changements de tempo dans la liste des événements. Le champ de tempo n’affiche plus « NaN ».",
+          "zh-Hans": "可以在事件列表中编辑速度变化。修复了速度输入框显示“NaN”的问题。",
+          "zh-Hant": "可以在事件清單中編輯速度變化。修正了速度輸入欄顯示「NaN」的問題。"
+        }
+      },
+      {
+        "id": "20240930-meter",
+        "text": {
+          "ja": "拍子変更を追加するときに、再生位置にかかわらずクリックした位置に挿入できるようになりました。",
+          "en": "A time signature change now goes where you click, even when the playhead is elsewhere.",
+          "fr": "Un changement de mesure est désormais inséré à l’endroit du clic, quelle que soit la position de lecture.",
+          "zh-Hans": "拍号变化会插入到点击的位置，不再受播放位置影响。",
+          "zh-Hant": "拍號變化會插入點按的位置，不再受播放位置影響。"
+        }
+      },
+      {
+        "id": "20240930-manual-scroll",
+        "text": {
+          "ja": "再生中に手動でスクロールしている間は、画面が再生位置に引き戻されなくなりました。",
+          "en": "While you scroll manually during playback, the view stays where you move it.",
+          "fr": "Pendant la lecture, le défilement automatique s’interrompt lorsque vous faites défiler la vue à la main.",
+          "zh-Hans": "播放时手动滚动视图，画面不会再跳回播放位置。",
+          "zh-Hant": "播放時手動捲動畫面，畫面不會再跳回播放位置。"
+        }
+      },
+      {
+        "id": "20240930-multi-resize",
+        "text": {
+          "ja": "鉛筆ツールで複数のノートの長さを再びまとめて変えられるようになりました。",
+          "en": "You can once again resize several notes at once with the pencil tool.",
+          "fr": "Le crayon permet à nouveau de modifier la durée de plusieurs notes à la fois.",
+          "zh-Hans": "铅笔工具又可以同时调整多个音符的时值了。",
+          "zh-Hant": "鉛筆工具又可以同時調整多個音符的時值了。"
+        }
+      },
+      {
+        "id": "20240930-lowest-note",
+        "text": {
+          "ja": "選択したノートを最低音のC-1まで移動できるようになりました。",
+          "en": "You can now move selected notes all the way down to C-1.",
+          "fr": "Vous pouvez désormais descendre les notes sélectionnées jusqu’au do le plus grave (C-1).",
+          "zh-Hans": "选中的音符现在可以移到最低音 C-1。",
+          "zh-Hant": "選取的音符現在可以移到最低音 C-1。"
+        }
+      },
+      {
+        "id": "20240930-keyboard-preview",
+        "text": {
+          "ja": "鍵盤の外までドラッグすると別の音が鳴る問題と、MIDIキーボードで入力した音を試聴できない問題を修正しました。",
+          "en": "Dragging beyond the on-screen keyboard no longer plays the wrong pitch. You can hear notes played on a MIDI keyboard again.",
+          "fr": "Glisser hors du clavier à l’écran ne déclenche plus de fausse note. Les notes jouées au clavier MIDI sont à nouveau audibles.",
+          "zh-Hans": "修复了拖出屏幕键盘后发出错误音高的问题。用 MIDI 键盘输入音符时也能再次听到声音。",
+          "zh-Hant": "修正了拖出螢幕鍵盤後發出錯誤音高的問題。用 MIDI 鍵盤輸入音符時也能再次聽到聲音。"
+        }
+      },
+      {
+        "id": "20240930-long-wav",
+        "text": {
+          "ja": "イベント数の多いMIDIファイルをWAVに書き出せないことがある問題を修正しました。",
+          "en": "Fixed a problem that could prevent MIDI files with many events from exporting to WAV.",
+          "fr": "Les fichiers MIDI contenant de nombreux événements peuvent à nouveau être exportés au format WAV.",
+          "zh-Hans": "修复了包含大量事件的 MIDI 文件有时无法导出为 WAV 的问题。",
+          "zh-Hant": "修正了包含大量事件的 MIDI 檔案有時無法匯出為 WAV 的問題。"
+        }
+      },
+      {
+        "id": "20240930-delete-account",
+        "text": {
+          "ja": "ユーザー設定からアカウントを削除できるようになりました。",
+          "en": "You can now delete your account from User Settings.",
+          "fr": "Vous pouvez désormais supprimer votre compte dans les réglages utilisateur.",
+          "zh-Hans": "可以在用户设置中删除账户。",
+          "zh-Hant": "可以在使用者設定中刪除帳號。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "v0.1.0",
+    "title": "macOS 0.1.0",
+    "date": "2024-06-30",
+    "source": "mac",
+    "items": [
+      {
+        "id": "20240630-scale",
+        "text": {
+          "ja": "ピアノロールの鍵盤を右クリックしてキーとスケールを選ぶと、そのスケールに含まれる音の位置を確認できます。",
+          "en": "Right-click the piano keyboard and choose a key and scale to highlight the notes of that scale in the piano roll.",
+          "fr": "Faites un clic droit sur le clavier et choisissez une tonalité et une gamme pour en surligner les notes dans le piano roll.",
+          "zh-Hans": "右键点击钢琴键盘并选择调性和音阶，即可在钢琴卷中突出显示该音阶的音。",
+          "zh-Hant": "在鋼琴鍵盤上按右鍵並選擇調性與音階，即可在鋼琴卷軸中標示該音階的音。"
+        }
+      },
+      {
+        "id": "20240630-velocity",
+        "text": {
+          "ja": "ベロシティ欄の背景をドラッグすると、なぞった範囲のノートの強さをまとめて調整できます。",
+          "en": "Drag across the background of the velocity lane to adjust the velocities of all notes you pass over.",
+          "fr": "Faites glisser le pointeur sur le fond de la zone de vélocité pour régler la vélocité de toutes les notes survolées.",
+          "zh-Hans": "在力度栏的背景上拖动，即可一起调整经过的所有音符的力度。",
+          "zh-Hant": "在力度欄的背景上拖曳，即可一起調整經過的所有音符的力度。"
+        }
+      },
+      {
+        "id": "20240630-bank-fallback",
+        "text": {
+          "ja": "指定したバンクに音色がないときは、バンク0の同じ番号の音色で再生します。",
+          "en": "If the selected bank lacks an instrument, playback uses the same program number from bank 0.",
+          "fr": "Si un instrument manque dans la banque choisie, la lecture utilise le même numéro de programme dans la banque 0.",
+          "zh-Hans": "所选音色库缺少指定音色时，会用 0 号音色库中相同编号的音色播放。",
+          "zh-Hant": "所選音色庫缺少指定音色時，會改用 0 號音色庫中相同編號的音色播放。"
+        }
+      },
+      {
+        "id": "20240630-clear-selection",
+        "text": {
+          "ja": "ノートを削除した後も、そのノートが選択されたままになる問題を修正しました。",
+          "en": "Deleting a note now clears its selection.",
+          "fr": "Une note supprimée ne reste plus sélectionnée.",
+          "zh-Hans": "修复了音符删除后仍处于选中状态的问题。",
+          "zh-Hant": "修正了音符刪除後仍處於選取狀態的問題。"
+        }
+      }
+    ]
+  },
+  {
+    "id": "mac-1.0.0",
+    "title": "macOS 1.0.0",
+    "date": "2024-06-01",
+    "source": "mac",
+    "items": [
+      {
+        "id": "20240601-mac-editor",
+        "text": {
+          "ja": "MacでMIDIファイルを開き、ピアノロールでノートを編集してそのまま上書き保存できます。",
+          "en": "Open a MIDI file on your Mac, edit notes in the piano roll and save your changes to the same file.",
+          "fr": "Sur Mac, ouvrez un fichier MIDI, modifiez les notes dans le piano roll et enregistrez vos changements dans le même fichier.",
+          "zh-Hans": "在 Mac 上打开 MIDI 文件，在钢琴卷中编辑音符后，可以直接保存到原文件。",
+          "zh-Hant": "在 Mac 上打開 MIDI 檔案，在鋼琴卷軸中編輯音符後，可以直接儲存到原始檔案。"
+        }
+      }
+    ]
+  }
+]

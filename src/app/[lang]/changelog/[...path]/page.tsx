@@ -6,6 +6,12 @@ import { getMetadata } from "../../../../l18n/getMetadata"
 import { getPageLanguage } from "../../../../l18n/getPageLanguage"
 import { getPath } from "../../../../l18n/languages"
 
+const sources = {
+  mac: ["Mac App Store", "https://apps.apple.com/app/id6499489458"],
+  windows: ["Microsoft Store", "https://apps.microsoft.com/detail/9ntlrjsl8szc"],
+  tag: ["GitHub", "https://github.com/ryohey/signal/tree/v0.5.0"],
+}
+
 type Props = { params: Promise<{ lang: string; path: string[] }> }
 export const dynamicParams = false
 export const generateStaticParams = () =>
@@ -25,7 +31,7 @@ export async function generateMetadata(props: Props) {
   const first = groups[0]?.items[0]?.text
   const title = detail && detail !== groups[0].id
     ? first?.[language] ?? first?.en
-    : detail
+    : detail ? groups[0]?.title ?? detail : undefined
   return getMetadata(language, page, {
     title: [title, strings.changelog, strings[channel]].filter(Boolean).join(" · ") + " | signal",
   })
@@ -49,13 +55,17 @@ export default async function Page(props: Props) {
             ))}
           </nav>
           {!groups.length && <p className="py-10 text-text-secondary">{strings.emptyNotes}</p>}
-          {groups.map(({ id, items }) => (
+          {groups.map(({ id, items, title, date, source }) => (
             <section key={id} id={id} className="py-9 border-b border-line last:border-0 scroll-mt-6">
               <h2 className="text-2xl font-semibold">
                 <a className="hover:underline" href={getPath(language, `/changelog/${channel}/${id}`)}>
-                  {channel === "web" ? <time dateTime={id}>{format.format(new Date(id))}</time> : id}
+                  {channel === "web" ? <time dateTime={id}>{format.format(new Date(id))}</time> : title ?? id}
                 </a>
               </h2>
+              {date && <time className="text-sm text-text-secondary" dateTime={date}>
+                {source === "tag" && "GitHub · "}
+                {format.format(new Date(date))}
+              </time>}
               <ul className="mt-5 ml-5 list-disc space-y-3 leading-relaxed marker:text-primary">
                 {items.map((item, i) => {
                   const line = item.text[language] ?? item.text.en
@@ -70,7 +80,9 @@ export default async function Page(props: Props) {
               </ul>
               {channel === "desktop" && (
                 <a className="inline-block mt-4 text-sm text-text-secondary hover:underline"
-                  href={`https://github.com/ryohey/signal/releases/tag/${id}`}>GitHub Releases ↗</a>
+                  href={source ? sources[source][1] : `https://github.com/ryohey/signal/releases/tag/${id}`}>
+                  {source ? sources[source][0] : "GitHub Releases"} ↗
+                </a>
               )}
             </section>
           ))}

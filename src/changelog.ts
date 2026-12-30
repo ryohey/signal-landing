@@ -3,7 +3,13 @@ import type { Language } from "./l18n/languages"
 
 export type Channel = "web" | "desktop"
 type Item = { id: string; text: Partial<Record<Language, string>> & { en: string } }
-type Group = { id: string; items: Item[] }
+type Group = {
+  id: string
+  items: Item[]
+  title?: string
+  date?: string
+  source?: "mac" | "windows" | "tag"
+}
 
 const history: Record<Channel, Group[]> = JSON.parse(
   readFileSync("changelog.generated.json", "utf8"),
@@ -29,7 +35,7 @@ for (const channel of ["web", "desktop"] as const) {
         existing.groups[0].items.push(item)
       } else {
         pages.set(path, {
-          channel, detail: item.id, groups: [{ id: group.id, items: [item] }],
+          channel, detail: item.id, groups: [{ ...group, items: [item] }],
         })
       }
     }

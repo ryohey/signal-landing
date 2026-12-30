@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
-import { desktopRelease, groupWebEntries, snapshot } from "./changelog.mjs"
+import { desktopRelease, groupWebEntries, snapshot, withDesktopHistory } from "./changelog.mjs"
 
 const release = {
   tag_name: "v1.2.0",
@@ -34,14 +34,14 @@ test("reads the Web feed once and follows every page of GitHub releases", async 
   })
   assert.equal(urls.length, 3)
   assert.deepEqual(data.web, [{ id: "2026-12-28", items: entries }])
-  assert.deepEqual(data.desktop, [desktopRelease(release)])
+  assert.deepEqual(data.desktop, [desktopRelease(release), ...withDesktopHistory([])])
 })
 
 test("allows the first deploy before the feed exists and fails closed on outages", async () => {
   const empty = await snapshot(async url => url.endsWith(".json")
     ? new Response(null, { status: 404 })
     : Response.json([]))
-  assert.deepEqual(empty, { web: [], desktop: [] })
+  assert.deepEqual(empty, { web: [], desktop: withDesktopHistory([]) })
   await assert.rejects(snapshot(async () => new Response(null, { status: 503 })), /503/)
 })
 
@@ -55,4 +55,34 @@ test("groups by explicit date across year boundaries without reading the IDs", (
   ])
   assert.throws(() => groupWebEntries([{ date: "2026-02-29" }]))
   assert.throws(() => groupWebEntries([{ id: "20260101-missing-date" }]))
+})
+
+test("historical editions stay in publication order and retain five translations", () => {
+  const history = withDesktopHistory([])
+  assert.deepEqual(history.map(g => g.id), [
+    "v0.5.0", "v0.4.0", "v0.3.0", "windows-20241003", "v0.2.0", "v0.1.0", "mac-1.0.0",
+  ])
+  const ids = new Set()
+  for (const [i, group] of history.entries()) {
+    assert.equal(new Date(group.date).toISOString().slice(0, 10), group.date)
+    if (i) assert.ok(history[i - 1].date > group.date)
+    assert.ok(["mac", "windows", "tag"].includes(group.source))
+    assert.ok(group.items.length)
+    for (const item of group.items) {
+      assert.ok(!ids.has(item.id))
+      ids.add(item.id)
+      for (const lang of ["en", "ja", "fr", "zh-Hans", "zh-Hant"]) {
+        assert.ok(item.text[lang]?.trim(), item.id + " " + lang)
+      }
+    }
+  }
+})
+
+test("a published GitHub Release wins over a historical snapshot of the same tag", () => {
+  const live = desktopRelease({ ...release, tag_name: "v0.5.0" })
+  const newer = desktopRelease({ ...release, tag_name: "v1.0.0" })
+  const list = withDesktopHistory([newer, live])
+  assert.deepEqual(list.slice(0, 2), [newer, live])
+  assert.equal(list.filter(g => g.id === live.id).length, 1)
+  assert.equal(list.at(-1).id, "mac-1.0.0")
 })
