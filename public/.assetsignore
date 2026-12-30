@@ -1,3 +1,0 @@
-# Changelog navigation uses HTML anchors. Next embeds initial page data in
-# the HTML. Skip the extra per-segment files for client-side transitions.
-**/changelog/**/__next.*.txt

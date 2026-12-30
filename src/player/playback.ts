@@ -1,5 +1,3 @@
-"use client"
-
 import { useSyncExternalStore } from "react"
 import { API_URL } from "../songs/api"
 import type { SongPlayer } from "./SongPlayer"

@@ -1,5 +1,3 @@
-"use client"
-
 import { createContext, FC, PropsWithChildren, useContext } from "react"
 import type { Language } from "./languages"
 import type localization from "./localization"

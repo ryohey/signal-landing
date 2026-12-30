@@ -1,6 +1,6 @@
 import { FC } from "react"
-import { FeaturedSong } from "../../songs/loadFeaturedSongs"
-import { SongNotes } from "../../songs/readNotes"
+import type { FeaturedSong } from "../../songs/loadFeaturedSongs"
+import type { SongNotes } from "../../songs/readNotes"
 import { SongTrack } from "./SongTrack"
 
 // The colors that the editor gives to tracks
@@ -52,17 +52,30 @@ const getPaths = (song: SongNotes) => {
   })
 }
 
-/** Songs as the tracks of an arrangement */
-export const SongTracks: FC<{ songs: FeaturedSong[] }> = ({ songs }) => (
+// The browser only needs the drawing and the playback range.
+export function prepareTracks(songs: FeaturedSong[]) {
+  return songs.map(({ id, name, authorName, notes }) => ({
+    id,
+    name,
+    authorName,
+    ...getRange(notes),
+    paths: getPaths(notes),
+  }))
+}
+
+export const SongTracks: FC<{ tracks: ReturnType<typeof prepareTracks> }> = ({
+  tracks,
+}) => (
   <ul className="border-b border-line">
-    {songs.map(({ id, name, authorName, notes }, i) => (
+    {tracks.map(({ id, name, authorName, paths, start, end }, i) => (
       <SongTrack
         key={id}
         id={id}
         name={name}
         authorName={authorName}
         color={TRACK_COLORS[i % TRACK_COLORS.length]}
-        {...getRange(notes)}
+        start={start}
+        end={end}
       >
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -71,7 +84,7 @@ export const SongTracks: FC<{ songs: FeaturedSong[] }> = ({ songs }) => (
           className="size-full"
           aria-hidden="true"
         >
-          {getPaths(notes).map((path, part) => (
+          {paths.map((path, part) => (
             <path key={part} d={path} opacity={part === 0 ? 1 : 0.7} />
           ))}
         </svg>

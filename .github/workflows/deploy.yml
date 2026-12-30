@@ -34,10 +34,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node scripts/changelog.test.mjs
+      - run: npm test
       - run: npm run build
         env:
           REQUIRE_SONGS: "true"
+      - run: node scripts/check-build.mjs
       - name: Deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

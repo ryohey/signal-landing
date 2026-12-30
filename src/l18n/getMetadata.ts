@@ -1,4 +1,3 @@
-import { Metadata } from "next"
 import twitterCard from "../app/[lang]/images/twitter-card.png"
 import {
   DEFAULT_LANGUAGE,
@@ -17,13 +16,12 @@ export const getMetadata = (
   language: Language,
   page: PagePath,
   { title, description }: { title: string; description?: string },
-): Metadata => {
+) => {
   const languages = getPageLanguages(page)
   const isTranslated = languages.includes(language)
   const url = getUrl(isTranslated ? language : DEFAULT_LANGUAGE, page)
 
   return {
-    metadataBase: new URL(SITE_URL),
     title,
     description,
     alternates: {
@@ -45,7 +43,7 @@ export const getMetadata = (
       siteName: "signal",
       images: [
         {
-          url: twitterCard.src,
+          url: new URL(twitterCard, SITE_URL).href,
           width: 1200,
           height: 630,
           alt: "signal",

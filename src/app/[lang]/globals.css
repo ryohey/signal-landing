@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../../");
+
+:root {
+  --font-inter: "Inter Variable", sans-serif;
+  --font-source-sans: "Source Sans 3 Variable";
+}
 
 /* The surfaces and the accent are the ones of the editor */
 @theme {
@@ -33,6 +38,7 @@
 }
 
 body {
+  font-family: var(--font-inter);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   background: var(--color-background);

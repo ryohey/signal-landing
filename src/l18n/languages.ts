@@ -7,10 +7,7 @@ export const SITE_URL = "https://signalmidi.app"
 
 export const DEFAULT_LANGUAGE = "en" satisfies Language
 
-/**
- * The first part of the address of each language. English has none in public:
- * next.config.mjs shows /en at /, so that the old addresses stay as they are.
- */
+/** English is served at the root, with no language prefix. */
 export const LANGUAGE_PATHS: Record<Language, string> = {
   en: "en",
   fr: "fr",

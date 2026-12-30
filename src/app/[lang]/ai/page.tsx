@@ -3,10 +3,9 @@ import { PageHeader } from "../../../components/PageHeader/PageHeader"
 import { TextSections } from "../../../components/TextSections/TextSections"
 import { getAiGuide } from "../../../l18n/aiGuide"
 import { getMetadata } from "../../../l18n/getMetadata"
-import { getPageLanguage, LanguageParams } from "../../../l18n/getPageLanguage"
+import type { PageLanguage } from "../../../l18n/getPageLanguage"
 
-export async function generateMetadata(props: LanguageParams) {
-  const { language } = await getPageLanguage(props)
+export function generateMetadata({ language }: PageLanguage) {
   const { title, description } = getAiGuide(language)
   return getMetadata(language, "/ai", {
     title: `${title.replaceAll("\u200b", "")} | signal`,
@@ -14,8 +13,7 @@ export async function generateMetadata(props: LanguageParams) {
   })
 }
 
-export default async function Page(props: LanguageParams) {
-  const { language } = await getPageLanguage(props)
+export default function Page({ language }: PageLanguage) {
   const guide = getAiGuide(language)
 
   return (

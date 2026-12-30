@@ -1,5 +1,3 @@
-"use client"
-
 import { FC, MouseEvent, ReactNode, useEffect, useRef } from "react"
 import {
   getCurrentTime,
