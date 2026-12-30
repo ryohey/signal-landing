@@ -65,8 +65,9 @@ The project uses Tailwind CSS v4 for styling:
 ### Changelog
 
 `npm run build` and `npm run dev` prepare `changelog.generated.json` once with
-`scripts/changelog.mjs`. The build reads the public editor feed and published
-desktop GitHub Releases. Nothing fetches release notes in the browser.
+`scripts/changelog.mjs`. The build reads the flat `/app-changelog.json` feed and published
+desktop GitHub Releases. Only `groupDate` in that script decides how Web
+entries are grouped. Use each entry's ISO `date` and treat IDs as opaque. Nothing fetches release notes in the browser.
 `src/changelog.ts` supplies all list, week, version and entry paths for static
 generation and the sitemap. Keep the desktop language headings and hidden ID
 list in sync with `changelog/entries.mjs` in ryohey/signal.
