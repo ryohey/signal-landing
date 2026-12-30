@@ -64,9 +64,9 @@ test("historical editions stay in publication order and retain five translations
   ])
   const ids = new Set()
   for (const [i, group] of history.entries()) {
-    assert.equal(new Date(group.date).toISOString().slice(0, 10), group.date)
-    if (i) assert.ok(history[i - 1].date > group.date)
-    assert.ok(["mac", "windows", "tag"].includes(group.source))
+    assert.ok(Number.isFinite(Date.parse(group.date)))
+    if (i) assert.ok(Date.parse(history[i - 1].date) > Date.parse(group.date))
+    assert.ok(["mac", "windows"].includes(group.source))
     assert.ok(group.items.length)
     for (const item of group.items) {
       assert.ok(!ids.has(item.id))
@@ -85,4 +85,19 @@ test("a published GitHub Release wins over a historical snapshot of the same tag
   assert.deepEqual(list.slice(0, 2), [newer, live])
   assert.equal(list.filter(g => g.id === live.id).length, 1)
   assert.equal(list.at(-1).id, "mac-1.0.0")
+})
+
+test("historical dates use Mac App Store timestamps and keep the Windows launch separate", () => {
+  const history = withDesktopHistory([])
+  const mac = history.filter(group => group.source === "mac")
+  assert.deepEqual(mac.map(group => [group.id, group.date]), [
+    ["v0.5.0", "2026-12-30T13:24+09:00"],
+    ["v0.4.0", "2025-05-25T04:58+09:00"],
+    ["v0.3.0", "2025-02-17T06:31+09:00"],
+    ["v0.2.0", "2024-10-01T02:23+09:00"],
+    ["v0.1.0", "2024-06-30T11:24+09:00"],
+    ["mac-1.0.0", "2024-06-02T03:29+09:00"],
+  ])
+  const windows = history.filter(group => group.source === "windows")
+  assert.deepEqual(windows.map(group => group.date), ["2024-10-03"])
 })

@@ -9,7 +9,6 @@ import { getPath } from "../../../../l18n/languages"
 const sources = {
   mac: ["Mac App Store", "https://apps.apple.com/app/id6499489458"],
   windows: ["Microsoft Store", "https://apps.microsoft.com/detail/9ntlrjsl8szc"],
-  tag: ["GitHub", "https://github.com/ryohey/signal/tree/v0.5.0"],
 }
 
 type Props = { params: Promise<{ lang: string; path: string[] }> }
@@ -40,6 +39,7 @@ export async function generateMetadata(props: Props) {
 export default async function Page(props: Props) {
   const { page, language, strings, channel, groups, detail } = await pageData(props)
   const format = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "UTC" })
+  const macDate = new Intl.DateTimeFormat(language, { dateStyle: "long", timeZone: "Asia/Tokyo" })
   return (
     <>
       <PageHeader page={page} title={strings.changelog} />
@@ -62,10 +62,15 @@ export default async function Page(props: Props) {
                   {channel === "web" ? <time dateTime={id}>{format.format(new Date(id))}</time> : title ?? id}
                 </a>
               </h2>
-              {date && <time className="text-sm text-text-secondary" dateTime={date}>
-                {source === "tag" && "GitHub · "}
-                {format.format(new Date(date))}
-              </time>}
+              {date && source && (
+                <p className="text-sm text-text-secondary">
+                  <a className="hover:underline" href={sources[source][1]}>{sources[source][0]} ↗</a>
+                  {" · "}
+                  <time dateTime={date}>
+                    {source === "mac" ? macDate.format(new Date(date)) + " (JST)" : format.format(new Date(date))}
+                  </time>
+                </p>
+              )}
               <ul className="mt-5 ml-5 list-disc space-y-3 leading-relaxed marker:text-primary">
                 {items.map((item, i) => {
                   const line = item.text[language] ?? item.text.en
@@ -78,10 +83,10 @@ export default async function Page(props: Props) {
                   )
                 })}
               </ul>
-              {channel === "desktop" && (
+              {channel === "desktop" && !source && (
                 <a className="inline-block mt-4 text-sm text-text-secondary hover:underline"
-                  href={source ? sources[source][1] : `https://github.com/ryohey/signal/releases/tag/${id}`}>
-                  {source ? sources[source][0] : "GitHub Releases"} ↗
+                  href={`https://github.com/ryohey/signal/releases/tag/${id}`}>
+                  GitHub Releases ↗
                 </a>
               )}
             </section>

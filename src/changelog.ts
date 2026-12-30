@@ -8,7 +8,7 @@ type Group = {
   items: Item[]
   title?: string
   date?: string
-  source?: "mac" | "windows" | "tag"
+  source?: "mac" | "windows"
 }
 
 const history: Record<Channel, Group[]> = JSON.parse(
