@@ -27,6 +27,8 @@ jobs:
       (github.event_name != 'pull_request' ||
       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
+    outputs:
+      preview_url: ${{ steps.deploy.outputs.preview_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,14 +42,51 @@ jobs:
           REQUIRE_SONGS: "true"
       - run: node scripts/check-build.mjs
       - name: Deploy
+        id: deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           PREVIEW: pr-${{ github.event.pull_request.number }}
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler.jsonl
         run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
-            npx wrangler preview --name "$PREVIEW"
+            npx wrangler preview --name "$PREVIEW" | tee "$GITHUB_STEP_SUMMARY"
+            # The preview alias follows the latest successful deployment.
+            url=$(jq -er 'select(.type == "preview") | .preview_urls[0]' "$WRANGLER_OUTPUT_FILE_PATH")
+            echo "preview_url=${url%/}" >> "$GITHUB_OUTPUT"
           else
-            npx wrangler deploy
-          fi | tee "$GITHUB_STEP_SUMMARY"
+            npx wrangler deploy | tee "$GITHUB_STEP_SUMMARY"
+          fi
         shell: bash
+
+  # Keep write access separate from the job that runs the pull request's code.
+  comment:
+    needs: deploy
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Link the Cloudflare preview on the pull request
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENTS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+          PREVIEW_URL: ${{ needs.deploy.outputs.preview_url }}
+          COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          [[ "$PREVIEW_URL" =~ ^https://pr-[0-9]+-signal-landing\.[a-z0-9-]+\.workers\.dev$ ]]
+          marker='<!-- cloudflare-preview -->'
+          body="$marker
+          **Cloudflare preview** · [English]($PREVIEW_URL/) · [日本語]($PREVIEW_URL/ja)
+
+          [Web changelog]($PREVIEW_URL/changelog/web) · [Desktop changelog]($PREVIEW_URL/changelog/desktop)
+
+          Deployed from $COMMIT"
+          id=$(gh api --paginate "$COMMENTS?per_page=100" | jq -sr --arg marker "$marker" '
+            first(.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith($marker))) | .id) // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" --silent
+          else
+            gh api "$COMMENTS" -f body="$body" --silent
+          fi
