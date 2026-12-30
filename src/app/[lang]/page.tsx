@@ -3,24 +3,24 @@ import { Footer } from "../../components/Footer/Footer"
 import Localized from "../../components/Localized"
 import { Navigation } from "../../components/Navigation/Navigation"
 import { PageLink } from "../../components/PageLink"
-import { defaultNotes } from "../../components/PianoRoll/defaultNotes"
-import { PianoRoll } from "../../components/PianoRoll/PianoRoll"
-import { SongTracks } from "../../components/SongTracks/SongTracks"
+import { Hero } from "./Hero"
+import {
+  SongTracks,
+  prepareTracks,
+} from "../../components/SongTracks/SongTracks"
 import discordIcon from "../../components/Navigation/images/discord-icon.svg"
 import { CLAUDE_LISTING_URL } from "../../l18n/aiGuide"
 import { getMetadata } from "../../l18n/getMetadata"
-import { getPageLanguage, LanguageParams } from "../../l18n/getPageLanguage"
-import { loadFeaturedSongs } from "../../songs/loadFeaturedSongs"
+import type { PageLanguage } from "../../l18n/getPageLanguage"
+import type { FeaturedSong } from "../../songs/loadFeaturedSongs"
 import { SongNotes } from "../../songs/readNotes"
-import "./carbon.css"
 import githubIcon from "./images/github-icon.svg"
 import twitterIcon from "./images/iconmonstr-twitter-1.svg"
 import macAppStore from "./images/mac-app-store.svg"
 import microsoftStore from "./images/microsoft-store.svg"
 import screenshot from "./images/screenshot.png"
 
-export async function generateMetadata(props: LanguageParams) {
-  const { language, strings } = await getPageLanguage(props)
+export function generateMetadata({ language, strings }: PageLanguage) {
   return getMetadata(language, "/", {
     title: strings["landing-title"],
     description: strings["landing-description"],
@@ -101,10 +101,15 @@ const SupportRow = ({
   </li>
 )
 
-export default async function Home() {
-  const songs = await loadFeaturedSongs()
-  const heroSong = songs.at(0)
-
+export function prepareHome(songs: FeaturedSong[]) {
+  const first = songs.at(0)
+  return {
+    heroSong: first && { ...first, notes: cutNotes(first.notes) },
+    tracks: prepareTracks(songs),
+  }
+}
+export type HomeData = ReturnType<typeof prepareHome>
+export default function Home({ heroSong, tracks }: HomeData) {
   return (
     <>
       <div className="bg-hero">
@@ -139,12 +144,12 @@ export default async function Home() {
                 <div className="flex gap-3">
                   <StoreLink
                     href="https://apps.apple.com/us/app/signal-midi-editor/id6499489458"
-                    src={macAppStore.src}
+                    src={macAppStore}
                     alt="Mac App Store"
                   />
                   <StoreLink
                     href="https://apps.microsoft.com/store/detail/9NTLRJSL8SZC?cid=DevShareMCLPCB"
-                    src={microsoftStore.src}
+                    src={microsoftStore}
                     alt="Microsoft Store"
                   />
                 </div>
@@ -152,33 +157,20 @@ export default async function Home() {
             </div>
           </div>
 
-          <PianoRoll
-            notes={heroSong ? cutNotes(heroSong.notes) : defaultNotes}
-            songId={heroSong?.id}
-          >
-            {heroSong && (
-              <a
-                href={`/songs/${heroSong.id}`}
-                className="ml-2 min-w-0 truncate text-sm hover:underline"
-              >
-                <span className="font-semibold">{heroSong.name}</span>
-                {heroSong.authorName && (
-                  <span className="ml-3 text-white/75">
-                    {heroSong.authorName}
-                  </span>
-                )}
-              </a>
-            )}
-          </PianoRoll>
+          <div id="hero">
+            <Hero heroSong={heroSong} />
+          </div>
         </section>
       </div>
 
-      {songs.length > 0 && (
+      {tracks.length > 0 && (
         <Section title={<Localized name="songs-title" />}>
           <p className="mt-4 mb-10 text-lg text-text-secondary">
             <Localized name="songs-description" />
           </p>
-          <SongTracks songs={songs} />
+          <div id="tracks">
+            <SongTracks tracks={tracks} />
+          </div>
           <a
             href="/home"
             className="inline-block mt-8 px-6 py-3 rounded-full font-semibold bg-surface-raised hover:bg-primary"
@@ -210,10 +202,10 @@ export default async function Home() {
 
       <Section title={<Localized name="features" />}>
         <img
-          src={screenshot.src}
+          src={screenshot}
           alt="Screenshot"
-          width={screenshot.width}
-          height={screenshot.height}
+          width={2048}
+          height={1536}
           loading="lazy"
           className="w-full h-auto mt-10 mb-16 rounded-lg md:rounded-2xl border border-line"
         />
@@ -250,19 +242,19 @@ export default async function Home() {
           <ul className="mt-4">
             <SupportRow
               href="https://discord.com/invite/XQxzNdDJse"
-              iconSrc={discordIcon.src}
+              iconSrc={discordIcon}
               linkText={<Localized name="join-discord" />}
               description={<Localized name="community-description" />}
             />
             <SupportRow
               href="https://twitter.com/signalmidi"
-              iconSrc={twitterIcon.src}
+              iconSrc={twitterIcon}
               linkText="@signalmidi"
               description={<Localized name="follow-twitter" />}
             />
             <SupportRow
               href="https://github.com/ryohey/signal"
-              iconSrc={githubIcon.src}
+              iconSrc={githubIcon}
               linkText="ryohey/signal"
               description={<Localized name="support-github-desctiption" />}
             />

@@ -1,4 +1,4 @@
-// Take one snapshot before Next starts its parallel static generation workers.
+// Take one snapshot for every language and the sitemap.
 import { writeFileSync } from "node:fs"
 import desktopHistory from "../changelog/desktop-history.json" with { type: "json" }
 

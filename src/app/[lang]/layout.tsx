@@ -1,48 +1,48 @@
-import { GoogleAnalytics } from "@next/third-parties/google"
-import { Inter, Source_Sans_3 } from "next/font/google"
-import { getPageLanguage, LanguageParams } from "../../l18n/getPageLanguage"
-import { LanguageProvider } from "../../l18n/LanguageProvider"
-import { LANGUAGE_PATHS, LANGUAGES } from "../../l18n/languages"
-import "./globals.css"
+import { getMetadata } from "../../l18n/getMetadata"
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url"
+import sourceSans from "@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url"
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
-const sourceSans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-source-sans",
-})
-
-export const dynamicParams = false
-
-export const generateStaticParams = () =>
-  LANGUAGES.map((language) => ({ lang: LANGUAGE_PATHS[language] }))
-
-export default async function RootLayout({
-  children,
-  params,
-}: Readonly<{ children: React.ReactNode } & LanguageParams>) {
-  const { language, strings } = await getPageLanguage({ params })
-
+export function Head({
+  title,
+  description,
+  alternates,
+  openGraph,
+  twitter,
+}: ReturnType<typeof getMetadata>) {
+  const [image] = openGraph.images
   return (
-    <html
-      lang={language}
-      className={`${inter.variable} ${sourceSans.variable}`}
-    >
-      <GoogleAnalytics gaId="G-C4N96XS293" />
-      <head>
-        {/* For services that can not draw the other one. Both are in the editor. */}
+    <>
+      <title>{title}</title>
+      {description && <meta name="description" content={description} />}
+      <link rel="canonical" href={alternates.canonical} />
+      {Object.entries(alternates.languages ?? {}).map(([lang, url]) => (
+        <link key={lang} rel="alternate" hrefLang={lang} href={url} />
+      ))}
+      <meta property="og:title" content={title} />
+      {description && <meta property="og:description" content={description} />}
+      <meta property="og:url" content={openGraph.url} />
+      <meta property="og:site_name" content={openGraph.siteName} />
+      <meta property="og:image" content={image.url} />
+      <meta property="og:image:width" content={String(image.width)} />
+      <meta property="og:image:height" content={String(image.height)} />
+      <meta property="og:image:alt" content={image.alt} />
+      <meta name="twitter:card" content={twitter.card} />
+      <meta name="twitter:title" content={title} />
+      {description && <meta name="twitter:description" content={description} />}
+      <meta name="twitter:image" content={image.url} />
+      <meta name="twitter:image:width" content={String(image.width)} />
+      <meta name="twitter:image:height" content={String(image.height)} />
+      <meta name="twitter:image:alt" content={image.alt} />
+      {[inter, sourceSans].map((href) => (
         <link
-          rel="icon"
-          type="image/png"
-          sizes="192x192"
-          href="/icon-192x192.png"
+          key={href}
+          rel="preload"
+          href={href}
+          as="font"
+          crossOrigin="anonymous"
+          type="font/woff2"
         />
-        <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-      </head>
-      <body className={inter.className}>
-        <LanguageProvider language={language} strings={strings}>
-          {children}
-        </LanguageProvider>
-      </body>
-    </html>
+      ))}
+    </>
   )
 }

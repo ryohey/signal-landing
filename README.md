@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# signal landing site
 
-## Getting Started
+[signalmidi.app](https://signalmidi.app) is built with Vite 8, React 19 and Tailwind CSS. The landing site exports HTML for five languages, including every Web and desktop changelog entry.
 
-First, run the development server:
+## Development
 
-```bash
+Use Node 24 and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Both development and production builds read the public changelog feed and GitHub Releases at startup. Set `VITE_SIGNAL_API_URL` to use a local signal-backend for featured songs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verify and preview
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```sh
+npm test
+npm run build
+node scripts/check-build.mjs
+npm run preview
+```
 
-## Learn More
+The build type-checks the project, takes a changelog snapshot, and runs Vite for the browser and the build-time renderer. Only `out/` is deployed. The preview uses Wrangler to exercise clean URLs, redirects, caching and the 404 page. The editor and community sections live in other repositories.
 
-To learn more about Next.js, take a look at the following resources:
+## How pages are generated
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/render.tsx` maps public paths to React pages. The Vite development server and `scripts/build.mjs` use the same renderer.
+- `src/client.ts` offers the browser's preferred language. Only the home page loads React to hydrate the piano roll and song controls. Audio loads on demand.
+- `scripts/changelog.mjs` groups Web entries for display and combines desktop releases with the [store history](changelog/README.md).
+- `/landing-assets/` contains hashed JS, CSS, fonts and images. The editor owns `/assets/` on the shared domain.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+GitHub Actions builds Cloudflare previews for pull requests and updates production on main and hourly. CI sets `REQUIRE_SONGS=true` to keep the last deployment if the music API fails. Vercel also serves the static export as a fallback.

@@ -1,5 +1,3 @@
-"use client"
-
 import { FC, ReactNode } from "react"
 import { useLanguage } from "../l18n/LanguageProvider"
 import { getPath, PagePath } from "../l18n/languages"

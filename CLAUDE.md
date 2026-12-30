@@ -6,22 +6,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - `npm run dev` - Start the development server on http://localhost:3000
 - `npm run build` - Build the production application
-- `npm run start` - Start the production server (needs a build with `VERCEL=1`)
+- `npm run start` - Serve the static output locally with Wrangler
 - `npm run preview` - Serve a build like Cloudflare does
-- `npm run lint` - Run Next.js linting
+- `npm run lint` - Type-check with TypeScript 7
+- `npm test` - Test the changelog snapshot
+- `node scripts/check-build.mjs` - Check the generated pages, sitemap and linked assets after a build
 
 ## Project Architecture
 
-This is a Next.js 16 application for the Signal MIDI Editor landing page. The project uses:
+The signal landing site uses Vite 8 and React 19.
 
-- **Next.js App Router** (`src/app/`) - Modern Next.js routing with React Server Components
+- `src/render.tsx` maps paths to React pages and renders their HTML for both Vite development and static generation.
+- `scripts/build.mjs` builds the browser bundle in `out/` and the server renderer in `.ssg/`, then writes the pages and sitemap into `out/`.
+- `src/client.ts` offers a language link, starts production analytics and loads `src/players.tsx` only on the home page.
 - **Tailwind CSS v4** - Utility-first CSS framework with custom theme configuration
 - **Internationalization** - One address per language, built as static pages from a table of strings
 
 ### Key Directories
 
-- `src/app/[lang]/` - Next.js app router pages and layouts, built once per language
-  - `layout.tsx` - Root layout with Google Analytics and multilingual meta tags
+- `src/app/[lang]/` - React pages and metadata, built once per language
+  - `layout.tsx` - Multilingual meta tags and font preloads
   - `page.tsx` - Main landing page with hero, published songs, the app for ChatGPT and Claude, features, sponsor and support sections
   - `privacy/`, `terms/` - Privacy policy and terms of service, with the text of `legal.ts`
   - `support/` - Support page
@@ -40,7 +44,7 @@ This is a Next.js 16 application for the Signal MIDI Editor landing page. The pr
   - `TextSections/` - The sections of the pages that are mostly text
 - `src/songs/` - The songs that people published with signal
   - `featured.ts` - Which songs are on the page, picked by hand
-  - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`NEXT_PUBLIC_SIGNAL_API_URL` points it somewhere else)
+  - `loadFeaturedSongs.ts` - Reads them from the API of [signal-backend](https://github.com/ryohey/signal-backend) (`VITE_SIGNAL_API_URL` overrides the API, with `NEXT_PUBLIC_SIGNAL_API_URL` supported for existing deployments)
   - `readNotes.ts` - Reads the notes of a MIDI file
 - `src/player/` - Plays songs in the page
   - `playback.ts` - What is playing, shared by the piano roll and the tracks
@@ -79,7 +83,7 @@ hourly build also picks up changes. To check parsing run
 
 ### Published songs
 
-The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API (on Cloudflare every hour). When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.
+The renderer loads the songs once for all languages. Cloudflare rebuilds hourly with `REQUIRE_SONGS=true`. If the API fails, the deployment stops and the previous build stays live. An unpublished song (404) is skipped. Other production builds use the available songs and fall back to a built-in piano roll pattern if none load.
 
 Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB) and the MIDI file are loaded with the first click, never before. A song that plays for five seconds is counted as a play, like on the community pages.
 
@@ -89,8 +93,9 @@ Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB)
 
 signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build this repository:
 
-- On Vercel, `next.config.mjs` has the rewrites and redirects.
-- For Cloudflare, `next build` writes files to `out/` (`output: "export"`), and `public/_redirects` does the same as `next.config.mjs`. Change both together. `_redirects` cannot see queries, so the old `/?lang=ja` links show the English page.
+- Both hosts serve `out/` with clean URLs. English files are written directly at the root.
+- Keep redirects in `public/_redirects` (Cloudflare) and `vercel.json` in sync. Only Vercel and the Vite dev server support the old `/?lang=ja` query redirects.
+- The editor owns `/assets/`. Use `/landing-assets/` for hashed files and keep the immutable cache headers in `public/_headers` and `vercel.json` aligned with Vite.
 - The route in `wrangler.jsonc` gets everything that the Workers `signal-app` (signal repository) and `signal-community` have no route for, so a new page needs no route.
 - `.github/workflows/deploy.yml` deploys `main` to production and pull requests to previews, and builds every hour to update the songs. It does nothing until the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (Cloudflare's token template "Edit Cloudflare Workers"). GitHub stops the hourly builds after 60 days without a commit; turn them on again under Actions.
 
@@ -101,9 +106,9 @@ Every language has addresses of its own: English at `/`, `/support`, `/privacy`,
 - The address alone decides the language. The server never looks at the language of the browser, and nobody is redirected because of it. `LanguageSuggestion` offers the other language with a link.
 - Each page has itself as its canonical address and names all versions with hreflang. English is also `x-default`. hreflang must not point to an address that redirects.
 - A page that is not translated points to the English one. Now that is the privacy policy in Chinese, and the terms and `/ai` in French and Chinese.
-- `next.config.mjs` shows `/en` at `/`, redirects `/en` to `/`, and redirects the old `/?lang=ja` links.
+- Redirect `/en` and `/en/*` to their public addresses without the prefix.
 
-`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, an entry in each table of `languages.ts` and `LanguageSuggestion.tsx`, a route in `wrangler.jsonc`, and entries in `vercel.json` and `hosting/src/routes.ts` of the signal repository. In `vercel.json`, `/ja` needs a rule of its own beside `/ja/:path*`: Vercel turns the latter into `/ja/` with a slash, which Next.js redirects to `/ja`, without end.
+`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, entries in `languages.ts` and `showLanguageSuggestion.ts`, and forwarding rules in the signal repository's `vercel.json`. Include an exact root rule alongside the wildcard to avoid a redirect loop.
 
 ### Key Features
 

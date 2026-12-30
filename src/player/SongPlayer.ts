@@ -1,3 +1,4 @@
+import processorUrl from "spessasynth_lib/dist/spessasynth_processor.min.js?url"
 import type { Sequencer } from "spessasynth_lib"
 
 // The same file as in the editor and on the community pages
@@ -68,12 +69,7 @@ export class SongPlayer {
     const [soundFont, { Sequencer, WorkletSynthesizer }] = await Promise.all([
       loadSoundFont(),
       import("spessasynth_lib"),
-      context.audioWorklet.addModule(
-        new URL(
-          "spessasynth_lib/dist/spessasynth_processor.min.js",
-          import.meta.url,
-        ),
-      ),
+      context.audioWorklet.addModule(processorUrl),
     ])
     const synth = new WorkletSynthesizer(context)
     synth.connect(context.destination)

@@ -11,32 +11,32 @@ export const FeatureList: FC = () => {
   return (
     <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12">
       <Feature
-        iconSrc={midiLogo.src}
+        iconSrc={midiLogo}
         titleKey="feature-midi-file"
         descriptionKey="feature-midi-file-description"
       />
       <Feature
-        iconSrc={soundFontIcon.src}
+        iconSrc={soundFontIcon}
         titleKey="feature-soundfont"
         descriptionKey="feature-soundfont-description"
       />
       <Feature
-        iconSrc={wavFile.src}
+        iconSrc={wavFile}
         titleKey="feature-export-audio"
         descriptionKey="feature-export-audio-description"
       />
       <Feature
-        iconSrc={synthesizerKeyboard.src}
+        iconSrc={synthesizerKeyboard}
         titleKey="feature-midi-io"
         descriptionKey="feature-midi-io-description"
       />
       <Feature
-        iconSrc={chartIcon.src}
+        iconSrc={chartIcon}
         titleKey="feature-time-signature"
         descriptionKey="feature-time-signature-description"
       />
       <Feature
-        iconSrc={pwaLogo.src}
+        iconSrc={pwaLogo}
         titleKey="feature-pwa"
         descriptionKey="feature-pwa-description"
       />

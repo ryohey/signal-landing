@@ -3,12 +3,11 @@ import Localized from "../../../components/Localized"
 import discordIcon from "../../../components/Navigation/images/discord-icon.svg"
 import { PageHeader } from "../../../components/PageHeader/PageHeader"
 import { getMetadata } from "../../../l18n/getMetadata"
-import { getPageLanguage, LanguageParams } from "../../../l18n/getPageLanguage"
+import type { PageLanguage } from "../../../l18n/getPageLanguage"
 import githubIcon from "../images/github-icon.svg"
 import twitterIcon from "../images/iconmonstr-twitter-1.svg"
 
-export async function generateMetadata(props: LanguageParams) {
-  const { language, strings } = await getPageLanguage(props)
+export function generateMetadata({ language, strings }: PageLanguage) {
   return getMetadata(language, "/support", {
     title: `${strings["support"]} | signal`,
   })
@@ -62,7 +61,7 @@ export default function Page() {
         <Section
           title={<Localized name="bug-report" />}
           description={<Localized name="bug-report-description" />}
-          iconSrc={githubIcon.src}
+          iconSrc={githubIcon}
           color="#7f95ff"
           href="https://github.com/ryohey/signal/issues"
           linkText={<Localized name="open-github-issues" />}
@@ -70,7 +69,7 @@ export default function Page() {
         <Section
           title={<Localized name="community" />}
           description={<Localized name="community-description" />}
-          iconSrc={discordIcon.src}
+          iconSrc={discordIcon}
           color="#e5bd3c"
           href="https://discord.com/invite/XQxzNdDJse"
           linkText={<Localized name="join-discord" />}
@@ -78,7 +77,7 @@ export default function Page() {
         <Section
           title={<Localized name="twitter" />}
           description={<Localized name="follow-twitter" />}
-          iconSrc={twitterIcon.src}
+          iconSrc={twitterIcon}
           color="#3ddc97"
           href="https://twitter.com/signalmidi"
           linkText="@signalmidi"

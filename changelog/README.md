@@ -35,10 +35,11 @@ store scraping. Nothing in this file is submitted to a store.
 
 ## Static delivery
 
-The site links to changelog pages using normal HTML anchors. Next.js includes
-the initial data in each HTML file. `public/.assetsignore` excludes the extra
-per-segment navigation files under changelog routes from Cloudflare uploads.
-This keeps the five-language export within the free plan's asset limit.
-Revisit this rule if these routes adopt client-side navigation.
+The build writes one HTML file per list, week, version and entry in every
+language. Normal links work without JavaScript. The changelog snapshot and
+the renderer stay outside the deployed directory. The sitemap contains the
+public URLs, including the English pages at the root.
 
-Run `node scripts/changelog.test.mjs` to check order, IDs, locales and merging.
+Run `npm test` to check order, IDs, locales and merging. After a build,
+`node scripts/check-build.mjs` checks that the snapshot is covered by the
+sitemap and its URLs resolve to static files with canonical links.
