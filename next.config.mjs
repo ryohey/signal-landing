@@ -20,6 +20,7 @@ const serverConfig = {
     return {
       beforeFiles: [
         { source: "/", destination: "/en" },
+        { source: "/changelog/:channel", destination: "/en/changelog/:channel" },
         { source: "/support", destination: "/en/support" },
         { source: "/privacy", destination: "/en/privacy" },
         { source: "/terms", destination: "/en/terms" },

@@ -29,7 +29,7 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 export const LANGUAGES = Object.keys(LANGUAGE_PATHS) as Language[]
 
-export type PagePath = "/" | "/support" | "/privacy" | "/terms" | "/ai"
+export type PagePath = "/" | "/support" | "/privacy" | "/terms" | "/ai" | "/changelog/web" | "/changelog/desktop"
 
 /**
  * The languages that a page is written in. The other languages show the page in
@@ -38,6 +38,8 @@ export type PagePath = "/" | "/support" | "/privacy" | "/terms" | "/ai"
 const PAGE_LANGUAGES: Record<PagePath, Language[]> = {
   "/": LANGUAGES,
   "/support": LANGUAGES,
+  "/changelog/web": LANGUAGES,
+  "/changelog/desktop": LANGUAGES,
   "/privacy": ["en", "fr", "ja"],
   "/terms": ["en", "ja"],
   "/ai": ["en", "ja"],
