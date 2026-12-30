@@ -91,7 +91,7 @@ Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB)
 
 ### Hosting
 
-signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build this repository:
+signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build `main`. Only Cloudflare builds previews:
 
 - Both hosts serve `out/` with clean URLs. English files are written directly at the root.
 - Keep redirects in `public/_redirects` (Cloudflare) and `vercel.json` in sync. Only Vercel and the Vite dev server support the old `/?lang=ja` query redirects.

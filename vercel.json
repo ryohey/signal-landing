@@ -4,6 +4,7 @@
   "outputDirectory": "out",
   "cleanUrls": true,
   "trailingSlash": false,
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "headers": [
     {
       "source": "/landing-assets/(.*)",
