@@ -1,5 +1,6 @@
 // Take one snapshot before Next starts its parallel static generation workers.
 import { writeFileSync } from "node:fs"
+import desktopHistory from "../changelog/desktop-history.json" with { type: "json" }
 
 const headings = {
   en: "English",
@@ -47,6 +48,13 @@ export function groupWebEntries(entries) {
   return [...groups.values()].sort((a, b) => b.id.localeCompare(a.id))
 }
 
+// These store editions predate GitHub Releases. Keep their publication order:
+// the Mac App Store called its first version 1.0.0, then switched to 0.1.0.
+export function withDesktopHistory(published) {
+  const tags = new Set(published.map(group => group.id))
+  return [...published, ...desktopHistory.filter(group => !tags.has(group.id))]
+}
+
 export async function snapshot(request = fetch) {
   async function read(url, initial) {
     const response = await request(url, { signal: AbortSignal.timeout(30000) })
@@ -57,19 +65,22 @@ export async function snapshot(request = fetch) {
 
   const { entries } = await read("https://signalmidi.app/app-changelog.json", { entries: [] })
   const web = groupWebEntries(entries)
-  const desktop = []
+  const published = []
   for (let page = 1; ; page++) {
     const batch = await read(
       "https://api.github.com/repos/ryohey/signal/releases?per_page=100&page=" + page,
     )
     for (const release of batch) {
       const group = desktopRelease(release)
-      if (group) desktop.push(group)
+      if (group) published.push(group)
     }
     if (batch.length < 100) break
   }
+  const desktop = withDesktopHistory(published)
   for (const group of [...web, ...desktop]) {
-    if (!/^(\d{4}-\d{2}-\d{2}|v\d+\.\d+\.\d+)$/.test(group.id)) throw Error("Invalid group ID")
+    if (!/^(?:\d{4}-\d{2}-\d{2}|(?:v|mac-)\d+\.\d+\.\d+|windows-\d{8})$/.test(group.id)) {
+      throw Error("Invalid group ID")
+    }
     for (const item of group.items) {
       if (!/^[a-z0-9.-]+$/.test(item.id) || !item.text.en) throw Error("Invalid entry in " + group.id)
     }
