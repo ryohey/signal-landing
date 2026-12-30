@@ -47,6 +47,10 @@ export default {
     "feature-midi-io": "MIDI I/O Support",
     "feature-midi-io-description":
       "Using a browser that supports the Web MIDI API, you can record the performance of a MIDI keyboard connected to your computer, or play sounds from a hardware synth.",
+    changelog: "Changelog",
+    web: "Web",
+    desktop: "Desktop",
+    emptyNotes: "No updates yet.",
     support: "Support",
     "sponsor-intro":
       "signal is an app I made on weekends for fun. If you like the concept of a lightweight composition software that runs in the browser, please support me.",
@@ -117,6 +121,10 @@ export default {
     "feature-midi-io": "Support des entrées/sorties MIDI",
     "feature-midi-io-description":
       "Avec un navigateur supportant l'API Web MIDI, vous pouvez enregistrer un clavier midi connecté à votre ordinateur, ou jouer des sons avec un sythetiseur physique.",
+    changelog: "Historique des mises à jour",
+    web: "Web",
+    desktop: "Bureau",
+    emptyNotes: "Aucune mise à jour pour le moment.",
     support: "Aide",
     "sponsor-intro":
       "signal est une application que j'ai fait pendant mes week-ends pour m'amuser. Si vous aimez le concept d'un logiciel de composition en ligne, aidez-moi.",
@@ -186,6 +194,10 @@ export default {
     "feature-export-audio": "高速オーディオ書き出し機能",
     "feature-export-audio-description":
       "作った曲をWAVファイルに書き出して、スマートフォンで聴いたり動画のBGMに使ったり、DAWに取り込んだりすることができます。",
+    changelog: "更新履歴",
+    web: "Web版",
+    desktop: "デスクトップ版",
+    emptyNotes: "更新履歴はまだありません。",
     support: "サポート",
     "sponsor-intro":
       "signalは週末に趣味で作っているアプリです。もしブラウザで動作する軽量な作曲ソフトというコンセプトに共感してもらえたら、ぜひご支援ください。",
@@ -254,6 +266,10 @@ export default {
     "feature-export-audio": "快速音频导出功能",
     "feature-export-audio-description":
       "您可以将创作的曲目导出为 WAV 文件并在智能手机上播放，将其用作视频的背景音乐，或将其导入 DAW。",
+    changelog: "更新日志",
+    web: "网页版",
+    desktop: "桌面版",
+    emptyNotes: "暂无更新。",
     support: "支持",
     "sponsor-intro":
       "signal 是我个人在周末构建的应用程序。如果您喜欢在浏览器中运行的轻量级合成软件，请支持我。",
@@ -322,6 +338,10 @@ export default {
     "feature-export-audio": "快速匯出功能",
     "feature-export-audio-description":
       "您可以將創作的曲目匯出成 WAV 檔，在手機上播放，或作為影片的背景音樂，或將其匯入 DAW（音樂製作軟體）中。",
+    changelog: "更新記錄",
+    web: "網頁版",
+    desktop: "桌面版",
+    emptyNotes: "目前沒有更新。",
     support: "技術支援",
     "sponsor-intro":
       "signal 是我在週末當作興趣所作的應用程式。如果您也喜歡這種能在瀏覽器上使用的輕量級作曲軟體的這種概念，請多多支持。",

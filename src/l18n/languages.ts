@@ -29,23 +29,27 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
 
 export const LANGUAGES = Object.keys(LANGUAGE_PATHS) as Language[]
 
-export type PagePath = "/" | "/support" | "/privacy" | "/terms" | "/ai"
-
 /**
  * The languages that a page is written in. The other languages show the page in
  * English.
  */
-const PAGE_LANGUAGES: Record<PagePath, Language[]> = {
+const PAGE_LANGUAGES = {
   "/": LANGUAGES,
   "/support": LANGUAGES,
+  "/changelog/web": LANGUAGES,
+  "/changelog/desktop": LANGUAGES,
   "/privacy": ["en", "fr", "ja"],
   "/terms": ["en", "ja"],
   "/ai": ["en", "ja"],
-}
+} satisfies Record<string, Language[]>
 
-export const PAGE_PATHS = Object.keys(PAGE_LANGUAGES) as PagePath[]
+type StaticPage = keyof typeof PAGE_LANGUAGES
+export type PagePath = StaticPage | `/changelog/${"web" | "desktop"}/${string}`
 
-export const getPageLanguages = (page: PagePath) => PAGE_LANGUAGES[page]
+export const PAGE_PATHS = Object.keys(PAGE_LANGUAGES) as StaticPage[]
+
+export const getPageLanguages = (page: PagePath): Language[] =>
+  PAGE_LANGUAGES[page as StaticPage] ?? LANGUAGES
 
 export const getLanguageFromPath = (path: string): Language | undefined =>
   LANGUAGES.find((language) => LANGUAGE_PATHS[language] === path)

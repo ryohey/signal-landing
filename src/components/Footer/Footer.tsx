@@ -10,7 +10,10 @@ export const Footer: FC<{ page: PagePath }> = ({ page }) => {
   return (
     <footer className="page-width py-8">
       <LanguageLinks page={page} />
-      <div className="flex gap-4 mt-5 justify-center items-center">
+      <div className="flex flex-wrap gap-4 mt-5 justify-center items-center">
+        <PageLink page="/changelog/web" className={LINK_CLASS}>
+          <Localized name="changelog" />
+        </PageLink>
         <PageLink page="/support" className={LINK_CLASS}>
           <Localized name="support" />
         </PageLink>

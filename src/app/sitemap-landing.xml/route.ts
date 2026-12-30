@@ -1,3 +1,4 @@
+import { pages } from "../../changelog"
 import { getPageLanguages, getUrl, PAGE_PATHS } from "../../l18n/languages"
 
 export const dynamic = "force-static"
@@ -7,7 +8,8 @@ export const dynamic = "force-static"
  * The pages themselves say which of them are the same in another language.
  */
 export const GET = () => {
-  const urls = PAGE_PATHS.flatMap((page) =>
+  const paths = new Set([...PAGE_PATHS, ...pages.keys()])
+  const urls = Array.from(paths).flatMap((page) =>
     getPageLanguages(page).map((language) => getUrl(language, page)),
   )
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
