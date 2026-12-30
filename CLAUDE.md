@@ -62,6 +62,20 @@ The project uses Tailwind CSS v4 for styling:
 - Reusable React components with Tailwind classes for styling
 - Custom CSS variables for brand colors (primary, background, text colors)
 
+### Changelog
+
+`npm run build` and `npm run dev` prepare `changelog.generated.json` once with
+`scripts/changelog.mjs`. The build reads the public editor feed and published
+desktop GitHub Releases. Nothing fetches release notes in the browser.
+`src/changelog.ts` supplies all list, week, version and entry paths for static
+generation and the sitemap. Keep the desktop language headings and hidden ID
+list in sync with `changelog/entries.mjs` in ryohey/signal.
+
+After the editor feed changes or a desktop release is published, the signal
+repository rebuilds and deploys this repository's main branch. The existing
+hourly build also picks up changes. To check parsing run
+`node scripts/changelog.test.mjs`. Use Node 24 as in CI.
+
 ### Published songs
 
 The page is static and built again at most every ten minutes, with the songs in it, so visitors never wait for the API (on Cloudflare every hour). When the API fails, Next.js keeps the page it has. When it fails during a deployment, the section with the songs is left out and the piano roll shows a pattern of its own, until the page is built again.

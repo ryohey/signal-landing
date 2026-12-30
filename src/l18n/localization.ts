@@ -50,8 +50,6 @@ export default {
     changelog: "Changelog",
     web: "Web",
     desktop: "Desktop",
-    loadingNotes: "Loading updates…",
-    retryNotes: "Could not load updates. Try again",
     emptyNotes: "No updates yet.",
     support: "Support",
     "sponsor-intro":
@@ -126,8 +124,6 @@ export default {
     changelog: "Historique des mises à jour",
     web: "Web",
     desktop: "Bureau",
-    loadingNotes: "Chargement…",
-    retryNotes: "Chargement impossible. Réessayer",
     emptyNotes: "Aucune mise à jour pour le moment.",
     support: "Aide",
     "sponsor-intro":
@@ -201,8 +197,6 @@ export default {
     changelog: "更新履歴",
     web: "Web版",
     desktop: "デスクトップ版",
-    loadingNotes: "読み込み中…",
-    retryNotes: "更新履歴を読み込めませんでした。再試行する",
     emptyNotes: "更新履歴はまだありません。",
     support: "サポート",
     "sponsor-intro":
@@ -275,8 +269,6 @@ export default {
     changelog: "更新日志",
     web: "网页版",
     desktop: "桌面版",
-    loadingNotes: "加载中…",
-    retryNotes: "加载失败，点击重试",
     emptyNotes: "暂无更新。",
     support: "支持",
     "sponsor-intro":
@@ -349,8 +341,6 @@ export default {
     changelog: "更新記錄",
     web: "網頁版",
     desktop: "桌面版",
-    loadingNotes: "載入中…",
-    retryNotes: "載入失敗，按此重試",
     emptyNotes: "目前沒有更新。",
     support: "技術支援",
     "sponsor-intro":
