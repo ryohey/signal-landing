@@ -33,4 +33,4 @@ The build type-checks the project, takes a changelog snapshot, and runs Vite for
 
 For pull requests from this repository, GitHub Actions posts a Cloudflare preview link on the PR. Each successful push updates the same preview and comment. Forks have no access to the deployment token.
 
-GitHub Actions updates production on main and hourly. CI sets `REQUIRE_SONGS=true` to keep the last deployment if the music API fails. Vercel also serves the static export as a fallback.
+GitHub Actions updates production on main and hourly. CI sets `REQUIRE_SONGS=true` to keep the last deployment if the music API fails.
