@@ -13,7 +13,7 @@ export interface LegalText {
 
 type LegalPage = "/privacy" | "/terms"
 
-const PRIVACY_UPDATED_AT = "2026-12-28"
+const PRIVACY_UPDATED_AT = "2026-12-31"
 const TERMS_UPDATED_AT = "2026-12-28"
 
 /**
@@ -88,7 +88,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Where data is stored",
           paragraphs: [
-            "Accounts, songs, reports, connections to apps and server logs are stored with Firebase and Google Cloud, services of Google. Our pages are delivered by Cloudflare and Vercel, their fonts by Google, and the sounds by jsDelivr or unpkg. These services see your IP address when your browser loads something from them.",
+            "Accounts, songs, reports, connections to apps and server logs are stored with Firebase and Google Cloud, services of Google. Our pages are delivered by Cloudflare, their fonts by Google, and the sounds by jsDelivr or unpkg. These services see your IP address when your browser loads something from them.",
             "We do not sell your data. We share it only with the services named on this page, as far as they need it to do their part, or when the law requires it.",
           ],
         },
@@ -170,7 +170,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "Lieu de conservation des données",
           paragraphs: [
-            "Les comptes, les morceaux, les signalements, les connexions aux applications et les journaux des serveurs sont conservés avec Firebase et Google Cloud, des services de Google. Nos pages sont distribuées par Cloudflare et Vercel, leurs polices par Google, et les sons par jsDelivr ou unpkg. Ces services voient votre adresse IP lorsque votre navigateur charge un élément depuis leurs serveurs.",
+            "Les comptes, les morceaux, les signalements, les connexions aux applications et les journaux des serveurs sont conservés avec Firebase et Google Cloud, des services de Google. Nos pages sont distribuées par Cloudflare, leurs polices par Google, et les sons par jsDelivr ou unpkg. Ces services voient votre adresse IP lorsque votre navigateur charge un élément depuis leurs serveurs.",
             "Nous ne vendons pas vos données. Nous ne les partageons qu'avec les services cités sur cette page, dans la mesure nécessaire à leur fonctionnement, ou lorsque la loi l'exige.",
           ],
         },
@@ -251,7 +251,7 @@ const texts: Record<LegalPage, Partial<Record<Language, LegalText>>> = {
         {
           title: "データの保存先",
           paragraphs: [
-            "アカウント、曲、通報、アプリとの連携、サーバーの記録は、GoogleのサービスであるFirebaseとGoogle Cloudに保存します。ページはCloudflareとVercel、フォントはGoogle、音源はjsDelivrまたはunpkgから配信されます。ブラウザがこれらのサービスから読み込むとき、IPアドレスが伝わります。",
+            "アカウント、曲、通報、アプリとの連携、サーバーの記録は、GoogleのサービスであるFirebaseとGoogle Cloudに保存します。ページはCloudflare、フォントはGoogle、音源はjsDelivrまたはunpkgから配信されます。ブラウザがこれらのサービスから読み込むとき、IPアドレスが伝わります。",
             "データを販売することはありません。このページに挙げたサービスが役割を果たすのに必要な場合と、法令で求められた場合にだけ提供します。",
           ],
         },

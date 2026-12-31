@@ -38,20 +38,6 @@ export default defineConfig(({ mode }) => {
                     .end()
                   return
                 }
-                const lang = url.searchParams.get("lang")
-                if (
-                  path === "/" &&
-                  lang &&
-                  ["ja", "fr", "zh", "zh-Hans", "zh-Hant"].includes(lang)
-                ) {
-                  res
-                    .writeHead(308, {
-                      Location:
-                        lang === "zh" ? "/zh-hans" : "/" + lang.toLowerCase(),
-                    })
-                    .end()
-                  return
-                }
                 const site = await server.ssrLoadModule("/src/render.tsx")
                 if (path === "/sitemap-landing.xml") {
                   res.setHeader("Content-Type", "application/xml")

@@ -87,15 +87,15 @@ The renderer loads the songs once for all languages. Cloudflare rebuilds hourly 
 
 Sound is off until somebody asks for it. The audio engine, the SoundFont (10 MB) and the MIDI file are loaded with the first click, never before. A song that plays for five seconds is counted as a play, like on the community pages.
 
-`https://signalmidi.app` forwards only some paths to this app (`vercel.json` in the signal repository), so while Vercel is the fallback, a new page or route needs an entry there. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
+`https://signalmidi.app` is shared with other apps. `/edit`, `/home` and `/songs/*` belong to other apps, and links to them only work on `signalmidi.app`.
 
 ### Hosting
 
-signalmidi.app is on Cloudflare Workers. Vercel stays ready to take over for some time, so both build `main`. Only Cloudflare builds previews:
+signalmidi.app is on Cloudflare Workers:
 
-- Both hosts serve `out/` with clean URLs. English files are written directly at the root.
-- Keep redirects in `public/_redirects` (Cloudflare) and `vercel.json` in sync. Only Vercel and the Vite dev server support the old `/?lang=ja` query redirects.
-- The editor owns `/assets/`. Use `/landing-assets/` for hashed files and keep the immutable cache headers in `public/_headers` and `vercel.json` aligned with Vite.
+- The Worker serves `out/` with clean URLs. English files are written directly at the root.
+- Redirects are in `public/_redirects`. The Vite dev server has a copy of the `/en` ones.
+- The editor owns `/assets/`. Use `/landing-assets/` for hashed files and keep the immutable cache headers in `public/_headers` aligned with Vite.
 - The route in `wrangler.jsonc` gets everything that the Workers `signal-app` (signal repository) and `signal-community` have no route for, so a new page needs no route.
 - `.github/workflows/deploy.yml` deploys `main` to production and pull requests to previews, and builds every hour to update the songs. It does nothing until the repository has the variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_API_TOKEN` (Cloudflare's token template "Edit Cloudflare Workers"). GitHub stops the hourly builds after 60 days without a commit; turn them on again under Actions.
 
@@ -108,7 +108,7 @@ Every language has addresses of its own: English at `/`, `/support`, `/privacy`,
 - A page that is not translated points to the English one. Now that is the privacy policy in Chinese, and the terms and `/ai` in French and Chinese.
 - Redirect `/en` and `/en/*` to their public addresses without the prefix.
 
-`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, entries in `languages.ts` and `showLanguageSuggestion.ts`, and forwarding rules in the signal repository's `vercel.json`. Include an exact root rule alongside the wildcard to avoid a redirect loop.
+`<Localized name="key" />` shows a string of `localization.ts`. A new language needs its strings, and entries in `languages.ts` and `showLanguageSuggestion.ts`.
 
 ### Key Features
 
